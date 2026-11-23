@@ -149,7 +149,7 @@ export function SearchDialog() {
                         className="group flex h-[84px] flex-col items-center justify-center gap-1.5 rounded-[16px] bg-akua-page px-1 text-center sm:rounded-[18px] transition-colors hover:bg-akua-blue-100"
                       >
                         <Icon aria-hidden className="size-6 text-akua-ink transition-colors group-hover:text-akua-blue" strokeWidth={1.4} />
-                        <span className="line-clamp-2 w-full text-[11px] leading-[1.2] font-semibold [overflow-wrap:anywhere] group-hover:text-akua-blue sm:text-[12.5px]">{c.shortName ?? c.name}</span>
+                        <span className="line-clamp-2 w-full text-[11px] leading-[1.2] font-semibold [overflow-wrap:anywhere] group-hover:text-akua-blue sm:text-[12.5px]">{c.name}</span>
                       </Link>
                     </li>
                   );

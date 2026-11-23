@@ -455,12 +455,10 @@
     transition: opacity 0.4s;
   }
   @media (hover: hover) {
+    /* survol d'une carte : contour bleu net et reflet intérieur, sans ombre portée */
     .glow-card:hover {
-      border-color: rgb(31 91 255 / 0.4);
-      box-shadow:
-        0 0 0 1px rgb(31 91 255 / 0.12),
-        0 28px 60px -32px rgb(31 91 255 / 0.55),
-        0 10px 24px -18px rgb(11 16 32 / 0.25);
+      border-color: rgb(31 91 255 / 0.45);
+      box-shadow: 0 0 0 1px rgb(31 91 255 / 0.12);
     }
     .glow-card:hover::before {
       opacity: 1;
@@ -497,4 +495,83 @@
 @utility halo-top {
   background-image: radial-gradient(60% 120px at 50% 0%, rgb(31 91 255 / 0.09), transparent 100%);
   background-repeat: no-repeat;
+}
+
+/* Espace réservé en bas de page sur mobile : barre de navigation, plus la barre « Voir mon panier » quand elle est affichée */
+:root {
+  --mobile-dock: 80px;
+}
+:root[data-cartbar] {
+  --mobile-dock: 142px;
+}
+
+/* Apparition douce au chargement, en cascade (--d = délai). Désactivée si l'appareil demande moins d'animations. */
+@keyframes akua-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: akua-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+/* Bouton « Ajouter au panier » : l'icône du panier fait un petit rebond quand le texte s'efface */
+@keyframes akua-bag-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.32) rotate(-10deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.2) rotate(0deg);
+  }
+}
+
+/* Onde autour du bouton « Tout voir » des catégories */
+@keyframes akua-ripple {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* Reflet qui traverse la bannière d'annonce */
+@keyframes akua-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(520%) skewX(-12deg);
+  }
+}
+
+/* Flèche du bouton « Découvrir » : petit rebond vers le bas */
+@keyframes akua-nudge-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
 }

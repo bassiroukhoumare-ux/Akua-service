@@ -142,8 +142,8 @@ const SECTIONS: LegalSection[] = [
           ]}
         />
         <P>
-          Vous pouvez effacer ces informations à tout moment en vidant les données de navigation de votre navigateur. La carte de la page Contact est fournie par Google Maps : en
-          l&apos;affichant, Google peut déposer ses propres cookies, selon sa politique de confidentialité.
+          Vous pouvez effacer ces informations à tout moment en vidant les données de navigation de votre navigateur. La carte de la page Contact et le bouton « Voir l&apos;itinéraire » (pages Contact et À propos)
+          sont fournis par Google Maps : en affichant la carte ou en ouvrant l&apos;itinéraire, Google peut déposer ses propres cookies, selon sa politique de confidentialité.
         </P>
       </>
     ),
@@ -247,7 +247,7 @@ export default function PrivacyPage() {
       eyebrow="Politique de confidentialité"
       title="Politique de confidentialité"
       intro="Quelles informations nous recueillons, pourquoi, combien de temps nous les gardons et comment exercer vos droits."
-      updated="13 novembre 2026"
+      updated="22 novembre 2026"
       sections={SECTIONS}
       related={{ label: "Conditions générales de vente", href: "/conditions-generales-de-vente" }}
     />

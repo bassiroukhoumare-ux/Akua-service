@@ -20,6 +20,7 @@ const ORDER = [
 const PRO = [
   { label: "Vente en gros", href: "/vente-en-gros" },
   { label: "Demander un devis", href: "/vente-en-gros" },
+  { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
   { label: "Livraison", href: "/livraison" },
 ];
@@ -58,7 +59,7 @@ export function Footer() {
   const universes = categories.filter((c) => c.slug !== "promos").map((c) => ({ label: c.name, href: `/boutique/${c.slug}` }));
 
   return (
-    <footer className="mt-12 bg-akua-white pb-[calc(80px+env(safe-area-inset-bottom))] md:mt-16 lg:pb-0">
+    <footer className="mt-12 bg-akua-white pb-[calc(var(--mobile-dock)+env(safe-area-inset-bottom))] md:mt-16 lg:pb-0">
       {/* 0. Bande bleue : une question, un bouton */}
       <div className="bg-akua-blue">
         <div className="container-akua flex flex-col items-start gap-4 py-6 sm:flex-row sm:items-center sm:justify-between md:py-7">

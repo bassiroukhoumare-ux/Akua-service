@@ -186,10 +186,10 @@ export function FilterPanel({ value, onChange, inSheet }: { value: FilterState; 
             const open = hasGroups && (on || opened.includes(c.id));
             return (
               <li key={c.id}>
-                <div className={cn("flex h-10 items-center rounded-xl transition-colors", on ? "bg-akua-ink text-akua-white" : "text-akua-ink hover:bg-akua-page")}>
-                  <button type="button" onClick={() => set({ category: on ? null : c.id, group: null })} aria-pressed={on} className={cn("flex h-full min-w-0 flex-1 items-center gap-2.5 pl-3 text-left text-[13.5px]", on && "font-semibold")}>
+                <div className={cn("flex min-h-10 items-center rounded-xl transition-colors", on ? "bg-akua-ink text-akua-white" : "text-akua-ink hover:bg-akua-page")}>
+                  <button type="button" onClick={() => set({ category: on ? null : c.id, group: null })} aria-pressed={on} className={cn("flex min-h-10 min-w-0 flex-1 items-center gap-2.5 py-2 pl-3 text-left text-[13.5px]", on && "font-semibold")}>
                     <Icon aria-hidden className="size-4 shrink-0" strokeWidth={ICON_STROKE} />
-                    <span className="flex-1 truncate">{c.shortName ?? c.name}</span>
+                    <span className="flex-1 leading-snug">{c.name}</span>
                     <span className={countCls(on)}>{visible.filter((p) => p.categoryId === c.id).length}</span>
                   </button>
                   {hasGroups ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, KeyRound, MoreHorizontal, Pencil, Power, ShieldCheck, Trash2, UserPlus, X } from "lucide-react";
+import { ArrowLeft, Check, Copy, KeyRound, MoreHorizontal, Pencil, Power, ShieldCheck, Trash2, UserPlus, UserRound, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -55,7 +55,7 @@ function ModuleRights({ m, value, onChange }: { m: (typeof ADMIN_MODULES)[number
     onChange(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]);
   };
   return (
-    <div className={cn("rounded-[18px] border transition-colors", on ? "border-akua-blue/50 bg-akua-blue-100/30" : "border-akua-gray-200")}>
+    <div className={cn("rounded-[12px] border transition-colors", on ? "border-akua-blue/50 bg-akua-blue-100/30" : "border-akua-gray-200")}>
       <label className="flex cursor-pointer items-start gap-3 p-3.5">
         <input type="checkbox" checked={on} onChange={() => onChange(on ? undefined : ["view"])} className="peer sr-only" />
         <span aria-hidden className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-akua-blue/20", on ? "border-akua-blue bg-akua-blue text-akua-white" : "border-akua-gray-200 bg-akua-white")}>
@@ -128,26 +128,18 @@ const moduleLabel = (id: AdminModuleId) => ADMIN_MODULES.find((m) => m.id === id
 type Draft = { name: string; identifier: string; perms: Perms };
 type FormErrors = Partial<Record<"name" | "identifier" | "modules", string>>;
 
-function MemberDialog({
-  open,
-  onOpenChange,
-  initial,
-  onSave,
-}: {
-  open: boolean;
-  onOpenChange: (o: boolean) => void;
-  initial?: TeamMember;
-  onSave: (d: Draft) => Promise<string | null>;
-}) {
+const STEPS = [
+  { t: "Créez l'accès", d: "Nom, numéro WhatsApp et modules qu'il pourra gérer." },
+  { t: "Envoyez-le sur WhatsApp", d: "Un mot de passe provisoire est créé, à lui transmettre en un clic." },
+  { t: "Il choisit son mot de passe", d: "À sa première connexion, il remplace le mot de passe provisoire." },
+];
+
+/** Ajout ou modification d'un équipier, en page entière (identité à gauche, droits à droite, actions en bas). */
+function MemberPage({ initial, onCancel, onSave }: { initial?: TeamMember; onCancel: () => void; onSave: (d: Draft) => Promise<string | null> }) {
   const [busy, setBusy] = useState(false);
-  const [d, setD] = useState<Draft>({ name: "", identifier: "", perms: {} });
+  const [d, setD] = useState<Draft>(() => (initial ? { name: initial.name, identifier: initial.identifier, perms: initial.perms } : { name: "", identifier: "", perms: {} }));
   const [errors, setErrors] = useState<FormErrors>({});
-  useEffect(() => {
-    if (open) {
-      setD(initial ? { name: initial.name, identifier: initial.identifier, perms: initial.perms } : { name: "", identifier: "", perms: {} });
-      setErrors({});
-    }
-  }, [open, initial]);
+  useEffect(() => void window.scrollTo({ top: 0 }), []);
 
   const setModule = (id: AdminModuleId, v: string[] | undefined) => {
     setD((x) => {
@@ -178,34 +170,33 @@ function MemberDialog({
       "h-12 w-full rounded-[10px] border bg-akua-white px-4 text-[16px] outline-none transition-colors placeholder:text-akua-gray-500 focus:border-akua-blue focus:ring-4 focus:ring-akua-blue/10 sm:text-[15px]",
       err ? "border-akua-red" : "border-akua-gray-200",
     );
+  const chosen = modulesOf(d.perms).length;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        showCloseButton={false}
-        overlayClassName="bg-akua-ink/35 backdrop-blur-[6px] supports-backdrop-filter:backdrop-blur-[6px]"
-        className="flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[640px] flex-col gap-0 overflow-hidden rounded-[12px] border border-akua-gray-200 bg-akua-white p-0 text-akua-ink shadow-[0_40px_80px_-30px_rgb(11_16_32/0.45)] ring-0 sm:max-w-[640px]"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-akua-gray-200 px-5 py-5 sm:px-7">
-          <div>
-            <DialogTitle className="text-[20px] font-extrabold tracking-[-0.02em]">{initial ? "Modifier l'équipier" : "Ajouter un équipier"}</DialogTitle>
-            <DialogDescription className="mt-1 text-[13.5px] text-akua-gray-500">
-              {initial ? "Modifiez son nom, son identifiant ou ce qu'il peut gérer." : "Choisissez ce qu'il pourra gérer. Un mot de passe provisoire sera créé à l'étape suivante."}
-            </DialogDescription>
-          </div>
-          <button type="button" onClick={() => onOpenChange(false)} aria-label="Fermer" className="grid size-9 shrink-0 place-items-center rounded-full hover:bg-akua-page">
-            <X aria-hidden className="size-[18px]" />
-          </button>
-        </div>
+    <form onSubmit={submit} noValidate className="flex flex-col gap-5 pb-28 md:gap-6">
+      <div>
+        <button type="button" onClick={onCancel} className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-akua-gray-500 hover:text-akua-ink">
+          <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" /> Équipe
+        </button>
+        <PageHeader
+          title={initial ? `Modifier ${initial.name}` : "Ajouter un équipier"}
+          description={initial ? "Modifiez son nom, son identifiant ou ce qu'il peut gérer." : "Renseignez son identité, puis choisissez ce qu'il pourra gérer. Un mot de passe provisoire sera créé à la fin."}
+        />
+      </div>
 
-        <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
-            <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:items-start md:gap-6">
+        {/* identité */}
+        <div className="flex flex-col gap-5 lg:sticky lg:top-24">
+          <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
+            <h2 className="flex items-center gap-2 text-[16.5px] font-bold">
+              <UserRound aria-hidden className="size-5 text-akua-blue" strokeWidth={1.8} /> Identité
+            </h2>
+            <div className="mt-5 grid gap-4">
               <div>
                 <label htmlFor="tm-name" className="mb-1.5 block text-[13.5px] font-medium">
                   Nom complet
                 </label>
-                <input id="tm-name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} placeholder="Ex. Afi Lawson" autoComplete="off" className={field(errors.name)} />
+                <input id="tm-name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} placeholder="Ex. Afi Lawson" autoComplete="off" autoFocus={!initial} className={field(errors.name)} />
                 {errors.name && <p className="mt-1 text-[12.5px] font-medium text-akua-red">{errors.name}</p>}
               </div>
               <div>
@@ -216,58 +207,85 @@ function MemberDialog({
                 {errors.identifier ? <p className="mt-1 text-[12.5px] font-medium text-akua-red">{errors.identifier}</p> : <p className="mt-1 text-[12px] text-akua-gray-500">Son numéro WhatsApp, avec l&apos;indicatif. Il s&apos;en servira pour se connecter.</p>}
               </div>
             </div>
-
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="text-[15px] font-bold">Rôle et droits</p>
-                <p className="text-[12.5px] text-akua-gray-500">Cochez un module pour qu&apos;il le voie, puis choisissez ce qu&apos;il peut y faire. L&apos;équipe et l&apos;activité restent réservées au propriétaire.</p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {PRESETS.map((p) => (
-                  <button
-                    key={p.label}
-                    type="button"
-                    onClick={() => {
-                      setD((x) => ({ ...x, perms: p.perms }));
-                      setErrors((e) => ({ ...e, modules: undefined }));
-                    }}
-                    className={cn(
-                      "h-8 rounded-full px-3 text-[12.5px] font-semibold transition-colors",
-                      samePerms(d.perms, p.perms) ? "bg-akua-ink text-akua-white" : "bg-akua-page text-akua-ink hover:bg-akua-gray-200/70",
-                    )}
-                  >
-                    {p.label}
-                  </button>
+          </section>
+          {!initial && (
+            <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
+              <h2 className="text-[14.5px] font-bold">Comment ça marche</h2>
+              <ol className="mt-4 flex flex-col gap-3.5">
+                {STEPS.map((x, n) => (
+                  <li key={x.t} className="flex gap-3">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-akua-ink text-[12px] font-bold text-akua-white">{n + 1}</span>
+                    <span>
+                      <span className="block text-[13.5px] font-semibold">{x.t}</span>
+                      <span className="block text-[12.5px] text-akua-gray-500">{x.d}</span>
+                    </span>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ol>
+            </section>
+          )}
+        </div>
 
-            <div className="mt-4 flex flex-col gap-4">
-              {RIGHTS.map((g) => (
-                <fieldset key={g.label}>
-                  <legend className="mb-2 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">{g.label}</legend>
-                  <div className="flex flex-col gap-2">
-                    {g.modules.map((m) => (
-                      <ModuleRights key={m.id} m={m} value={d.perms[m.id]} onChange={(v) => setModule(m.id, v)} />
-                    ))}
-                  </div>
-                </fieldset>
-              ))}
+        {/* rôle et droits */}
+        <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 text-[16.5px] font-bold">
+                <ShieldCheck aria-hidden className="size-5 text-akua-blue" strokeWidth={1.8} /> Rôle et droits
+                <span className="rounded-full bg-akua-page px-2 py-0.5 text-[12px] font-semibold text-akua-gray-500 tabular-nums">
+                  {chosen} module{chosen > 1 ? "s" : ""}
+                </span>
+              </h2>
+              <p className="mt-0.5 text-[12.5px] text-akua-gray-500">Cochez un module pour qu&apos;il le voie, puis choisissez ce qu&apos;il peut y faire. L&apos;équipe et l&apos;activité restent réservées au propriétaire.</p>
             </div>
-            {errors.modules && <p className="mt-3 text-[12.5px] font-medium text-akua-red">{errors.modules}</p>}
           </div>
+          <p className="mt-4 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Modèles rapides</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => {
+                  setD((x) => ({ ...x, perms: p.perms }));
+                  setErrors((e) => ({ ...e, modules: undefined }));
+                }}
+                className={cn(
+                  "h-9 rounded-[10px] px-3.5 text-[13px] font-semibold transition-colors",
+                  samePerms(d.perms, p.perms) ? "bg-akua-ink text-akua-white" : "bg-akua-page text-akua-ink hover:bg-akua-gray-200/70",
+                )}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col gap-5">
+            {RIGHTS.map((g) => (
+              <fieldset key={g.label}>
+                <legend className="mb-2 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">{g.label}</legend>
+                <div className="grid gap-2 xl:grid-cols-2">
+                  {g.modules.map((m) => (
+                    <ModuleRights key={m.id} m={m} value={d.perms[m.id]} onChange={(v) => setModule(m.id, v)} />
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+          {errors.modules && <p className="mt-3 text-[12.5px] font-medium text-akua-red">{errors.modules}</p>}
+        </section>
+      </div>
 
-          <div className="flex flex-col-reverse gap-2.5 border-t border-akua-gray-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <button type="button" onClick={() => onOpenChange(false)} className={btn({ variant: "outline", size: "md" })}>
-              Annuler
-            </button>
-            <button type="submit" disabled={busy} className={btn({ variant: "primary", size: "md" })}>
-              {busy ? "Enregistrement…" : initial ? "Enregistrer les modifications" : "Créer l'accès"}
-            </button>
-          </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+      {/* barre d'actions, toujours visible */}
+      <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 border-t border-akua-gray-200 bg-akua-white/95 backdrop-blur lg:bottom-0 lg:left-[272px]">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3 md:px-8">
+          <button type="button" onClick={onCancel} className={btn({ variant: "outline", size: "md" })}>
+            Annuler
+          </button>
+          <button type="submit" disabled={busy} className={btn({ variant: "primary", size: "md" })}>
+            {busy ? "Enregistrement…" : initial ? "Enregistrer les modifications" : "Créer l'accès"}
+          </button>
+        </div>
+      </div>
+    </form>
   );
 }
 
@@ -451,13 +469,31 @@ export function TeamView() {
     return data ?? {};
   }
 
+  // la page d'ajout ou de modification s'ouvre à la place de la liste ; le bouton retour du navigateur la referme
+  const openForm = (m?: TeamMember) => {
+    setEditing(m);
+    setFormOpen(true);
+    window.history.pushState({ teamForm: true }, "", m ? `?modifier=${encodeURIComponent(m.id)}` : "?ajout=1");
+  };
+  const closeForm = () => {
+    if (window.history.state?.teamForm) window.history.back();
+    else setFormOpen(false);
+  };
+  useEffect(() => {
+    const onPop = () => setFormOpen(false);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   async function save(d: Draft): Promise<string | null> {
     const r = editing ? await call("PATCH", { id: editing.id, ...d }) : await call("POST", d);
     if ("error" in r && r.error) return r.error;
-    setFormOpen(false);
+    closeForm();
     if (!editing && r.member && r.password) setCreds({ member: r.member, password: r.password });
     return null;
   }
+
+  if (formOpen) return <MemberPage key={editing?.id ?? "nouveau"} initial={editing} onCancel={closeForm} onSave={save} />;
 
   return (
     <div className="flex flex-col gap-5 md:gap-6">
@@ -467,10 +503,7 @@ export function TeamView() {
         actions={
           <button
             type="button"
-            onClick={() => {
-              setEditing(undefined);
-              setFormOpen(true);
-            }}
+            onClick={() => openForm()}
             className={btn({ variant: "primary", size: "md" })}
           >
             <UserPlus aria-hidden className="size-[18px]" /> Ajouter un équipier
@@ -559,10 +592,7 @@ export function TeamView() {
                 ) : (
                   <RowMenu
                     member={m}
-                    onEdit={() => {
-                      setEditing(m);
-                      setFormOpen(true);
-                    }}
+                    onEdit={() => openForm(m)}
                     onReset={async () => {
                       const r = await call("PATCH", { id: m.id, reset: true });
                       if ("password" in r && r.password) setCreds({ member: m, password: r.password });
@@ -577,7 +607,6 @@ export function TeamView() {
         </ul>
       </Panel>
 
-      <MemberDialog open={formOpen} onOpenChange={setFormOpen} initial={editing} onSave={save} />
       <CredentialsDialog member={creds?.member ?? null} password={creds?.password ?? ""} onClose={() => setCreds(null)} />
       <ConfirmDialog
         open={!!toDelete}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSitePath } from "@/lib/use-site-path";
-import { ArrowUpRight, BadgePercent, ChevronRight, House, MessageCircleMore, PackageOpen, Store, Warehouse, X } from "lucide-react";
+import { ArrowUpRight, BadgePercent, ChevronRight, House, Info, MessageCircleMore, PackageOpen, Store, Warehouse, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { OpenStatus } from "@/components/shop/open-status";
@@ -23,6 +23,7 @@ const LINKS = [
   { label: "Packs prêts à l'emploi", href: "/packs", icon: PackageOpen },
   { label: "Promotions", href: "/boutique/promos", icon: BadgePercent },
   { label: "Vente en gros", href: "/vente-en-gros", icon: Warehouse },
+  { label: "À propos", href: "/a-propos", icon: Info },
   { label: "Contact", href: "/contact", icon: MessageCircleMore },
 ];
 
@@ -108,7 +109,7 @@ export function MobileMenu() {
                           <Icon aria-hidden className="size-5 text-akua-ink" strokeWidth={1.5} />
                         )}
                       </span>
-                      <span className="w-full px-0.5 text-[10.5px] leading-tight font-semibold tracking-[-0.01em] min-[380px]:text-[11.5px] text-akua-ink [overflow-wrap:normal] [word-break:keep-all]">{c.shortName ?? c.name}</span>
+                      <span className="w-full px-0.5 text-[10.5px] leading-tight font-semibold tracking-[-0.01em] min-[380px]:text-[11.5px] text-akua-ink [overflow-wrap:normal] [word-break:keep-all]">{c.name}</span>
                     </Link>
                   </li>
                 );

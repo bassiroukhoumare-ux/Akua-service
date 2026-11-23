@@ -1,6 +1,7 @@
 "use client";
 
-import { SlidersHorizontal, X } from "lucide-react";
+import { X } from "lucide-react";
+import { FilterIcon } from "@/components/search/filter-icon";
 import { useCatalog } from "@/components/catalog-provider";
 import { BrandMark } from "@/components/shop/filter-panel";
 import { SearchSelect } from "@/components/ui/search-select";
@@ -39,7 +40,7 @@ export function FeedControls({
   const realCats = categories.filter((c) => c.slug !== "promos");
   const current = realCats.find((c) => c.id === f.category);
   const count = activeCount(f);
-  const catLabel = f.category === "promo" ? "Promotions" : (current?.shortName ?? current?.name ?? "Tous les produits");
+  const catLabel = f.category === "promo" ? "Promotions" : (current?.name ?? "Tous les produits");
 
   // filtres actifs, retirables d'un clic
   const chips: { key: string; label: React.ReactNode; clear: () => void }[] = [
@@ -59,9 +60,9 @@ export function FeedControls({
           <span className="font-semibold text-akua-ink">{catLabel}</span> · {total} produit{total > 1 ? "s" : ""}
         </p>
         <div className="flex w-full items-center gap-2 sm:w-auto">
-          <button type="button" onClick={onOpenFilters} className={cn("glow-soft flex h-10 shrink-0 items-center gap-2 rounded-[8px] border border-akua-ink bg-akua-white px-4 text-[13.5px] font-semibold", !alwaysFilters && "lg:hidden")}>
-            <SlidersHorizontal aria-hidden className="size-4" /> Filtres
-            {count > 0 && <span className="grid size-5 place-items-center rounded-full bg-akua-blue text-[11px] text-akua-white">{count}</span>}
+          <button type="button" onClick={onOpenFilters} className={cn("group/filter flex h-10 shrink-0 items-center gap-2 rounded-[10px] bg-akua-ink px-4 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua hover:bg-akua-blue active:scale-95", !alwaysFilters && "lg:hidden")}>
+            <FilterIcon className="size-4" /> Filtres
+            {count > 0 && <span className="grid size-5 place-items-center rounded-full bg-akua-white text-[11px] text-akua-ink">{count}</span>}
           </button>
           <SearchSelect
             value={sort}
@@ -77,7 +78,7 @@ export function FeedControls({
 
       {/* catégories rapides (téléphone et tablette) */}
       <div className={cn("no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0", !alwaysFilters && "lg:hidden")} role="tablist" aria-label="Catégories">
-        {[{ id: null as string | null, label: "Tout" }, ...realCats.map((c) => ({ id: c.id as string | null, label: c.shortName ?? c.name })), { id: "promo", label: "Promos" }].map((c) => {
+        {[{ id: null as string | null, label: "Tout" }, ...realCats.map((c) => ({ id: c.id as string | null, label: c.name })), { id: "promo", label: "Promos" }].map((c) => {
           const on = f.category === c.id;
           return (
             <button key={c.id ?? "all"} type="button" role="tab" aria-selected={on} onClick={() => setF({ ...f, category: c.id, group: null })} className={cn("h-9 shrink-0 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-colors", on ? "bg-akua-ink text-akua-white" : "bg-akua-white ring-1 ring-akua-gray-200")}>

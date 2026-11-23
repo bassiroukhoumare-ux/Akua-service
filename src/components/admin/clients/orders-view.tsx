@@ -201,36 +201,71 @@ export function OrderRef({ value, className }: { value: string; className?: stri
 function OrderCard({ o, onStatus, onDelete }: { o: OrderRecord; onStatus: (s: OrderStatus) => void; onDelete: () => void }) {
   const can = useCan();
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const status = o.status ?? "pending";
   const S = STATUS[status];
   const count = o.items.reduce((a, i) => a + i.quantity, 0);
+  const ModeIcon = o.mode === "retrait" ? Store : MapPin;
+  const where = o.mode === "retrait" ? "Retrait" : o.delivery?.city || o.delivery?.country || "Livraison";
+  const fShort = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   return (
-    <li className={cn("overflow-hidden rounded-[12px] border bg-akua-white transition-colors", status === "pending" ? "border-[#f0d58a]" : "border-akua-gray-200")}>
-      {/* en-tête */}
-      <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={cn("inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-bold", S.tone)}>
-              <S.icon aria-hidden className="size-3.5" strokeWidth={2.4} /> {S.label}
-            </span>
-            <OrderRef value={o.ref} />
-          </div>
-          <p className="mt-1.5 text-[12.5px] text-akua-gray-500 first-letter:uppercase">
-            {fDate.format(new Date(o.createdAt))}
-            {o.statusBy && status !== "pending" ? ` · ${S.label.toLowerCase()} par ${o.statusBy}` : ""}
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-[19px] leading-none font-extrabold tracking-[-0.02em] tabular-nums">{formatFCFA(o.total)}</p>
-          <p className="mt-1 text-[12px] text-akua-gray-500">
-            {count} article{count > 1 ? "s" : ""}
-            {o.promo && <span className="font-semibold text-akua-blue"> · code {o.promo.code}</span>}
-          </p>
-        </div>
-      </div>
+    <li className={cn("overflow-hidden rounded-[12px] border bg-akua-white transition-colors", status === "pending" ? "border-[#f0d58a]" : "border-akua-gray-200", expanded && "border-akua-ink/30")}>
+      {/* ligne compacte : les informations essentielles, la flèche ouvre le détail */}
+      <button
+        type="button"
+        onClick={() => setExpanded((x) => !x)}
+        aria-expanded={expanded}
+        aria-label={`${expanded ? "Fermer" : "Ouvrir"} la commande ${o.ref}`}
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-3.5 py-3 text-left transition-colors hover:bg-akua-page/60 sm:px-4 lg:grid-cols-[118px_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,0.9fr)_96px_minmax(0,0.9fr)_auto] lg:gap-x-4"
+      >
+        <span className="flex min-w-0 items-center gap-2 lg:contents">
+          <span className={cn("hidden h-7 shrink-0 items-center gap-1.5 justify-self-start rounded-full px-2.5 text-[12px] font-bold lg:inline-flex", S.tone)}>
+            <S.icon aria-hidden className="size-3.5" strokeWidth={2.4} /> {S.label}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-[13.5px] font-bold tracking-[0.02em]">{o.ref}</span>
+            <span className="hidden text-[12px] text-akua-gray-500 lg:block">{fShort.format(new Date(o.createdAt))}</span>
+          </span>
+        </span>
+        <span className="order-3 col-span-2 flex min-w-0 flex-wrap items-center gap-x-2 text-[12.5px] text-akua-gray-500 lg:order-none lg:col-span-1 lg:block">
+          {/* téléphone : le statut passe sur cette ligne pour laisser la référence entière */}
+          <span className={cn("inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-2 text-[11.5px] font-bold lg:hidden", S.tone)}>
+            <S.icon aria-hidden className="size-3" strokeWidth={2.4} /> {S.label}
+          </span>
+          <span className="truncate font-semibold text-akua-ink lg:block">{o.customer.name || "Sans nom"}</span>
+          <span className="tabular-nums lg:block">{o.customer.phone}</span>
+          <span className="lg:hidden">· {fShort.format(new Date(o.createdAt))}</span>
+        </span>
+        <span className="hidden min-w-0 items-center gap-1.5 text-[12.5px] text-akua-gray-500 lg:flex">
+          <ModeIcon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.9} />
+          <span className="truncate">{where}</span>
+        </span>
+        <span className="hidden text-[12.5px] text-akua-gray-500 tabular-nums lg:block">
+          {count} article{count > 1 ? "s" : ""}
+        </span>
+        <span className="order-2 flex items-center gap-2.5 justify-self-end lg:order-none lg:contents">
+          <span className="text-right">
+            <span className="block text-[15px] leading-none font-extrabold tracking-[-0.02em] tabular-nums lg:text-[16px]">{formatFCFA(o.total)}</span>
+            {o.promo && <span className="mt-0.5 block text-[11.5px] font-semibold text-akua-blue">code {o.promo.code}</span>}
+          </span>
+          <span className={cn("grid size-8 shrink-0 place-items-center rounded-[8px] border border-akua-gray-200 text-akua-gray-500 transition-[transform,background-color,color] duration-300", expanded && "rotate-180 bg-akua-ink text-akua-white")}>
+            <ChevronDown aria-hidden className="size-4" />
+          </span>
+        </span>
+      </button>
 
+      {/* détail, déplié en douceur */}
+      <div className={cn("grid transition-[grid-template-rows] duration-300 ease-akua", expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+        <div className="min-h-0 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-akua-gray-200 px-4 pt-3 text-[12.5px] text-akua-gray-500 sm:px-5">
+        <span className="first-letter:uppercase">
+          {fDate.format(new Date(o.createdAt))}
+          {o.statusBy && status !== "pending" ? ` · ${S.label.toLowerCase()} par ${o.statusBy}` : ""}
+        </span>
+        <OrderRef value={o.ref} />
+      </div>
       {/* client et retrait / livraison */}
-      <div className="grid gap-3 border-t border-akua-gray-200 bg-akua-page/60 p-4 text-[13.5px] sm:grid-cols-2 sm:p-5">
+      <div className="mx-4 mt-3 grid gap-3 rounded-[10px] bg-akua-page/70 p-4 text-[13.5px] sm:mx-5 sm:grid-cols-2">
         <div className="min-w-0">
           <p className="text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Client</p>
           <p className="mt-1 truncate font-semibold">{o.customer.name || "Sans nom"}</p>
@@ -263,7 +298,7 @@ function OrderCard({ o, onStatus, onDelete }: { o: OrderRecord; onStatus: (s: Or
       </div>
 
       {/* articles */}
-      <ul className="divide-y divide-akua-gray-200 border-t border-akua-gray-200 px-4 sm:px-5">
+      <ul className="mt-2 divide-y divide-akua-gray-200 px-4 sm:px-5">
         {o.items.map((i, k) => (
           <li key={k} className="flex items-center gap-3 py-2.5 text-[13.5px]">
             <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-akua-tile">
@@ -302,7 +337,7 @@ function OrderCard({ o, onStatus, onDelete }: { o: OrderRecord; onStatus: (s: Or
         </div>
       </dl>
       {o.note && (
-        <p className="mx-4 mb-3 flex items-start gap-2 rounded-[14px] bg-akua-page px-3 py-2.5 text-[13px] sm:mx-5">
+        <p className="mx-4 mb-3 flex items-start gap-2 rounded-[10px] bg-akua-page px-3 py-2.5 text-[13px] sm:mx-5">
           <MessageSquareText aria-hidden className="mt-0.5 size-4 shrink-0 text-akua-gray-500" strokeWidth={1.8} /> <span>{o.note}</span>
         </p>
       )}
@@ -311,24 +346,24 @@ function OrderCard({ o, onStatus, onDelete }: { o: OrderRecord; onStatus: (s: Or
           <button type="button" onClick={() => setOpen((x) => !x)} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-akua-blue">
             <ChevronDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} /> {open ? "Masquer" : "Voir"} le message envoyé sur WhatsApp
           </button>
-          {open && <pre className="mt-2 max-h-80 overflow-auto rounded-[14px] bg-akua-page p-3 font-sans text-[12.5px] leading-relaxed whitespace-pre-wrap">{o.message}</pre>}
+          {open && <pre className="mt-2 max-h-80 overflow-auto rounded-[10px] bg-akua-page p-3 font-sans text-[12.5px] leading-relaxed whitespace-pre-wrap">{o.message}</pre>}
         </div>
       )}
 
       {/* actions */}
       <div className="flex flex-wrap items-center gap-2 border-t border-akua-gray-200 p-3 sm:px-5">
         {can("orders", "manage") && status !== "sold" && (
-          <button type="button" onClick={() => onStatus("sold")} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-akua-blue px-4 text-[13.5px] font-semibold text-akua-white hover:bg-akua-blue-600 sm:flex-none">
+          <button type="button" onClick={() => onStatus("sold")} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-akua-blue px-4 text-[13.5px] font-semibold text-akua-white hover:bg-akua-blue-600 sm:flex-none">
             <Check aria-hidden className="size-4" strokeWidth={2.6} /> Vendue
           </button>
         )}
         {can("orders", "manage") && status !== "unsold" && (
-          <button type="button" onClick={() => onStatus("unsold")} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-akua-gray-200 px-4 text-[13.5px] font-semibold hover:border-akua-ink sm:flex-none">
+          <button type="button" onClick={() => onStatus("unsold")} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-akua-gray-200 px-4 text-[13.5px] font-semibold hover:border-akua-ink sm:flex-none">
             <X aria-hidden className="size-4" strokeWidth={2.4} /> Non vendue
           </button>
         )}
         {can("orders", "manage") && status !== "pending" && (
-          <button type="button" onClick={() => onStatus("pending")} className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-akua-gray-500 hover:bg-akua-page hover:text-akua-ink">
+          <button type="button" onClick={() => onStatus("pending")} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] px-3 text-[13px] font-semibold text-akua-gray-500 hover:bg-akua-page hover:text-akua-ink">
             <RotateCcw aria-hidden className="size-4" /> Remettre en attente
           </button>
         )}
@@ -338,16 +373,18 @@ function OrderCard({ o, onStatus, onDelete }: { o: OrderRecord; onStatus: (s: Or
             target="_blank"
             rel="noopener"
             aria-label={`Écrire à ${o.customer.name} sur WhatsApp`}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-akua-whatsapp px-4 text-[13px] font-semibold text-akua-white"
+            className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-akua-whatsapp px-4 text-[13px] font-semibold text-akua-white"
           >
             <WhatsAppIcon size={16} /> <span className="hidden sm:inline">Écrire au client</span>
           </a>
           {can("orders", "delete") && (
-            <button type="button" onClick={onDelete} aria-label="Supprimer la commande" className="grid size-10 place-items-center rounded-full border border-akua-gray-200 text-akua-gray-500 hover:border-akua-red hover:text-akua-red">
+            <button type="button" onClick={onDelete} aria-label="Supprimer la commande" className="grid size-10 place-items-center rounded-[10px] border border-akua-gray-200 text-akua-gray-500 hover:border-akua-red hover:text-akua-red">
               <Trash2 aria-hidden className="size-4" />
             </button>
           )}
         </span>
+      </div>
+        </div>
       </div>
     </li>
   );
@@ -433,7 +470,7 @@ export function OrdersView() {
           ))}
         </div>
       ) : list.length ? (
-        <ul className="grid gap-3 xl:grid-cols-2">
+        <ul className="flex flex-col gap-2">
           {list.map((o) => (
             <OrderCard key={o.id} o={o} onStatus={(target) => setChange({ order: o, target })} onDelete={() => setToDelete(o)} />
           ))}

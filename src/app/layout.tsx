@@ -35,14 +35,28 @@ const sora = localFont({
 // (bannières, catalogue, promos, réglages), même si le signal de rafraîchissement n'est pas parti.
 export const revalidate = 60;
 
+/** Texte d'aperçu quand on partage un lien du site (WhatsApp, Facebook…), fourni par AKUA.SERVICE. */
+const SHARE_TITLE = "AKUA.SERVICE — La technologie à votre service.";
+const SHARE_TEXT =
+  "Consoles et jeux vidéo, ordinateurs, tablettes, accessoires informatiques et équipements électroniques. Des produits de qualité, testés et garantis, avec un service professionnel adapté à vos besoins.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} · ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
-  description:
-    "Consoles et jeux vidéo, ordinateurs, tablettes, accessoires informatiques et équipements électroniques, testés et garantis. Vente en gros et au détail, livraison et expédition possibles.",
-  // image affichée quand on partage un lien du site (WhatsApp, Facebook…) : 1200 × 630 px
-  openGraph: { type: "website", locale: "fr_FR", siteName: SITE_NAME, url: "/", images: [{ url: "/og-akua-service.jpg", width: 1200, height: 630, alt: `${SITE_NAME} · ${SITE_TAGLINE}`, type: "image/jpeg" }] },
-  twitter: { card: "summary_large_image", images: ["/og-akua-service.jpg"] },
+  title: { default: SHARE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SHARE_TEXT,
+  // image et texte affichés quand on partage un lien du site (WhatsApp, Facebook…) : image 1200 × 630 px
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: SITE_NAME,
+    url: "/",
+    title: SHARE_TITLE,
+    description: SHARE_TEXT,
+    images: [{ url: "/og-akua-service.jpg", width: 1200, height: 630, alt: `${SITE_NAME} · ${SITE_TAGLINE}`, type: "image/jpeg" }],
+  },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_TEXT, images: ["/og-akua-service.jpg"] },
+  // favicon fourni par AKUA.SERVICE (logo, 48 × 48) : onglet du navigateur et favoris
+  icons: { icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48" }, { url: "/icon-48.png", type: "image/png", sizes: "48x48" }] },
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Check, LayoutGrid, MessageCircleMore, PackageCheck, ShieldCheck, Store, TrendingUp, Truck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Check, MessageCircleMore, PackageCheck, ShieldCheck, Store, TrendingUp, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BuyNowButton } from "@/components/product/add-to-cart-button";
@@ -50,6 +50,46 @@ export function TrustStrip() {
   );
 }
 
+/* ------------------------------------------------------------ mot d'accueil */
+
+/** Affiche d'accueil fournie par AKUA.SERVICE (titre, slogan et accroche, 5121 × 1146), en tête de page. */
+export function WelcomeIntro() {
+  return (
+    <section aria-labelledby="accueil-titre" className="container-akua pt-4 md:pt-5">
+      {/* titre de la page pour Google et les lecteurs d'écran : l'affiche porte le même texte */}
+      <h1 id="accueil-titre" className="sr-only">
+        AKUA.SERVICE – La technologie à votre service. Votre partenaire en équipements informatiques, électroniques et gaming au Togo.
+      </h1>
+      <div className="rise relative aspect-[5121/1146] overflow-hidden rounded-[8px] bg-akua-ink sm:rounded-[12px]">
+        <Image src="/banners/accueil.webp" alt="AKUA.SERVICE – La technologie à votre service. Votre partenaire en équipements informatiques, électroniques et gaming au Togo." fill priority sizes="(min-width:1320px) 1256px, 100vw" className="object-cover" />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Les deux boutons sous les bannières de l'accueil, animés au survol :
+ * « Découvrir » (fait glisser la page jusqu'aux catégories ; la flèche descend et se renouvelle) et « Qui sommes-nous ? » (la flèche part en diagonale).
+ */
+export function HomeActions() {
+  // léger soulèvement, sans ombre ni lueur
+  const lift = "transition-[transform,background-color,color,border-color] duration-300 ease-akua hover:-translate-y-0.5 hover:!shadow-none focus-visible:!shadow-none active:translate-y-0 active:scale-[0.98]";
+  return (
+    <div className="container-akua flex flex-wrap justify-center gap-2.5 pt-5 md:gap-3 md:pt-7">
+      {/* fait glisser l'accueil jusqu'à la section suivante (les catégories) au lieu de quitter la page */}
+      <a href="#categories" className={btn({ variant: "dark", size: "md", className: cn("group/go px-5 sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
+        Découvrir
+        {/* une seule flèche, qui descend en rebondissant au survol */}
+        <ArrowDown aria-hidden className="size-[18px] shrink-0 group-hover/go:animate-[akua-nudge-down_0.9s_ease-in-out_infinite] motion-reduce:group-hover/go:animate-none" strokeWidth={2.2} />
+      </a>
+      <Link href="/a-propos" className={btn({ variant: "outline", size: "md", className: cn("group/go px-5 hover:border-akua-blue sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
+        Qui sommes-nous&nbsp;?
+        <ArrowUpRight aria-hidden className="size-4 shrink-0 transition-transform duration-500 ease-akua group-hover/go:translate-x-0.5 group-hover/go:-translate-y-0.5 group-hover/go:rotate-45" />
+      </Link>
+    </div>
+  );
+}
+
 /* --------------------------------------------------- bandeau plateformes */
 
 export function PlatformMarquee() {
@@ -91,44 +131,60 @@ function CategoryPhoto({ src, className, sizes }: { src: string; className?: str
   return <img src={src} alt="" loading="lazy" className={cn("absolute inset-0 size-full", className)} />;
 }
 
+/** Catégorie : la photo dans un rond, le nom complet en majuscules dessous. */
 function CategoryTile({ c }: { c: Category }) {
   return (
-    <Link href={`/boutique/${c.slug}`} className="group flex w-[86px] shrink-0 flex-col items-center gap-2.5 text-center md:w-auto md:gap-3">
-      <span className="relative block size-[68px] overflow-hidden rounded-full bg-akua-tile ring-1 ring-akua-gray-200 transition-[box-shadow,transform] duration-300 ease-akua group-hover:-translate-y-0.5 group-hover:shadow-[0_0_0_4px_rgb(31_91_255/0.14),0_14px_28px_-12px_rgb(31_91_255/0.6)] group-hover:ring-akua-blue md:size-[92px]">
-        {c.image && <CategoryPhoto src={c.image} sizes="100px" className="object-contain p-3 transition-transform duration-500 ease-akua group-hover:scale-110 md:p-4" />}
+    <Link href={`/boutique/${c.slug}`} className="group flex h-full w-[96px] flex-col items-center gap-2 text-center md:w-full md:gap-3">
+      <span className="relative block aspect-square w-[72px] overflow-hidden rounded-full bg-akua-tile ring-1 ring-akua-gray-200 transition-[box-shadow,transform] duration-500 ease-akua group-hover:-translate-y-1 group-hover:ring-2 group-hover:ring-akua-blue group-active:ring-2 group-active:ring-akua-blue md:w-full md:max-w-[88px] lg:max-w-[100px] xl:max-w-[112px]">
+        {c.image && <CategoryPhoto src={c.image} sizes="120px" className="object-contain p-[15%] transition-transform duration-700 ease-akua group-hover:scale-110" />}
       </span>
-      <span className="line-clamp-2 text-[11.5px] leading-[1.25] font-semibold text-balance text-akua-ink transition-colors group-hover:text-akua-blue md:text-[13.5px]">{c.shortName ?? c.name}</span>
+      <span className="w-full text-[9.5px] leading-[1.25] font-bold tracking-[0.03em] text-balance text-akua-ink uppercase transition-colors group-hover:text-akua-blue md:text-[10px] lg:text-[11.5px] xl:text-[12.5px]">{c.name}</span>
     </Link>
   );
 }
 
+/** Icône « Tout voir » : quatre carrés qui s'écartent puis pivotent d'un quart de tour au survol. */
+function AllIcon({ className }: { className?: string }) {
+  const sq = "transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]";
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinejoin="round" className={cn("size-6 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/all:rotate-90 motion-reduce:transition-none md:size-7", className)}>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" className={cn(sq, "group-hover/all:-translate-x-[1.5px] group-hover/all:-translate-y-[1.5px]")} />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" className={cn(sq, "delay-75 group-hover/all:translate-x-[1.5px] group-hover/all:-translate-y-[1.5px] group-hover/all:fill-current")} />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" className={cn(sq, "delay-150 group-hover/all:-translate-x-[1.5px] group-hover/all:translate-y-[1.5px] group-hover/all:fill-current")} />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" className={cn(sq, "delay-200 group-hover/all:translate-x-[1.5px] group-hover/all:translate-y-[1.5px]")} />
+    </svg>
+  );
+}
+
 export function CategoryRail({ categories }: { categories: Category[]; products?: Product[] }) {
-  // les promos ont leur propre section et le menu « Promotions » : pas de pastille ici
+  // les promos ont leur propre section et le menu « Promotions » : pas de rond ici
   const cards = categories.filter((c) => c.slug !== "promos").map((c) => ({ ...c, image: c.image ?? categoryImages[c.id] }));
 
   return (
-    <>
-      <h1 className="sr-only">AKUA.SERVICE : consoles, ordinateurs, tablettes, accessoires informatiques et équipements électroniques</h1>
-
-      {/* Catégories : pastilles rondes dans un cadre. Téléphone : la rangée défile au doigt. */}
-      <section id="categories" aria-label="Catégories" className="container-akua scroll-mt-[120px] pt-4 md:scroll-mt-36 md:pt-5">
-        <ul className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 py-1 md:mx-0 md:grid md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] md:gap-2 md:rounded-[12px] md:border md:border-akua-gray-200 md:bg-akua-white md:px-4 md:py-6 md:shadow-[0_18px_40px_-34px_rgb(11_16_32/0.5)]" style={{ "--cols": cards.length + 1 } as React.CSSProperties}>
-          {cards.map((c) => (
-            <li key={c.id} className="flex justify-center">
-              <CategoryTile c={c} />
-            </li>
-          ))}
-          <li className="flex justify-center">
-            <Link href="/boutique" className="group flex w-[86px] shrink-0 flex-col items-center gap-2.5 text-center md:w-auto md:gap-3">
-              <span className="grid size-[68px] place-items-center rounded-full bg-akua-ink text-akua-white transition-[box-shadow,transform,background-color] duration-300 ease-akua group-hover:-translate-y-0.5 group-hover:bg-akua-blue group-hover:shadow-[0_0_0_4px_rgb(31_91_255/0.14),0_14px_28px_-12px_rgb(31_91_255/0.6)] md:size-[92px]">
-                <LayoutGrid aria-hidden className="size-6 md:size-7" strokeWidth={1.7} />
-              </span>
-              <span className="text-[11.5px] leading-[1.25] font-semibold text-akua-ink transition-colors group-hover:text-akua-blue md:text-[13.5px]">Tout voir</span>
-            </Link>
+    /* Catégories sur une seule ligne, noms complets en majuscules.
+       Téléphone : la ligne glisse au doigt (fondu à droite pour montrer la suite). Tablette et ordinateur : tout est visible. */
+    <section id="categories" aria-label="Catégories" className="container-akua scroll-mt-[120px] pt-6 md:scroll-mt-36 md:pt-8">
+      <ul
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(90deg,black_85%,transparent)] md:mx-auto md:grid md:max-w-[1180px] md:snap-none md:gap-x-3 md:overflow-visible md:px-0 md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] md:[mask-image:none]"
+        style={{ "--cols": cards.length + 1 } as React.CSSProperties}
+      >
+        {cards.map((c) => (
+          <li key={c.id} className="shrink-0 snap-start">
+            <CategoryTile c={c} />
           </li>
-        </ul>
-      </section>
-    </>
+        ))}
+        <li className="shrink-0 snap-start pr-6 md:pr-0">
+          <Link href="/boutique" className="group/all flex h-full w-[96px] flex-col items-center gap-2 text-center md:w-full md:gap-3">
+            <span className="relative grid aspect-square w-[72px] place-items-center rounded-full bg-akua-ink text-akua-white transition-[background-color,transform] duration-500 ease-akua group-hover/all:-translate-y-1 group-hover/all:bg-akua-blue group-active/all:bg-akua-blue md:w-full md:max-w-[88px] lg:max-w-[100px] xl:max-w-[112px]">
+              {/* onde qui se propage au survol */}
+              <span aria-hidden className="absolute inset-0 rounded-full border-2 border-akua-blue opacity-0 group-hover/all:animate-[akua-ripple_1.4s_cubic-bezier(0.22,1,0.36,1)_infinite] motion-reduce:hidden" />
+              <AllIcon className="size-6 md:size-7 xl:size-8" />
+            </span>
+            <span className="w-full text-[9.5px] leading-[1.25] font-bold tracking-[0.03em] text-akua-ink uppercase transition-colors group-hover/all:text-akua-blue md:text-[10px] lg:text-[11.5px] xl:text-[12.5px]">Tout voir</span>
+          </Link>
+        </li>
+      </ul>
+    </section>
   );
 }
 

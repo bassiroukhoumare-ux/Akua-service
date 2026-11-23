@@ -67,7 +67,7 @@ function ProductBrowser({ selected, onToggle }: { selected: Set<string>; onToggl
   }, [visible, categories, q, cat]);
 
   const count = (id: string) => visible.filter((p) => id === "all" || p.categoryId === id).length;
-  const chips = [{ id: "all", label: "Tout" }, ...cats.map((c) => ({ id: c.id, label: c.shortName ?? c.name }))];
+  const chips = [{ id: "all", label: "Tout" }, ...cats.map((c) => ({ id: c.id, label: c.name }))];
   const picking = !cat && !q.trim();
 
   return (

@@ -55,7 +55,7 @@ function useLinkLabel() {
 type Source = "upload" | "link";
 
 /**
- * Ajout ou remplacement d'un visuel (image ou vidéo) de l'accueil : une des 3 bannières.
+ * Ajout ou remplacement du visuel (image ou vidéo) de la bannière de l'accueil.
  * Un emplacement vide n'affiche rien ; l'image importée est recadrée au format de l'emplacement.
  */
 function SlotEditor({ slot }: { slot: SlotId }) {
@@ -360,7 +360,7 @@ function SlotEditor({ slot }: { slot: SlotId }) {
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title={original ? "Remettre le visuel d'origine ?" : `Retirer ${meta.label} ?`}
-        description={original ? `${meta.label} reprendra son visuel de départ sur l'accueil.` : "Ce visuel ne sera plus affiché sur l'accueil. S'il ne reste aucune bannière, le site reprend ses bannières automatiques."}
+        description={original ? `${meta.label} reprendra son visuel de départ sur l'accueil.` : "Ce visuel ne sera plus affiché sur l'accueil. Le site reprend ses bannières automatiques."}
         confirmLabel={original ? "Remettre" : "Retirer"}
         onConfirm={() => {
           setSlot(slot, null, actor);
@@ -376,41 +376,62 @@ function SlotEditor({ slot }: { slot: SlotId }) {
 
 function LayoutPreview() {
   const categories = useAdminCatalog((s) => s.categories);
-  // les promos ne sont pas une tuile sur l'accueil
+  // les promos ne sont pas un rond sur l'accueil
   const cats = [...categories].filter((c) => c.slug !== "promos").sort((a, b) => a.order - b.order).slice(0, 8);
+  const hero = useAdminHome((s) => s.slides.hero1?.[0]);
+  const heroImg = hero?.active && hero.image && (hero.media ?? "image") === "image" ? hero.image : null;
   const custom = useAdminHome((s) => HERO_SLOTS.filter((k) => s.slides[k]?.[0]?.active && s.slides[k]?.[0]?.image).length);
   return (
     <div className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Haut de l&apos;accueil sur ordinateur</p>
+        <p className="text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Haut de l&apos;accueil</p>
         <Link href="/" target="_blank" className="inline-flex items-center gap-1 text-[13px] font-semibold text-akua-blue">
           Voir le site <ArrowUpRight aria-hidden className="size-3.5" />
         </Link>
       </div>
-      <div className="mt-4 rounded-[18px] bg-akua-page p-3">
-        {/* même disposition que le site : catégories en tête, puis bannière et affiche */}
-        <div className="grid gap-2 rounded-[12px] bg-akua-white p-2" style={{ gridTemplateColumns: `repeat(${Math.max(cats.length, 1)}, minmax(0, 1fr))` }}>
+      {/* même ordre que le site : affiche d'accueil, bannières glissantes, boutons, catégories */}
+      <div className="mx-auto mt-4 grid max-w-[620px] gap-2 rounded-[12px] bg-akua-page p-3">
+        <div className="relative aspect-[5121/1146] overflow-hidden rounded-[8px] bg-akua-ink">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/banners/accueil.webp" alt="Affiche d'accueil" className="absolute inset-0 size-full object-cover" />
+          <span className="absolute top-1.5 left-1.5 rounded-[6px] bg-akua-white/90 px-1.5 py-0.5 text-[8.5px] font-bold text-akua-ink">1 · Affiche d&apos;accueil (fixe)</span>
+        </div>
+        {heroImg ? (
+          <div className="relative aspect-[16/5] overflow-hidden rounded-[8px] bg-akua-blue-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={heroImg} alt="Bannière de l'accueil" className="absolute inset-0 size-full object-cover" />
+            <span className="absolute top-1.5 left-1.5 rounded-[6px] bg-akua-white/90 px-1.5 py-0.5 text-[8.5px] font-bold text-akua-ink">2 · Bannière de l&apos;accueil</span>
+          </div>
+        ) : (
+          <div className="flex aspect-[16/5] flex-col items-center justify-center gap-0.5 rounded-[8px] bg-akua-blue-100 px-4 text-center text-akua-ink">
+            <span className="text-[8.5px] font-bold tracking-[0.12em] text-akua-blue uppercase">2 · Bannière de l&apos;accueil</span>
+            <span className="text-[13px] font-extrabold">{custom ? "Votre visuel" : "Bannières automatiques du site"}</span>
+            <span className="text-[9.5px] text-akua-gray-500">Modifiable ci-dessous</span>
+          </div>
+        )}
+        <div className="flex justify-center gap-1.5 py-0.5">
+          <span className="rounded-[6px] bg-akua-ink px-2.5 py-1 text-[8.5px] font-semibold text-akua-white">Découvrir</span>
+          <span className="rounded-[6px] border border-akua-gray-200 bg-akua-white px-2.5 py-1 text-[8.5px] font-semibold">Qui sommes-nous ?</span>
+        </div>
+        <div className="grid gap-1.5 rounded-[8px] bg-akua-white p-2" style={{ gridTemplateColumns: `repeat(${cats.length + 1}, minmax(0, 1fr))` }}>
           {cats.map((c) => {
             const img = c.image ?? categoryImages[c.id];
             return (
               <div key={c.id} className="flex min-w-0 flex-col items-center gap-1">
-                <span className="relative block aspect-square w-full overflow-hidden rounded-[8px] bg-akua-tile">
+                <span className="relative block aspect-square w-full max-w-[44px] overflow-hidden rounded-full bg-akua-tile ring-1 ring-akua-gray-200">
                   {img && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={img} alt="" className="absolute inset-0 size-full object-contain p-1" />
+                    <img src={img} alt="" className="absolute inset-0 size-full object-contain p-1.5" />
                   )}
                 </span>
-                <span className="w-full truncate text-center text-[7.5px] font-extrabold tracking-[0.02em] uppercase">{c.name}</span>
+                <span className="w-full text-center text-[6px] leading-tight font-extrabold text-balance uppercase sm:text-[6.5px]">{c.name}</span>
               </div>
             );
           })}
-        </div>
-        <div className="mt-2.5 flex aspect-[16/5] items-center justify-between gap-3 overflow-hidden rounded-[10px] bg-akua-blue-100 px-4 text-akua-ink">
-          <span>
-            <span className="block text-[8px] font-bold tracking-[0.14em] text-akua-blue uppercase">Bannières de l&apos;accueil</span>
-            <span className="block text-[13px] font-extrabold">{custom ? `${custom} visuel${custom > 1 ? "s" : ""} ajouté${custom > 1 ? "s" : ""}` : "Bannières automatiques du site"}</span>
-          </span>
-          <span className="text-[9px] font-semibold text-akua-gray-500">Défilement toutes les 5 s</span>
+          <div className="flex min-w-0 flex-col items-center gap-1">
+            <span className="block aspect-square w-full max-w-[44px] rounded-full bg-akua-ink" />
+            <span className="w-full text-center text-[6.5px] leading-tight font-extrabold uppercase">Tout voir</span>
+          </div>
         </div>
       </div>
     </div>
@@ -482,18 +503,22 @@ export function HomeEditor() {
   const hydrated = useHydrated();
   const sections = useAdminHome((s) => s.sections);
   // la FAQ et le bloc « Écrivez-nous » sont sur la page Contact : plus gérés ici
-  const ordered = useMemo(() => sections.filter((s) => s.id !== "faq"), [sections]);
+  // même ordre que sur l'accueil (la FAQ n'y figure plus)
+  const ordered = useMemo(() => {
+    const order = ["deals", "catalogue", "packs", "platforms"];
+    return sections.filter((s) => s.id !== "faq").sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }, [sections]);
   if (!hydrated) return <div className="h-[60vh] animate-pulse rounded-[12px] bg-akua-white" />;
   return (
     <div className="flex flex-col gap-5 md:gap-6">
-      <PageHeader title="Accueil et bannières" description="Aperçu du haut de l'accueil, bannières (jusqu'à 3) et sections de la page." />
+      <PageHeader title="Accueil et bannières" description="Aperçu du haut de l'accueil, bannière et sections de la page." />
       <ReadOnlyNotice module="home" />
       <LayoutPreview />
       <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
-        <h2 className="text-[16.5px] font-bold">Bannières de l&apos;accueil</h2>
+        <h2 className="text-[16.5px] font-bold">Bannière de l&apos;accueil</h2>
         <p className="mt-1 text-[13.5px] leading-relaxed text-akua-gray-500">
-          Ajoutez jusqu&apos;à 3 bannières : elles défilent toutes les 5 secondes, en glissant de droite à gauche. Tant qu&apos;aucun visuel n&apos;est ajouté, le site affiche ses 3 bannières automatiques (promotion, saison,
-          confiance). Dès qu&apos;un visuel est ajouté, les bannières automatiques disparaissent et seuls vos visuels s&apos;affichent.
+          La bannière s&apos;affiche juste sous l&apos;affiche d&apos;accueil. Tant qu&apos;aucun visuel n&apos;est ajouté, le site affiche ses bannières automatiques (promotion, saison,
+          confiance), qui défilent toutes les 5 secondes. Dès que vous ajoutez votre visuel, il les remplace ; si vous le retirez, elles reviennent.
         </p>
         <dl className="mt-4 grid gap-2.5 sm:grid-cols-3">
           {[

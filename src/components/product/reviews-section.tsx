@@ -74,7 +74,7 @@ export function ReviewsSection({ productId, productName }: { productId: string; 
   const [hover, setHover] = useState(0);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
-  useEffect(() => ensureReviews(), []);
+  useEffect(() => void ensureReviews(), []);
 
   const up = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));

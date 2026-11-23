@@ -29,7 +29,7 @@ export function Stars({ value, size = "size-3.5", className }: { value: number; 
 export function ProductRating({ productId, className, size = "size-3.5", fallback }: { productId: string; className?: string; size?: string; fallback?: React.ReactNode }) {
   const hydrated = useHydrated();
   const reviews = useReviews((s) => s.reviews);
-  useEffect(() => ensureReviews(), []);
+  useEffect(() => void ensureReviews(), []);
   const { average, count } = summarize(hydrated ? reviews : [], productId);
   // version compacte (cartes) : sans avis, on affiche autre chose à la place
   if (fallback !== undefined && !count) return <>{fallback}</>;

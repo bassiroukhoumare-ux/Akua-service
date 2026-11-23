@@ -17,6 +17,9 @@ import { useAdmin, useCan } from "../actor-context";
 import { ReadOnlyNotice } from "../read-only";
 import { Field, inputCls, Segmented, Toggle } from "../form";
 import { PageHeader } from "../ui";
+import { SectionHeading } from "@/components/home/section-heading";
+import { PromoTimer } from "@/components/home/promo-timer";
+import { ProductCard } from "@/components/product/product-card";
 
 const DURATIONS = [
   { h: 24, label: "24 h" },
@@ -29,7 +32,6 @@ const norm = (s: string) =>
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
-const pad = (n: number) => String(n).padStart(2, "0");
 const fmtEnd = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
 /** sous-titre proposé selon la durée */
@@ -37,32 +39,6 @@ function suggestedHighlight(d: Pick<DealsConfig, "mode" | "hours">) {
   if (d.mode === "midnight") return "jusqu'à minuit";
   if (d.hours % 24 === 0) return d.hours === 168 ? "pendant 7 jours" : `pendant ${d.hours} h`;
   return `pendant ${d.hours} h`;
-}
-
-function Countdown({ d }: { d: DealsConfig }) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-  const end = dealEnd(d, now);
-  if (!end) return <p className="text-[34px] leading-none font-extrabold tracking-[-0.04em] text-akua-gray-500 tabular-nums">Terminée</p>;
-  const s = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
-  const days = Math.floor(s / 86400);
-  const h = Math.floor((s % 86400) / 3600);
-  return (
-    <div>
-      <p className="text-[40px] leading-none font-extrabold tracking-[-0.04em] tabular-nums md:text-[48px]">
-        {days > 0 && <span>{days}j </span>}
-        {pad(h)}
-        <span className="text-akua-blue">:</span>
-        {pad(Math.floor((s % 3600) / 60))}
-        <span className="text-akua-blue">:</span>
-        {pad(s % 60)}
-      </p>
-      <p className="mt-2 text-[13px] text-akua-gray-500 first-letter:uppercase">Fin : {fmtEnd.format(end)}</p>
-    </div>
-  );
 }
 
 /* --------------------------------------------------- choix des produits */
@@ -199,7 +175,7 @@ function VideoCard({ title, value, onChange }: { title: string; value: string[];
         {value.map((v, i) => {
           const src = parsePromoVideo(v);
           return (
-            <li key={v + i} className="flex items-center gap-2 rounded-[14px] bg-akua-page p-2 pl-3">
+            <li key={v + i} className="flex items-center gap-2 rounded-[10px] bg-akua-page p-2 pl-3">
               <span className="w-4 shrink-0 text-[12px] font-bold text-akua-gray-500 tabular-nums">{i + 1}</span>
               <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{label(v)}</span>
               {src?.kind === "tiktok" && (
@@ -218,7 +194,7 @@ function VideoCard({ title, value, onChange }: { title: string; value: string[];
             </li>
           );
         })}
-        {value.length === 0 && <li className="rounded-[14px] border border-dashed border-akua-gray-200 px-3 py-4 text-center text-[12.5px] text-akua-gray-500">Aucune vidéo : la carte ne s&apos;affichera pas.</li>}
+        {value.length === 0 && <li className="rounded-[10px] border border-dashed border-akua-gray-200 px-3 py-4 text-center text-[12.5px] text-akua-gray-500">Aucune vidéo : la carte ne s&apos;affichera pas.</li>}
       </ul>
       <div className="mt-3 flex gap-2">
         <input
@@ -346,18 +322,46 @@ export function DealsEditor() {
       />
       <ReadOnlyNotice module="deals" />
 
-      {/* état */}
+      {/* aperçu : mêmes éléments que la section du site (titre souligné, compte à rebours, cartes produits) */}
       <fieldset disabled={!canTiming} className="m-0 min-w-0 border-0 p-0 disabled:opacity-70">
-        <section className="grid gap-4 rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:p-6">
-          <div>
-            <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold", status.tone)}>
-              <span className="size-1.5 rounded-full bg-current" /> {status.label}
-            </span>
-            <div className="mt-3">
-              {d.enabled && selected.length ? <Countdown d={d} /> : <p className="text-[15px] text-akua-gray-500">{!d.enabled ? "La section est masquée sur l'accueil." : "Ajoutez au moins un produit pour afficher la section."}</p>}
+        <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-[16.5px] font-bold">Aperçu sur le site</h2>
+              <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold", status.tone)}>
+                <span className="size-1.5 rounded-full bg-current" /> {status.label}
+              </span>
             </div>
+            {end && d.enabled && selected.length > 0 && <p className="text-[12.5px] text-akua-gray-500 first-letter:uppercase">Fin : {fmtEnd.format(end)}</p>}
           </div>
-          <Toggle checked={d.enabled} onChange={(v) => set("enabled", v)} label="Afficher sur l'accueil" description="Sans produit, la section reste masquée automatiquement." icon={Timer} />
+          <div className="mt-4">
+            <Toggle checked={d.enabled} onChange={(v) => set("enabled", v)} label="Afficher sur l'accueil" description="Sans produit, la section reste masquée automatiquement." icon={Timer} />
+          </div>
+          <div inert className="mt-5 rounded-[12px] border border-dashed border-akua-gray-200 p-3 select-none md:p-5">
+            {d.enabled && selected.length ? (
+              <>
+                <SectionHeading
+                  title={
+                    <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <span>
+                        {d.title || "Offre spéciale"} <span className="text-akua-blue">{d.highlight}</span>
+                      </span>
+                      <PromoTimer timing={{ mode: d.mode, hours: d.hours, startedAt: d.startedAt, repeat: d.repeat }} />
+                    </span>
+                  }
+                />
+                <div className="mt-4 grid grid-cols-2 gap-2.5 md:mt-5 lg:grid-cols-4 lg:gap-4">
+                  {selected.slice(0, MAX_DEAL_PRODUCTS).map((p) => (
+                    <div key={p.id} className="min-w-0">
+                      <ProductCard product={p} />
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="py-8 text-center text-[14px] text-akua-gray-500">{!d.enabled ? "La section est masquée sur l'accueil." : "Ajoutez au moins un produit pour afficher la section."}</p>
+            )}
+          </div>
         </section>
       </fieldset>
 
@@ -387,7 +391,7 @@ export function DealsEditor() {
                         setTiming({ hours: x.h });
                       }}
                       className={cn(
-                        "h-10 rounded-full border px-4 text-[13.5px] font-semibold transition-colors",
+                        "h-10 rounded-[10px] border px-4 text-[13.5px] font-semibold transition-colors",
                         !customHours && d.hours === x.h ? "border-akua-blue bg-akua-blue-100 text-akua-blue" : "border-akua-gray-200 hover:border-akua-ink",
                       )}
                     >
@@ -397,7 +401,7 @@ export function DealsEditor() {
                   <button
                     type="button"
                     onClick={() => setCustomHours(true)}
-                    className={cn("h-10 rounded-full border px-4 text-[13.5px] font-semibold transition-colors", customHours ? "border-akua-blue bg-akua-blue-100 text-akua-blue" : "border-akua-gray-200 hover:border-akua-ink")}
+                    className={cn("h-10 rounded-[10px] border px-4 text-[13.5px] font-semibold transition-colors", customHours ? "border-akua-blue bg-akua-blue-100 text-akua-blue" : "border-akua-gray-200 hover:border-akua-ink")}
                   >
                     Autre
                   </button>
@@ -414,7 +418,7 @@ export function DealsEditor() {
                     </span>
                   )}
                 </div>
-                <div className="flex flex-col gap-3 rounded-[18px] bg-akua-page p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-[12px] bg-akua-page p-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-[13.5px]">
                     {end ? (
                       <>
@@ -438,25 +442,15 @@ export function DealsEditor() {
       {/* textes */}
       <fieldset disabled={!canTiming} className="m-0 min-w-0 border-0 p-0 disabled:opacity-70">
         <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
-          <h2 className="text-[16.5px] font-bold">Textes</h2>
+          <h2 className="text-[16.5px] font-bold">Titre de la section</h2>
+          <p className="mt-0.5 text-[13px] text-akua-gray-500">Affiché en capitales au-dessus des produits, le second texte en bleu. L&apos;aperçu ci-dessus se met à jour en direct.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Titre">
-              <input value={d.title} onChange={(e) => set("title", e.target.value)} className={inputCls()} />
+              <input value={d.title} onChange={(e) => set("title", e.target.value)} placeholder="Ex. Promo" className={inputCls()} />
             </Field>
-            <Field label="Sous-titre (en bleu)" hint="Proposé automatiquement selon la durée.">
-              <input value={d.highlight} onChange={(e) => set("highlight", e.target.value)} className={inputCls()} />
+            <Field label="Mot en bleu" hint="Proposé automatiquement selon la durée.">
+              <input value={d.highlight} onChange={(e) => set("highlight", e.target.value)} placeholder="Ex. Black Friday" className={inputCls()} />
             </Field>
-            <Field label="Phrase d'accroche" className="sm:col-span-2">
-              <input value={d.text} onChange={(e) => set("text", e.target.value)} className={inputCls()} />
-            </Field>
-          </div>
-          <div className="mt-4 rounded-[18px] bg-akua-page p-5">
-            <p className="text-[26px] leading-[1.02] font-extrabold tracking-[-0.04em] md:text-[32px]">
-              {d.title}
-              <br />
-              <span className="text-akua-blue">{d.highlight}</span>
-            </p>
-            <p className="mt-2 max-w-md text-[13.5px] text-akua-gray-500">{d.text}</p>
           </div>
         </section>
       </fieldset>
@@ -482,9 +476,9 @@ export function DealsEditor() {
             {selected.map((p, i) => {
               const pct = discountPercent(p.price, p.compareAtPrice) ?? 0;
               return (
-                <li key={p.id} className="flex items-center gap-3 rounded-[18px] border border-akua-gray-200 p-2.5 pr-3">
+                <li key={p.id} className="flex items-center gap-3 rounded-[12px] border border-akua-gray-200 p-2.5 pr-3">
                   <span className="w-5 shrink-0 text-center text-[12.5px] font-bold text-akua-gray-500 tabular-nums">{i + 1}</span>
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[14px] bg-akua-tile">
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[10px] bg-akua-tile">
                     {p.images[0] && <Image src={p.images[0]} alt="" fill sizes="56px" className="object-contain p-1" unoptimized={p.images[0].startsWith("data:")} />}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -540,7 +534,7 @@ export function DealsEditor() {
               );
             })}
             {selected.length === 0 && (
-              <li className="rounded-[18px] border border-dashed border-akua-gray-200 px-4 py-8 text-center text-[13.5px] text-akua-gray-500">Aucun produit : la section « Offre spéciale » ne s&apos;affichera pas sur l&apos;accueil.</li>
+              <li className="rounded-[12px] border border-dashed border-akua-gray-200 px-4 py-8 text-center text-[13.5px] text-akua-gray-500">Aucun produit : la section « Offre spéciale » ne s&apos;affichera pas sur l&apos;accueil.</li>
             )}
           </ul>
           <p className="mt-3 text-[12.5px] text-akua-gray-500">

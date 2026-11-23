@@ -2,7 +2,7 @@
 
 import { useSitePath } from "@/lib/use-site-path";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, Menu, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,6 +17,8 @@ import { useCatalog } from "@/components/catalog-provider";
 import { discountPercent } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
+import { SearchTrigger } from "@/components/search/search-trigger";
+import { FilterIcon } from "@/components/search/filter-icon";
 import { selectCount, selectTotal, useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUI } from "@/store/ui";
@@ -33,6 +35,7 @@ const NAV: {
   { label: "Promotions", href: "/boutique/promos", mega: "offers", match: ["/boutique/promos"] },
   { label: "Packs", href: "/packs" },
   { label: "Vente en gros", href: "/vente-en-gros" },
+  { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -234,14 +237,8 @@ export function SiteHeader() {
             <div className="hidden h-[76px] items-center gap-5 md:flex lg:gap-8">
               <Logo priority className="h-12 shrink-0" />
 
-              <div className="mx-auto flex h-12 w-full max-w-[680px] min-w-0 items-stretch rounded-[10px] border border-akua-gray-200 bg-akua-white transition-[border-color,box-shadow] focus-within:border-akua-blue hover:border-akua-blue hover:shadow-[0_0_0_4px_rgb(31_91_255/0.1)]">
-                <button type="button" onClick={openSearch} className="flex min-w-0 flex-1 items-center gap-2.5 pl-4 text-left text-[14px] text-akua-gray-500">
-                  <span className="min-w-0 flex-1 truncate">Rechercher un produit, une marque…</span>
-                  <kbd className="mr-3 hidden rounded-md border border-akua-gray-200 px-1.5 py-0.5 font-sans text-[11px] font-medium xl:inline">⌘K</kbd>
-                </button>
-                <button type="button" onClick={openSearch} aria-label="Rechercher" className="btn-shine glow-blue -my-px -mr-px grid w-14 shrink-0 place-items-center rounded-r-[10px] bg-akua-blue text-akua-white hover:bg-akua-blue-600">
-                  <Search aria-hidden className="relative z-[2] size-5" strokeWidth={2.2} />
-                </button>
+              <div className="mx-auto w-full max-w-[680px] min-w-0">
+                <SearchTrigger onOpen={openSearch} size="desktop" />
               </div>
 
               <div className="flex shrink-0 items-center gap-1 lg:gap-2">
@@ -261,7 +258,7 @@ export function SiteHeader() {
                   <span className={actionLabel}>Favoris</span>
                 </Link>
                 <Link href="/panier" aria-label="Mon panier" className={action}>
-                  <span className="relative">
+                  <span data-cart-target className="relative">
                     <ShoppingBag aria-hidden className="size-6" strokeWidth={1.7} />
                     <span className={badge}>{hydrated ? count : 0}</span>
                   </span>
@@ -281,14 +278,16 @@ export function SiteHeader() {
               </div>
               {/* recherche et filtres sur la même ligne */}
               <div className={cn("mb-2.5 flex items-stretch gap-2", compact && "mt-2.5")}>
-                <button type="button" onClick={openSearch} aria-label="Rechercher un produit" className="flex h-11 min-w-0 flex-1 items-stretch rounded-[10px] border border-akua-gray-200 bg-akua-white text-left text-[14px] text-akua-gray-500">
-                  <span className="flex min-w-0 flex-1 items-center truncate pl-3.5">Rechercher un produit…</span>
-                  <span aria-hidden className="-my-px -mr-px grid w-12 shrink-0 place-items-center rounded-r-[10px] bg-akua-blue text-akua-white">
-                    <Search className="size-[18px]" strokeWidth={2.3} />
-                  </span>
-                </button>
-                <button type="button" onClick={openFilters} aria-label="Filtrer les produits" className="flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] border border-akua-ink bg-akua-white px-3 text-[13.5px] font-semibold text-akua-ink transition-colors active:bg-akua-ink active:text-akua-white">
-                  <SlidersHorizontal aria-hidden className="size-[18px]" strokeWidth={2} />
+                <div className="min-w-0 flex-1">
+                  <SearchTrigger onOpen={openSearch} size="mobile" />
+                </div>
+                <button
+                  type="button"
+                  onClick={openFilters}
+                  aria-label="Filtrer les produits"
+                  className="group/filter flex h-11 shrink-0 items-center gap-1.5 rounded-[12px] bg-akua-ink px-3.5 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua active:scale-95 active:bg-akua-blue"
+                >
+                  <FilterIcon />
                   <span className="max-[359px]:hidden">Filtrer</span>
                 </button>
               </div>
@@ -307,7 +306,7 @@ export function SiteHeader() {
               }}
               onClick={() => setMega("shop")}
               aria-expanded={mega === "shop"}
-              className={cn("flex shrink-0 items-center gap-2.5 px-4 text-[13px] font-bold tracking-[0.04em] whitespace-nowrap uppercase transition-colors lg:w-[264px]", mega === "shop" ? "bg-akua-blue text-akua-white" : "bg-akua-ink text-akua-white hover:bg-akua-blue")}
+              className={cn("flex shrink-0 items-center gap-2.5 px-4 text-[13px] font-bold tracking-[0.04em] whitespace-nowrap uppercase transition-colors xl:w-[264px]", mega === "shop" ? "bg-akua-blue text-akua-white" : "bg-akua-ink text-akua-white hover:bg-akua-blue")}
             >
               <Menu aria-hidden className="size-[18px]" strokeWidth={2.2} />
               <span className="hidden lg:inline">Toutes les catégories</span>
@@ -326,11 +325,11 @@ export function SiteHeader() {
                       setHover(n.href);
                       setMega(n.mega ?? null);
                     }}
-                    className={cn("relative flex shrink-0 items-center gap-1 px-2 text-[12px] font-bold tracking-[0.04em] whitespace-nowrap uppercase transition-colors lg:px-4 lg:text-[13px] lg:tracking-[0.05em]", active ? "text-akua-blue" : "text-akua-ink hover:text-akua-blue")}
+                    className={cn("relative flex shrink-0 items-center gap-1 px-1.5 text-[11.5px] font-bold tracking-[0.02em] whitespace-nowrap uppercase transition-colors lg:px-2.5 lg:text-[12.5px] lg:tracking-[0.03em] xl:px-4 xl:text-[13px] xl:tracking-[0.05em]", active ? "text-akua-blue" : "text-akua-ink hover:text-akua-blue")}
                   >
                     {n.label}
                     {n.mega && <ChevronDown aria-hidden className={cn("size-3.5 transition-transform", mega === n.mega && "rotate-180")} strokeWidth={2.4} />}
-                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-2 bottom-0 h-[3px] bg-akua-blue lg:inset-x-4" />}
+                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-1.5 bottom-0 h-[3px] bg-akua-blue lg:inset-x-2.5 xl:inset-x-4" />}
                   </Link>
                 );
               })}

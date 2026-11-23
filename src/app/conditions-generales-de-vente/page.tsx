@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales de vente",
-  description: `Conditions générales de vente d'${SITE_NAME} : commande sur WhatsApp, prix, paiement, livraison et expédition, retrait en boutique, vente en gros, garantie et retours.`,
+  description: `Conditions générales de vente d'${SITE_NAME} : commande sur WhatsApp, packs, prix, paiement, livraison et expédition, retrait en boutique, vente en gros, garantie et retours.`,
   alternates: { canonical: "/conditions-generales-de-vente" },
 };
 
@@ -48,6 +48,23 @@ const SECTIONS: LegalSection[] = [
           Les produits sont proposés dans la limite des stocks disponibles. La disponibilité affichée sur le site est indicative : elle est vérifiée et confirmée au moment de la
           validation de la commande sur WhatsApp. En cas d&apos;indisponibilité, le Vendeur en informe le Client et lui propose un produit équivalent, un délai d&apos;approvisionnement ou
           l&apos;annulation de l&apos;article concerné.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: "packs",
+    title: "Packs prêts à l'emploi",
+    body: (
+      <>
+        <P>
+          Le Vendeur propose des <B>packs prêts à l&apos;emploi</B> (gaming, bureau, études…) qui réunissent un appareil et ses accessoires. Le contenu exact de chaque pack est détaillé
+          sur sa fiche produit, que le Client est invité à consulter avant de commander.
+        </P>
+        <P>
+          Le pack est vendu à un prix global, indiqué sur sa fiche. Le prix barré éventuellement affiché correspond au prix habituellement pratiqué par le Vendeur pour le même
+          ensemble ; l&apos;économie annoncée en découle. Si un élément du pack devient indisponible, le Vendeur en informe le Client sur WhatsApp avant toute confirmation et lui
+          propose un élément équivalent ou l&apos;ajustement du prix.
         </P>
       </>
     ),
@@ -163,7 +180,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          La livraison et l&apos;expédition sont possibles. Le Client indique son pays, sa ville et son adresse lors de la commande ; la possibilité d&apos;envoi vers sa destination, la
+          La livraison et l&apos;expédition sont possibles au Togo et dans la sous-région. Le Client indique son pays, sa ville et son adresse lors de la commande ; la possibilité d&apos;envoi vers sa destination, la
           solution de transport, les frais et le délai sont convenus avec lui sur WhatsApp avant toute confirmation et tout paiement. Le Vendeur peut refuser une expédition qu&apos;il
           n&apos;est pas en mesure d&apos;assurer dans de bonnes conditions.
         </P>
@@ -302,8 +319,8 @@ export default function CgvPage() {
     <LegalPage
       eyebrow="Conditions générales de vente"
       title="Conditions générales de vente"
-      intro="Comment se passent la commande, le paiement, la livraison et l'expédition, le retrait en boutique, la vente en gros, la garantie et les retours chez AKUA.SERVICE."
-      updated="13 novembre 2026"
+      intro="Comment se passent la commande, les packs, le paiement, la livraison et l'expédition, le retrait en boutique, la vente en gros, la garantie et les retours chez AKUA.SERVICE."
+      updated="22 novembre 2026"
       sections={SECTIONS}
       related={{ label: "Politique de confidentialité", href: "/politique-de-confidentialite" }}
     />

@@ -19,7 +19,7 @@ export function ProductGallery({ product }: { product: Product }) {
 
   return (
     <div className="lg:sticky lg:top-[144px]">
-      <div className="group relative aspect-square overflow-hidden rounded-[12px] bg-akua-tile">
+      <div data-fly-image className="group relative aspect-square overflow-hidden rounded-[12px] bg-akua-tile">
         <motion.div key={i} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 transition-transform duration-700 ease-akua md:group-hover:scale-[1.08]">
           <ProductVisual product={product} src={images[i]} sizes="(min-width:1024px) 50vw, 100vw" priority inset="p-[11%]" />
         </motion.div>

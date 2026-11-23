@@ -33,7 +33,6 @@ function CategoryDialog({ open, onOpenChange, initial }: { open: boolean; onOpen
   const [manual, setManual] = useState(false);
   const [q, setQ] = useState("");
   const [error, setError] = useState("");
-  const [shortName, setShortName] = useState("");
   const [image, setImage] = useState<string | undefined>();
   const [groups, setGroups] = useState<string[]>([]);
   const file = useRef<HTMLInputElement>(null);
@@ -48,7 +47,6 @@ function CategoryDialog({ open, onOpenChange, initial }: { open: boolean; onOpen
 
   useEffect(() => {
     if (!open) return;
-    setShortName(initial?.shortName ?? "");
     setImage(initial?.image);
     setGroups(initial?.groups?.map((g) => g.name) ?? []);
     setName(initial?.name ?? "");
@@ -82,7 +80,8 @@ function CategoryDialog({ open, onOpenChange, initial }: { open: boolean; onOpen
         id: initial?.id ?? newCategoryId(),
         slug: initial?.slug ?? slug,
         name: name.trim(),
-        shortName: shortName.trim() || undefined,
+        // le nom complet s'affiche partout : plus de nom court
+        shortName: undefined,
         icon: icon || "console",
         description: description.trim() || undefined,
         image,
@@ -162,9 +161,6 @@ function CategoryDialog({ open, onOpenChange, initial }: { open: boolean; onOpen
               </div>
               <div className="flex min-w-0 flex-col gap-4">
                 <p className="rounded-[14px] bg-akua-page px-3.5 py-2.5 text-[12.5px] text-akua-gray-500">La photo d&apos;un produit représentatif : elle s&apos;affiche sur la carte de la catégorie, sur l&apos;accueil et dans les menus du site.</p>
-                <Field label="Nom court" optional hint="Pour les onglets et les petits écrans. Ex. « Ordinateurs ».">
-                  <input value={shortName} onChange={(e) => setShortName(e.target.value)} maxLength={22} className={inputCls()} />
-                </Field>
               </div>
             </div>
 
@@ -347,8 +343,8 @@ export function CategoriesView() {
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2">
-                      <span className="truncate text-[16px] font-bold">{c.name}</span>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="min-w-0 text-[16px] leading-tight font-bold">{c.name}</span>
                       <span className="shrink-0 rounded-full bg-akua-page px-2 py-0.5 text-[11.5px] font-semibold text-akua-gray-500 tabular-nums">{i + 1}</span>
                       {auto && <span className="shrink-0 rounded-full bg-akua-ink px-2 py-0.5 text-[11px] font-semibold text-akua-white">Automatique</span>}
                     </p>

@@ -71,6 +71,7 @@ export function ProductCard({ product, className, priority, sizes = "(min-width:
 
   return (
     <article
+      data-fly-source
       className={cn(
         "glow-card group @container flex h-full flex-col overflow-hidden rounded-[12px] border border-akua-gray-200 bg-akua-white",
         className,
@@ -87,7 +88,7 @@ export function ProductCard({ product, className, priority, sizes = "(min-width:
 
       {/* informations */}
       <div className="flex flex-1 flex-col p-3 @min-[250px]:p-4">
-        <p className="truncate text-[10px] font-semibold tracking-[0.1em] text-akua-gray-500 uppercase @min-[250px]:text-[10.5px]">{shelfLabel(product, categories)}</p>
+        <p className="text-[10px] leading-snug font-semibold tracking-[0.08em] text-akua-gray-500 uppercase [overflow-wrap:anywhere] @min-[250px]:text-[10.5px] @min-[250px]:tracking-[0.1em]">{shelfLabel(product, categories)}</p>
         <h3 className="mt-1 line-clamp-2 min-h-[2.6em] text-[13.5px] leading-[1.3] font-semibold text-akua-ink @min-[250px]:text-[15px]">
           <Link href={href} className="transition-colors hover:text-akua-blue">
             {product.name}

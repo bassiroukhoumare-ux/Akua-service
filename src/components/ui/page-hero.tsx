@@ -13,11 +13,10 @@ interface PageHeroProps {
   children?: React.ReactNode;
 }
 
-/** En-tête de page : dégradé bleu léger, fil d'Ariane, titre, visuel produit. */
+/** En-tête de page sur fond blanc : fil d'Ariane, titre, visuel produit. */
 export function PageHero({ eyebrow, title, text, icon: Icon, image, children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-akua-gray-200">
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--akua-blue-100)_80%,var(--akua-white))_0%,var(--akua-white)_100%)]" />
       <div className="container-akua relative grid items-center gap-6 py-8 md:grid-cols-[1fr_auto] md:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 text-[12.5px] text-akua-gray-500">

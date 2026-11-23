@@ -15,15 +15,15 @@ import { type Actor, type StoredActivity, useAdminCatalog } from "./admin-catalo
 
 /** Emplacements d'image de l'accueil et leur format imposé. */
 export type SlotId = "poster" | "banner" | "hero1" | "hero2" | "hero3";
-/** Les 3 bannières de l'accueil, dans l'ordre de défilement. */
-export const HERO_SLOTS = ["hero1", "hero2", "hero3"] as const;
+/** La bannière de l'accueil modifiable dans l'admin (les emplacements 2 et 3 ne sont plus utilisés). */
+export const HERO_SLOTS = ["hero1"] as const;
 /** Format des bannières de l'accueil : 16:5, soit 1920 × 600 px. */
 export const HERO_FORMAT = { ratio: 16 / 5, ratioLabel: "16:5", width: 1920, height: 600 };
 const heroHint = "Format 1920 × 600 px (16:5). L'image est recadrée automatiquement à ce format.";
 export const SLOTS: Record<SlotId, { label: string; ratio: number; ratioLabel: string; width: number; height: number; hint: string }> = {
   poster: { label: "Affiche portrait", ratio: 4 / 5, ratioLabel: "4:5", width: 1200, height: 1500, hint: "À droite de la bannière sur ordinateur, sous la bannière sur mobile." },
   banner: { label: "Bannière horizontale", ratio: 3, ratioLabel: "3:1", width: 1500, height: 500, hint: "Juste sous les catégories, sur ordinateur et sur mobile." },
-  hero1: { label: "Bannière 1", ...HERO_FORMAT, hint: heroHint },
+  hero1: { label: "Bannière de l'accueil", ...HERO_FORMAT, hint: heroHint },
   hero2: { label: "Bannière 2", ...HERO_FORMAT, hint: heroHint },
   hero3: { label: "Bannière 3", ...HERO_FORMAT, hint: heroHint },
 };
@@ -111,10 +111,10 @@ const initialDeals: DealsConfig = {
 };
 
 export const HOME_SECTION_META: Record<HomeSectionId, { label: string; description: string; editable?: boolean }> = {
-  platforms: { label: "Bandeau des plateformes", description: "Logos des marques et plateformes (PS5, Switch, HP, Apple…) qui défilent sous la bannière." },
+  platforms: { label: "Bandeau des marques", description: "Logos des marques et plateformes (PS5, Switch, HP, Apple…) qui défilent en bas de l'accueil." },
   deals: { label: "Offre spéciale", description: "Compte à rebours et 4 produits en promotion, choisis dans « Offre spéciale »." },
-  catalogue: { label: "Nos produits disponibles", description: "Le catalogue avec ses onglets par catégorie (16 produits, puis « Afficher plus »).", editable: true },
-  packs: { label: "Packs prêts à l'emploi", description: "Un pack par univers (gaming, informatique, tablettes…), le premier mis en avant.", editable: true },
+  catalogue: { label: "Nos produits disponibles", description: "Le catalogue avec ses filtres : 20 produits (4 lignes sur ordinateur), puis « Afficher plus ».", editable: true },
+  packs: { label: "Affiche des packs", description: "L'affiche « Packs prêts à l'emploi » sous le catalogue, qui mène à la page des packs." },
   faq: { label: "Questions fréquentes et contact", description: "Les questions fréquentes et le bloc « Écrivez-nous ».", editable: true },
 };
 

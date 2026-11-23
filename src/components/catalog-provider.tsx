@@ -21,5 +21,5 @@ export const useCatalog = () => useContext(Ctx);
 export function shelfLabel(product: { categoryId: string; group?: string }, categories: Category[]) {
   const c = categories.find((x) => x.id === product.categoryId);
   if (!c) return "";
-  return c?.groups?.find((g) => g.slug === product.group)?.name ?? c?.shortName ?? c?.name ?? "";
+  return c?.groups?.find((g) => g.slug === product.group)?.name ?? c?.name ?? "";
 }

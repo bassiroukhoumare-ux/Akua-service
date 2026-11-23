@@ -291,9 +291,7 @@ function AnnouncementPanel() {
     <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-akua-blue-100 text-akua-blue">
-            <Megaphone aria-hidden className="size-5" strokeWidth={1.8} />
-          </span>
+          <Megaphone aria-hidden className="mt-0.5 size-7 shrink-0 text-akua-blue" strokeWidth={1.5} />
           <div>
             <h2 className="text-[16.5px] font-bold">Bannière d&apos;annonce</h2>
             <p className="mt-0.5 text-[13px] text-akua-gray-500">Un bandeau tout en haut du site pour mettre en avant un code promo. Il disparaît seul quand le code expire.</p>
@@ -303,12 +301,12 @@ function AnnouncementPanel() {
 
       {/* aperçus */}
       <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="overflow-hidden rounded-[16px] border border-akua-gray-200">
+        <div className="overflow-hidden rounded-[12px] border border-akua-gray-200">
           <p className="bg-akua-page px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Ordinateur</p>
           <AnnouncementView a={a} code={code} preview onClose={() => {}} />
           <div className="h-10 bg-[linear-gradient(var(--akua-white),var(--akua-page))]" />
         </div>
-        <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[16px] border border-akua-gray-200">
+        <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[12px] border border-akua-gray-200">
           <p className="bg-akua-page px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Mobile</p>
           <AnnouncementView a={a} code={code} preview onClose={() => {}} />
           <div className="h-10 bg-[linear-gradient(var(--akua-white),var(--akua-page))]" />
@@ -339,7 +337,7 @@ function AnnouncementPanel() {
               key={tpl}
               type="button"
               onClick={() => set("message", tpl)}
-              className="h-8 rounded-full border border-dashed border-akua-gray-200 px-3 text-[12.5px] font-medium text-akua-gray-500 hover:border-akua-blue hover:text-akua-blue"
+              className="h-8 rounded-[8px] border border-dashed border-akua-gray-200 px-3 text-[12.5px] font-medium text-akua-gray-500 hover:border-akua-blue hover:text-akua-blue"
             >
               {tpl.replace("{CODE}", "CODE").replace("{REMISE}", "-20 %")}
             </button>
@@ -419,7 +417,7 @@ function CodeMenu({ c, onEdit, onDelete }: { c: PromoCode; onEdit: () => void; o
       {open && (
         <>
           <button type="button" aria-label="Fermer" className="fixed inset-0 z-30 cursor-default" onClick={() => setOpen(false)} />
-          <div role="menu" className="absolute top-full right-0 z-40 mt-1 w-52 rounded-[18px] border border-akua-gray-200 bg-akua-white p-1.5 shadow-[0_24px_60px_-24px_rgb(11_16_32/0.35)]">
+          <div role="menu" className="absolute top-full right-0 z-40 mt-1 w-52 rounded-[12px] border border-akua-gray-200 bg-akua-white p-1.5 shadow-[0_24px_60px_-24px_rgb(11_16_32/0.35)]">
             {can("promos", "edit") && (
               <button role="menuitem" type="button" className={item} onClick={run(onEdit)}>
                 <Pencil aria-hidden className="size-4 text-akua-gray-500" /> Modifier
@@ -458,7 +456,7 @@ function CopyChip({ code }: { code: string }) {
         } catch {}
       }}
       title="Copier le code"
-      className="inline-flex h-9 items-center gap-2 rounded-xl border border-dashed border-akua-ink/30 bg-akua-page px-3 font-mono text-[14.5px] font-bold tracking-[0.08em] transition-colors hover:border-akua-blue"
+      className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-dashed border-akua-ink/30 bg-akua-page px-3 text-[14.5px] font-extrabold tracking-[0.1em] transition-colors hover:border-akua-blue"
     >
       {code}
       {ok ? <Check aria-hidden className="size-3.5 text-[#128c4a]" strokeWidth={3} /> : <Copy aria-hidden className="size-3.5 text-akua-gray-500" />}
@@ -524,83 +522,93 @@ export function PromosView() {
             <p className="mt-1 text-[14px] text-akua-gray-500">Créez votre premier code pour l&apos;annoncer à vos clients.</p>
           </div>
         ) : (
-          <ul className="divide-y divide-akua-gray-200 border-t border-akua-gray-200">
+          <ul className="grid gap-3 border-t border-akua-gray-200 p-4 md:p-6 xl:grid-cols-2">
             {sorted.map((c) => {
               const st = promoStatus(c);
               const u = usage[c.code];
+              const live = st === "active";
+              const off = c.type === "percent" ? `-${c.value} %` : `-${formatFCFA(c.value)}`;
               return (
                 <li
                   key={c.id}
                   id={`code-${c.id}`}
                   className={cn(
-                    "flex scroll-mt-28 flex-col gap-3 px-5 py-4 transition-colors target:bg-akua-blue-100/60 md:flex-row md:items-center md:gap-5 md:px-6",
+                    "group/coupon relative flex min-w-0 scroll-mt-28 overflow-hidden rounded-[12px] border border-akua-gray-200 bg-akua-white transition-[border-color,transform] duration-300 target:border-akua-blue hover:-translate-y-0.5 hover:border-akua-blue/50",
                     (st === "expired" || st === "disabled") && "opacity-60",
                   )}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-3.5">
-                    <CopyChip code={c.code} />
+                  {/* talon du coupon : la réduction en grand */}
+                  <div className={cn("relative flex w-[92px] shrink-0 flex-col items-center justify-center px-2 py-4 text-center md:w-[112px]", live ? "bg-akua-blue text-akua-white" : "bg-akua-page text-akua-gray-500")}>
+                    <TicketPercent aria-hidden className="size-5 opacity-80" strokeWidth={1.8} />
+                    <span className="mt-1.5 text-[19px] leading-none font-extrabold tracking-[-0.03em] md:text-[23px]">{off}</span>
+                    {c.minTotal ? <span className="mt-1.5 text-[10.5px] leading-tight font-semibold opacity-80">dès {formatFCFA(c.minTotal)}</span> : null}
+                  </div>
+                  {/* pointillés et encoches de détachement */}
+                  <span aria-hidden className="relative w-0 border-l-2 border-dashed border-akua-gray-200">
+                    <span className="absolute -top-2 -left-2 size-4 rounded-full border border-akua-gray-200 bg-akua-page" />
+                    <span className="absolute -bottom-2 -left-2 size-4 rounded-full border border-akua-gray-200 bg-akua-page" />
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-3 p-3.5 md:p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <CopyChip code={c.code} />
+                      <span className={cn("rounded-full px-2.5 py-1 text-[11.5px] font-semibold whitespace-nowrap", STATUS[st].tone)}>{STATUS[st].label}</span>
+                    </div>
                     <div className="min-w-0">
-                      <p className="truncate text-[14.5px] font-semibold">{c.label || promoLabel(c)}</p>
-                      <p className="text-[12.5px] text-akua-gray-500">
+                      <p className="text-[14px] leading-snug font-semibold">{c.label || promoLabel(c)}</p>
+                      <p className="mt-0.5 text-[12.5px] text-akua-gray-500">
                         {validity(c)}
                         {c.createdBy ? ` · créé par ${c.createdBy}` : ""}
                       </p>
                     </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setUsageOf(c.code)}
-                    className="group flex shrink-0 items-center gap-3 rounded-[16px] bg-akua-page px-3.5 py-2 text-left transition-colors hover:bg-akua-blue-100 md:w-[220px]"
-                  >
-                    <Receipt aria-hidden className="size-5 shrink-0 text-akua-gray-500 group-hover:text-akua-blue" strokeWidth={1.7} />
-                    <span className="min-w-0">
-                      <span className="block text-[13.5px] font-bold tabular-nums">Utilisé {u?.uses ?? 0} fois</span>
-                      <span className="block truncate text-[12px] text-akua-gray-500 group-hover:text-akua-blue">
-                        {u?.uses ? `-${formatFCFA(u.discount)} accordés · voir les commandes` : "Voir les commandes"}
-                      </span>
-                    </span>
-                  </button>
-                  <div className="flex items-center justify-between gap-2 md:justify-end">
-                    <span className={cn("rounded-full px-2.5 py-1 text-[12px] font-semibold whitespace-nowrap", STATUS[st].tone)}>{STATUS[st].label}</span>
-                    {can("promos", "edit") && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditing(c);
-                          setOpen(true);
-                        }}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-akua-gray-200 px-3.5 text-[13px] font-semibold transition-colors hover:border-akua-ink"
-                      >
-                        <Pencil aria-hidden className="size-3.5" /> Modifier
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-akua-gray-200 pt-3">
+                      <button type="button" onClick={() => setUsageOf(c.code)} className="group inline-flex min-w-0 items-center gap-2 text-left text-[12.5px]">
+                        <Receipt aria-hidden className="size-4 shrink-0 text-akua-gray-500 group-hover:text-akua-blue" strokeWidth={1.8} />
+                        <span className="font-bold tabular-nums">{u?.uses ?? 0} utilisation{(u?.uses ?? 0) > 1 ? "s" : ""}</span>
+                        <span className="truncate text-akua-gray-500 group-hover:text-akua-blue">{u?.uses ? `· -${formatFCFA(u.discount)}` : "· voir"}</span>
                       </button>
-                    )}
-                    <label className={cn("flex cursor-pointer items-center", !can("promos", "toggle") && "hidden")} title={c.active === false ? "Activer" : "Désactiver"}>
-                      <input
-                        type="checkbox"
-                        role="switch"
-                        aria-label={c.active === false ? `Activer ${c.code}` : `Désactiver ${c.code}`}
-                        checked={c.active !== false}
-                        onChange={() => toggle(c.id!, actor)}
-                        className="peer sr-only"
-                      />
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "relative h-7 w-12 rounded-full transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-akua-blue/25",
-                          c.active !== false ? "bg-akua-blue" : "bg-akua-gray-200",
+                      <div className="flex items-center gap-1.5">
+                        {can("promos", "edit") && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditing(c);
+                              setOpen(true);
+                            }}
+                            aria-label={`Modifier ${c.code}`}
+                            className="grid size-9 place-items-center rounded-[10px] border border-akua-gray-200 text-akua-gray-500 transition-colors hover:border-akua-ink hover:text-akua-ink"
+                          >
+                            <Pencil aria-hidden className="size-4" />
+                          </button>
                         )}
-                      >
-                        <span className={cn("absolute top-1 left-1 size-5 rounded-full bg-akua-white shadow transition-transform", c.active !== false && "translate-x-5")} />
-                      </span>
-                    </label>
-                    <CodeMenu
-                      c={c}
-                      onEdit={() => {
-                        setEditing(c);
-                        setOpen(true);
-                      }}
-                      onDelete={() => setToDelete(c)}
-                    />
+                        <label className={cn("flex cursor-pointer items-center", !can("promos", "toggle") && "hidden")} title={c.active === false ? "Activer" : "Désactiver"}>
+                          <input
+                            type="checkbox"
+                            role="switch"
+                            aria-label={c.active === false ? `Activer ${c.code}` : `Désactiver ${c.code}`}
+                            checked={c.active !== false}
+                            onChange={() => toggle(c.id!, actor)}
+                            className="peer sr-only"
+                          />
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "relative h-7 w-12 rounded-full transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-akua-blue/25",
+                              c.active !== false ? "bg-akua-blue" : "bg-akua-gray-200",
+                            )}
+                          >
+                            <span className={cn("absolute top-1 left-1 size-5 rounded-full bg-akua-white shadow transition-transform", c.active !== false && "translate-x-5")} />
+                          </span>
+                        </label>
+                        <CodeMenu
+                          c={c}
+                          onEdit={() => {
+                            setEditing(c);
+                            setOpen(true);
+                          }}
+                          onDelete={() => setToDelete(c)}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </li>
               );

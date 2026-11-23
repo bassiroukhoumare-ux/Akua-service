@@ -221,7 +221,7 @@ export function ShopView({ products, category, query }: { products: Product[]; c
               </Link>
               {categories.map((c) => (
                 <Link key={c.id} href={`/boutique/${c.slug}`} className={cn("h-10 shrink-0 rounded-full px-4 text-[13.5px] leading-10 font-medium whitespace-nowrap", category?.id === c.id ? "bg-akua-ink text-akua-white" : "bg-akua-white ring-1 ring-akua-gray-200")}>
-                  {c.shortName ?? c.name}
+                  {c.name}
                 </Link>
               ))}
             </div>
