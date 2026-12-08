@@ -12,7 +12,7 @@ export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=10008687308
 export const TIKTOK_URL = "https://www.tiktok.com/@akua.service.togo";
 export const TIKTOK_HANDLE = "@akua.service.togo";
 
-export const ADDRESS = "Agoè-Assiyéyé, à 50 m de la Poste, Lomé";
+export const ADDRESS = "Agoè-Assiyéyé, à 50 mètres de la Poste, Lomé – Togo";
 export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=6.2307916,1.1989111";
 // Position de la boutique : Agoè-Assiyéyé, à 50 m du bureau de poste. Pour un repère plus précis,
 // collez le lien Google Maps de la boutique dans l'admin (Paramètres › Localisation).

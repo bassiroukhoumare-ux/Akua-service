@@ -2,7 +2,7 @@
 
 import { useSitePath } from "@/lib/use-site-path";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, Menu, ShoppingBag } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, LayoutGrid, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,6 +17,7 @@ import { useCatalog } from "@/components/catalog-provider";
 import { discountPercent } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
+import { mixByCategory } from "@/lib/mix";
 import { SearchTrigger } from "@/components/search/search-trigger";
 import { FilterIcon } from "@/components/search/filter-icon";
 import { selectCount, selectTotal, useCart } from "@/store/cart";
@@ -116,7 +117,8 @@ function OffersMenu({ onClose }: { onClose: () => void }) {
   const { products } = useCatalog();
   const money = useMoney();
   const all = products.filter((p) => p.compareAtPrice && p.compareAtPrice > p.price).sort((a, b) => (discountPercent(b.price, b.compareAtPrice) ?? 0) - (discountPercent(a.price, a.compareAtPrice) ?? 0));
-  const promos = all.slice(0, 12);
+  // catégories mélangées (2 produits au plus par catégorie) : le menu montre toute l'offre, pas seulement le gaming
+  const promos = mixByCategory(all, undefined, 2).slice(0, 12);
   return (
     <motion.div {...motionProps} className={panelWrap}>
       <div className={panel}>
@@ -297,7 +299,7 @@ export function SiteHeader() {
 
         {/* 3. Menu : « Toutes les catégories » puis les pages */}
         <div className="hidden border-b border-akua-gray-200 md:block">
-          <div className="container-akua relative flex h-12 items-stretch">
+          <div className="container-akua relative flex h-14 items-stretch">
             <button
               type="button"
               onMouseEnter={() => {
@@ -306,14 +308,19 @@ export function SiteHeader() {
               }}
               onClick={() => setMega("shop")}
               aria-expanded={mega === "shop"}
-              className={cn("flex shrink-0 items-center gap-2.5 px-4 text-[13px] font-bold tracking-[0.04em] whitespace-nowrap uppercase transition-colors xl:w-[264px]", mega === "shop" ? "bg-akua-blue text-akua-white" : "bg-akua-ink text-akua-white hover:bg-akua-blue")}
+              className={cn(
+                "group/cat my-2 flex shrink-0 items-center gap-2.5 rounded-[10px] px-3.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,color] duration-300 xl:w-[248px]",
+                mega === "shop" ? "bg-akua-ink text-akua-white" : "bg-akua-page text-akua-ink hover:bg-akua-blue-100 hover:text-akua-blue",
+              )}
             >
-              <Menu aria-hidden className="size-[18px]" strokeWidth={2.2} />
+              <LayoutGrid aria-hidden className="size-[18px] shrink-0 transition-transform duration-500 ease-akua group-hover/cat:-rotate-6" strokeWidth={1.8} />
               <span className="hidden lg:inline">Toutes les catégories</span>
               <span className="lg:hidden">Catégories</span>
               <ChevronDown aria-hidden className={cn("ml-auto hidden size-4 transition-transform lg:block", mega === "shop" && "rotate-180")} />
             </button>
-            <nav aria-label="Navigation principale" className="no-scrollbar flex min-w-0 flex-1 items-stretch overflow-x-auto pl-1.5 lg:pl-4">
+            {/* fine séparation entre le bouton des catégories et les liens */}
+            <span aria-hidden className="my-4 ml-3 w-px shrink-0 bg-akua-gray-200 lg:ml-5" />
+            <nav aria-label="Navigation principale" className="no-scrollbar flex min-w-0 flex-1 items-stretch overflow-x-auto pl-1 lg:pl-2">
               {NAV.map((n) => {
                 const on = indicator === n.href;
                 const active = on || isActive(n.href, n.match);
@@ -325,11 +332,11 @@ export function SiteHeader() {
                       setHover(n.href);
                       setMega(n.mega ?? null);
                     }}
-                    className={cn("relative flex shrink-0 items-center gap-1 px-1.5 text-[11.5px] font-bold tracking-[0.02em] whitespace-nowrap uppercase transition-colors lg:px-2.5 lg:text-[12.5px] lg:tracking-[0.03em] xl:px-4 xl:text-[13px] xl:tracking-[0.05em]", active ? "text-akua-blue" : "text-akua-ink hover:text-akua-blue")}
+                    className={cn("relative flex shrink-0 items-center gap-1 px-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-300 lg:px-3 lg:text-[14.5px] xl:px-4", active ? "text-akua-ink" : "text-akua-gray-500 hover:text-akua-ink")}
                   >
                     {n.label}
-                    {n.mega && <ChevronDown aria-hidden className={cn("size-3.5 transition-transform", mega === n.mega && "rotate-180")} strokeWidth={2.4} />}
-                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-1.5 bottom-0 h-[3px] bg-akua-blue lg:inset-x-2.5 xl:inset-x-4" />}
+                    {n.mega && <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", mega === n.mega && "rotate-180")} strokeWidth={2.2} />}
+                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-akua-blue lg:inset-x-3 xl:inset-x-4" />}
                   </Link>
                 );
               })}

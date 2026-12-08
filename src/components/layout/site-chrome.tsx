@@ -2,7 +2,7 @@
 
 import { useSitePath } from "@/lib/use-site-path";
 import { AddedToast } from "@/components/cart/added-toast";
-import { CartBar, WhatsAppFab } from "@/components/cart/whatsapp-order-bar";
+import { WhatsAppFab } from "@/components/cart/whatsapp-order-bar";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
@@ -27,7 +27,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Footer />
       <MobileBottomNav />
       <MobileMenu />
-      <CartBar />
       <WhatsAppFab />
       <AddedToast />
       <SearchDialog />

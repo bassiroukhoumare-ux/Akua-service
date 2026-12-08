@@ -18,7 +18,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <P>
           Les présentes conditions générales de vente (ci-après les « CGV ») régissent les ventes de produits proposées par <B>{SITE_NAME}</B>, entreprise établie à Lomé (Togo), Agoè-Assiyéyé,
-          à 50 m de la Poste, et spécialisée dans la vente de consoles et jeux vidéo, d&apos;ordinateurs, de tablettes, d&apos;accessoires informatiques, d&apos;équipements électroniques,
+          à 50 mètres de la Poste, et spécialisée dans la vente de consoles et jeux vidéo, d&apos;ordinateurs, de tablettes, d&apos;accessoires informatiques, d&apos;équipements électroniques,
           d&apos;audio et d&apos;objets connectés (ci-après « le Vendeur »), à toute personne physique ou morale passant commande (ci-après « le Client »).
         </P>
         <P>
@@ -142,7 +142,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          Le Client peut choisir de retirer sa commande en boutique, à Lomé (Agoè-Assiyéyé, à 50 m de la Poste), du lundi au samedi de 8 h à 20 h, aux jour et heure sélectionnés lors de la
+          Le Client peut choisir de retirer sa commande en boutique, à Lomé (Agoè-Assiyéyé, à 50 mètres de la Poste), du lundi au samedi de 8 h à 20 h, aux jour et heure sélectionnés lors de la
           commande. La boutique est fermée le dimanche. Le créneau choisi est confirmé par le Vendeur sur WhatsApp.
         </P>
         <P>

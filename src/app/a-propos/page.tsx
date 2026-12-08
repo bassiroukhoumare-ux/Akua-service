@@ -1,4 +1,4 @@
-import { Clock, MapPin, MessageCircleMore, Navigation, Sparkle, Store, Truck, Warehouse } from "lucide-react";
+import { Clock, Globe2, MapPin, MessageCircleMore, Navigation, ShieldCheck, Sparkle, Store, Truck, Users, Warehouse } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,8 +26,16 @@ const card = "rounded-[12px] border border-akua-gray-200 bg-akua-white";
 const FACTS = [
   { icon: Warehouse, t: "Gros et détail", d: "Des commandes à l'unité ou en volume." },
   { icon: MessageCircleMore, t: "Commande sur WhatsApp", d: "Simple, rapide et confirmée par notre équipe." },
-  { icon: Truck, t: "Livraison et expédition", d: "Au Togo et dans la sous-région." },
-  { icon: Store, t: "Retrait en boutique", d: "Sur rendez-vous." },
+  { icon: ShieldCheck, t: "Testés et garantis", d: "Chaque appareil est vérifié avant la vente." },
+  { icon: Users, t: "Particuliers et pros", d: "Une offre adaptée à chaque besoin." },
+];
+
+/** Livraison et retrait (conditions reprises des conditions générales de vente). */
+const DELIVERY = [
+  { icon: Truck, t: "Partout au Togo", d: "Livraison à Lomé et dans les autres villes du pays." },
+  { icon: Globe2, t: "Dans la sous-région", d: "Expédition vers les pays voisins, selon la destination." },
+  { icon: MessageCircleMore, t: "Frais et délai confirmés", d: "Convenus avec vous sur WhatsApp, avant tout paiement." },
+  { icon: Store, t: "Retrait en boutique", d: "À Lomé, sur rendez-vous, du lundi au samedi." },
 ];
 
 
@@ -76,7 +84,8 @@ export default async function AboutPage() {
   const categories = all.filter((c) => c.slug !== "promos").map((c) => ({ ...c, image: c.image ?? categoryImages[c.id] }));
   const hours = summarizeHours(s.hours);
   const wa = `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour AKUA.SERVICE, j'ai une question.")}`;
-  const directions = s.mapsLink || mapsDirectionsUrl(s.lat, s.lng);
+  // guidage Google Maps jusqu'aux coordonnées GPS réglées dans l'admin (Paramètres)
+  const directions = mapsDirectionsUrl(s.lat, s.lng);
   const img = (id: string) => categories.find((c) => c.id === id)?.image;
   const audienceImages = { particuliers: img("cat-audio"), etudiants: img("cat-tablettes"), professionnels: img("cat-informatique"), gaming: img("cat-consoles") };
 
@@ -153,7 +162,7 @@ export default async function AboutPage() {
 
       {/* ------------------------------------------------ Notre mission */}
       <section id="mission" aria-labelledby="mission-titre" className="container-akua pt-12 md:pt-16">
-        <MissionSection header={<SectionTitle id="mission-titre" title="Notre mission" sub="Ce qui nous guide chaque jour." />} />
+        <MissionSection header={<SectionTitle id="mission-titre" title="Notre mission" sub="Nos engagements envers nos clients." />} />
       </section>
 
       {/* ------------------------------------------------ Ceux que nous accompagnons */}
@@ -200,6 +209,32 @@ export default async function AboutPage() {
       </section>
 
       {/* ------------------------------------------------ Où nous trouver */}
+      <section id="livraison" aria-labelledby="livraison-titre" className="container-akua pt-16 md:pt-24">
+        <SectionTitle id="livraison-titre" title="Livraison et expédition" sub="Au Togo et dans la sous-région.">
+          Où que vous soyez, nous vous faisons parvenir votre commande : à domicile au Togo, par expédition dans la sous-région, ou en retrait dans notre boutique de Lomé.
+        </SectionTitle>
+        <ul className="mt-9 grid grid-cols-2 border-y border-akua-gray-200 md:mt-12 lg:grid-cols-4">
+          {DELIVERY.map((x, n) => (
+            <li key={x.t}>
+              <Reveal
+                delay={n * 0.06}
+                className={cn(
+                  "group flex h-full flex-col items-center gap-2.5 px-3 py-6 text-center md:items-start md:gap-3 md:px-6 md:py-8 md:text-left",
+                  n % 2 === 1 && "border-l border-akua-gray-200",
+                  n >= 2 && "border-t border-akua-gray-200 lg:border-t-0",
+                  n === 2 && "lg:border-l",
+                  n === 0 && "lg:pl-0",
+                )}
+              >
+                <x.icon aria-hidden className="size-8 shrink-0 text-akua-blue transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1 group-hover:-rotate-6 md:size-9" strokeWidth={1.4} />
+                <span className="block text-[14.5px] leading-tight font-extrabold text-akua-ink md:text-[17px]">{x.t}</span>
+                <span className="block text-[12.5px] leading-snug text-akua-gray-500 md:text-[14.5px]">{x.d}</span>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="nous-trouver" aria-labelledby="nous-trouver-titre" className="container-akua pt-16 md:pt-24">
         <Reveal className={cn(card, "grid overflow-hidden lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]")}>
           <div className="p-6 md:p-10">
@@ -244,7 +279,6 @@ export default async function AboutPage() {
       {/* ------------------------------------------------ Notre promesse */}
       <section aria-label="Notre promesse" className="container-akua pt-16 md:pt-24">
         <Reveal className="relative overflow-hidden rounded-[12px] bg-akua-ink px-6 py-11 text-center md:px-12 md:py-16">
-          <div aria-hidden className="pointer-events-none absolute top-[-120px] left-1/2 h-[260px] w-[560px] -translate-x-1/2 animate-[akua-glow_6s_ease-in-out_infinite] rounded-full bg-akua-white/10 blur-3xl motion-reduce:animate-none" />
           <p className="relative text-[12px] font-bold tracking-[0.18em] text-akua-white/60 uppercase">AKUA.SERVICE</p>
           <p className="relative mx-auto mt-3 max-w-[820px] text-[25px] leading-[1.15] font-extrabold tracking-[-0.03em] text-akua-white text-balance md:text-[42px]" style={{ fontFamily: "var(--font-display)" }}>
             Bien plus qu&apos;une boutique, votre partenaire technologique.

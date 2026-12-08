@@ -79,8 +79,8 @@ export function HomeActions() {
       {/* fait glisser l'accueil jusqu'à la section suivante (les catégories) au lieu de quitter la page */}
       <a href="#categories" className={btn({ variant: "dark", size: "md", className: cn("group/go px-5 sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
         Découvrir
-        {/* une seule flèche, qui descend en rebondissant au survol */}
-        <ArrowDown aria-hidden className="size-[18px] shrink-0 group-hover/go:animate-[akua-nudge-down_0.9s_ease-in-out_infinite] motion-reduce:group-hover/go:animate-none" strokeWidth={2.2} />
+        {/* une seule flèche, qui descend légèrement au survol */}
+        <ArrowDown aria-hidden className="size-[18px] shrink-0 transition-transform duration-300 ease-akua group-hover/go:translate-y-[3px]" strokeWidth={2.2} />
       </a>
       <Link href="/a-propos" className={btn({ variant: "outline", size: "md", className: cn("group/go px-5 hover:border-akua-blue sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
         Qui sommes-nous&nbsp;?
@@ -177,7 +177,7 @@ export function CategoryRail({ categories }: { categories: Category[]; products?
           <Link href="/boutique" className="group/all flex h-full w-[96px] flex-col items-center gap-2 text-center md:w-full md:gap-3">
             <span className="relative grid aspect-square w-[72px] place-items-center rounded-full bg-akua-ink text-akua-white transition-[background-color,transform] duration-500 ease-akua group-hover/all:-translate-y-1 group-hover/all:bg-akua-blue group-active/all:bg-akua-blue md:w-full md:max-w-[88px] lg:max-w-[100px] xl:max-w-[112px]">
               {/* onde qui se propage au survol */}
-              <span aria-hidden className="absolute inset-0 rounded-full border-2 border-akua-blue opacity-0 group-hover/all:animate-[akua-ripple_1.4s_cubic-bezier(0.22,1,0.36,1)_infinite] motion-reduce:hidden" />
+              <span aria-hidden className="absolute inset-0 rounded-full border-2 border-akua-blue opacity-0 group-hover/all:animate-[akua-ripple_0.9s_cubic-bezier(0.22,1,0.36,1)_1] motion-reduce:hidden" />
               <AllIcon className="size-6 md:size-7 xl:size-8" />
             </span>
             <span className="w-full text-[9.5px] leading-[1.25] font-bold tracking-[0.03em] text-akua-ink uppercase transition-colors group-hover/all:text-akua-blue md:text-[10px] lg:text-[11.5px] xl:text-[12.5px]">Tout voir</span>

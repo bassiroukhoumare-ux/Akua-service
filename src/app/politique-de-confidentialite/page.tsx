@@ -16,7 +16,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          Le site est édité par <B>{SITE_NAME}</B>, entreprise établie à Lomé (Togo), Agoè-Assiyéyé, à 50 m de la Poste, qui est responsable du traitement des données personnelles collectées sur le site et lors des échanges
+          Le site est édité par <B>{SITE_NAME}</B>, entreprise établie à Lomé (Togo), Agoè-Assiyéyé, à 50 mètres de la Poste, qui est responsable du traitement des données personnelles collectées sur le site et lors des échanges
           sur WhatsApp liés à vos commandes.
         </P>
         <P>

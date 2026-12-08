@@ -38,8 +38,8 @@ export default async function ContactPage() {
 
       {/* 1. Écrivez-nous */}
       <section className="container-akua pt-5 md:pt-8">
-        <div className="relative overflow-hidden rounded-[12px] bg-akua-blue-100 px-6 py-9 md:px-12 md:py-14">
-          <div aria-hidden className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+        {/* directement sur le fond blanc, sans bloc coloré */}
+        <div className="relative border-b border-akua-gray-200 pt-2 pb-9 md:pb-12">
           <div className="relative grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
             <div>
               <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 text-[12.5px] text-akua-gray-500">
@@ -49,7 +49,7 @@ export default async function ContactPage() {
                 <span aria-hidden>›</span>
                 <span className="font-medium text-akua-ink">Contact</span>
               </nav>
-              <MessageCircleMore aria-hidden className="mt-6 size-10 text-akua-blue md:size-11" strokeWidth={1.4} />
+              <MessageCircleMore aria-hidden className="mt-6 size-10 text-akua-ink transition-[color,transform] duration-500 ease-akua hover:-translate-y-0.5 hover:text-akua-blue md:size-11" strokeWidth={1.4} />
               <h1 className="mt-4 max-w-2xl text-[32px] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-[48px]">
                 Une question ? Écrivez-nous, <span className="text-akua-blue">on répond vite.</span>
               </h1>
@@ -68,7 +68,7 @@ export default async function ContactPage() {
       </section>
 
       {/* 2. Horaires */}
-      <section aria-labelledby="horaires" className="container-akua pt-4 md:pt-5">
+      <section aria-labelledby="horaires" className="container-akua pt-8 md:pt-10">
         <div className={`${card} grid gap-6 p-6 md:p-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-12`}>
           <div>
             <div className="flex items-center justify-between gap-3 lg:justify-start">

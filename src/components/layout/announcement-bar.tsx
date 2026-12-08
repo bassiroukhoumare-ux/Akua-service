@@ -77,8 +77,6 @@ export function AnnouncementView({ a, code, onClose, preview }: { a: Announcemen
   const showTimer = a.countdown && code?.endsAt;
   return (
     <div role="region" aria-label="Annonce" className={cn("relative overflow-hidden", t.bar)}>
-      {/* reflet qui traverse la bande de temps en temps, pour attirer l'œil */}
-      <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 animate-[akua-sweep_6s_ease-in-out_infinite] bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.22),transparent)] motion-reduce:hidden" />
       <div className="relative mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 py-2 pr-11 pl-4 text-center md:min-h-11 md:pl-11">
         <span className="flex min-w-0 items-center gap-2 text-[12.5px] font-semibold sm:text-[13.5px]">
           <TicketPercent aria-hidden className="hidden size-[18px] shrink-0 sm:block" strokeWidth={1.8} />

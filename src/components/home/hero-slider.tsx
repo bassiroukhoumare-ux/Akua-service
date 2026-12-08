@@ -95,7 +95,7 @@ function PromoSlide({ pct }: { pct: number | null }) {
       className="bg-[linear-gradient(100deg,#f3f6ff_0%,#e4ecff_100%)] text-[#0b1020]"
       copy={
         <>
-          <span className={cn(label, "bg-akua-blue text-white")}>Black Friday</span>
+          <span className={cn(label, "bg-akua-blue text-white")}>Promotion exclusive</span>
           {pct ? (
             <p className="leading-none">
               <span className="block text-[2cqw] font-semibold text-akua-gray-500">Jusqu&apos;à</span>
@@ -239,7 +239,7 @@ export function HeroSlider({ deals, month, banners = [] }: { deals: Product[]; m
   const slides = custom
     ? banners.slice(0, 3).map((b, n) => ({ key: b.id, label: b.alt || `Bannière ${n + 1}`, node: <CustomSlide b={b} priority={n === 0} /> }))
     : [
-        { key: "promo", label: "Black Friday", node: <PromoSlide pct={best} /> },
+        { key: "promo", label: "Promotion exclusive", node: <PromoSlide pct={best} /> },
         { key: "saison", label: season.label, node: <SeasonSlide season={season} /> },
         { key: "confiance", label: "Testés, garantis, livrés", node: <TrustSlide /> },
       ];

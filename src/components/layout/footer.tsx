@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowUpRight, Clock, Globe2, MapPin, MessagesSquare, Navigation } from "lucide-react";
+import { ArrowUpRight, Clock, Globe2, MapPin, MessagesSquare, Navigation, Warehouse } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { useCatalog } from "@/components/catalog-provider";
 import { useShopSettings } from "@/components/shop-settings-provider";
 import { SocialBrandBadge } from "@/components/ui/social-brand";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import { summarizeHours } from "@/lib/shop-settings";
+import { mapsDirectionsUrl, summarizeHours } from "@/lib/shop-settings";
 
 const ORDER = [
   { label: "Toute la boutique", href: "/boutique" },
@@ -85,11 +85,12 @@ export function Footer() {
       <div className="container-akua grid gap-3 pt-10 md:grid-cols-2 md:pt-12">
         <div className={cardCls}>
           <p className={cardTitle}>
-            <MapPin aria-hidden className="size-4 text-akua-blue" strokeWidth={2} /> Notre boutique
+            <MapPin aria-hidden className="size-4 text-akua-blue" strokeWidth={2} /> Notre entreprise
           </p>
           <p className="mt-3 text-[17px] font-bold text-akua-ink">{s.address}</p>
           <p className="mt-1 text-[13px] text-akua-gray-500">Retrait des commandes sur rendez-vous.</p>
-          <a href={s.mapsLink || "/contact#carte"} target="_blank" rel="noopener" className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-akua-blue">
+          {/* guidage Google Maps jusqu'aux coordonnées GPS réglées dans l'admin (Paramètres) */}
+          <a href={mapsDirectionsUrl(s.lat, s.lng)} target="_blank" rel="noopener" className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-akua-blue">
             <Navigation aria-hidden className="size-4" /> Voir l&apos;itinéraire
           </a>
         </div>
@@ -114,8 +115,14 @@ export function Footer() {
       <div className="container-akua grid gap-10 pt-12 pb-10 md:pt-14 lg:grid-cols-[1.3fr_2fr] lg:gap-16">
         <div>
           <Logo className="h-14" />
-          <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-akua-gray-500">
-            <span className="font-semibold text-akua-ink">{s.tagline}.</span> Consoles, ordinateurs, tablettes, accessoires et équipements électroniques, en gros et au détail.
+          {/* présentation fournie par AKUA.SERVICE : slogan en évidence, description, puis l'offre gros / détail */}
+          <p className="mt-5 text-[19px] leading-tight font-extrabold tracking-[-0.02em] text-akua-ink md:text-[21px]">{s.tagline}.</p>
+          <p className="mt-3 max-w-md text-[14.5px] leading-[1.7] text-akua-gray-500">
+            <span className="font-semibold text-akua-ink">AKUA.SERVICE</span> vous propose une large gamme de consoles de jeux vidéo, d&apos;ordinateurs, de tablettes, d&apos;accessoires
+            informatiques et d&apos;équipements électroniques, répondant aux besoins des particuliers et des professionnels.
+          </p>
+          <p className="mt-4 inline-flex items-center gap-2 text-[15.5px] font-bold text-akua-blue md:text-[16.5px]">
+            <Warehouse aria-hidden className="size-[18px] shrink-0" strokeWidth={1.8} /> Vente en gros et au détail.
           </p>
           {socials.length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Réseaux sociaux">

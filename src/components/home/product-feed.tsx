@@ -16,16 +16,8 @@ import { cn } from "@/lib/utils";
 import type { Product } from "@/types/catalog";
 import { FeedControls } from "./feed-controls";
 import { useHomeFilters } from "./home-shell";
+import { mixByCategory } from "@/lib/mix";
 import { headingLink, SectionHeading } from "./section-heading";
-
-/** Mélange les catégories à tour de rôle : « Tous les produits » montre chaque univers dès la première ligne. */
-function interleave(products: Product[], order: string[]) {
-  const buckets = order.map((id) => products.filter((p) => p.categoryId === id));
-  const rest = products.filter((p) => !order.includes(p.categoryId));
-  const out: Product[] = [];
-  for (let i = 0; buckets.some((b) => i < b.length); i++) for (const b of buckets) if (b[i]) out.push(b[i]);
-  return [...out, ...rest];
-}
 
 const STEP = 10;
 /** au départ : 4 lignes de 5 produits sur ordinateur */
@@ -54,7 +46,7 @@ export function ProductFeed({ products, eyebrow = "Catalogue", title = "Nos prod
     if (sort === "prix-asc") return [...base].sort((a, b) => a.price - b.price);
     if (sort === "prix-desc") return [...base].sort((a, b) => b.price - a.price);
     if (sort === "nouveautes") return [...base].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-    return f.category ? base : interleave(base, realCats.map((c) => c.id));
+    return f.category ? base : mixByCategory(base, realCats.map((c) => c.id));
   }, [products, f, sort, realCats]);
 
   useEffect(() => setN(FIRST), [f, sort]);

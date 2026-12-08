@@ -446,10 +446,10 @@ export function DealsEditor() {
           <p className="mt-0.5 text-[13px] text-akua-gray-500">Affiché en capitales au-dessus des produits, le second texte en bleu. L&apos;aperçu ci-dessus se met à jour en direct.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Titre">
-              <input value={d.title} onChange={(e) => set("title", e.target.value)} placeholder="Ex. Promo" className={inputCls()} />
+              <input value={d.title} onChange={(e) => set("title", e.target.value)} placeholder="Ex. Promotion" className={inputCls()} />
             </Field>
             <Field label="Mot en bleu" hint="Proposé automatiquement selon la durée.">
-              <input value={d.highlight} onChange={(e) => set("highlight", e.target.value)} placeholder="Ex. Black Friday" className={inputCls()} />
+              <input value={d.highlight} onChange={(e) => set("highlight", e.target.value)} placeholder="Ex. exclusive" className={inputCls()} />
             </Field>
           </div>
         </section>

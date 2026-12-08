@@ -7,7 +7,7 @@ import { RotatingHint } from "./rotating-hint";
 /**
  * Barre de recherche de l'en-tête (ouvre la fenêtre de recherche) :
  * fond gris très clair, loupe à gauche, exemples qui défilent ; au survol ou au toucher,
- * le fond passe au blanc, le contour au bleu et la loupe pivote. Sans ombre portée.
+ * le fond passe au blanc, le contour au bleu et la loupe pivote. Sans ombre portée ni reflet.
  */
 export function SearchTrigger({ onOpen, size }: { onOpen: () => void; size: "desktop" | "mobile" }) {
   const desktop = size === "desktop";
@@ -34,8 +34,6 @@ export function SearchTrigger({ onOpen, size }: { onOpen: () => void; size: "des
           aria-label="Rechercher"
           className="group/go relative isolate m-1 flex shrink-0 items-center gap-2 overflow-hidden rounded-[9px] bg-akua-blue px-3.5 text-[13.5px] font-semibold text-akua-white transition-colors duration-300 hover:bg-akua-ink lg:px-4"
         >
-          {/* reflet qui traverse le bouton */}
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 -translate-x-full -skew-x-12 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.3),transparent)] transition-transform duration-[900ms] ease-akua group-hover/search:translate-x-[400%]" />
           <Search aria-hidden className="size-4 transition-transform duration-300 group-hover/go:scale-110" strokeWidth={2.4} />
           <span className="hidden lg:inline">Rechercher</span>
         </button>

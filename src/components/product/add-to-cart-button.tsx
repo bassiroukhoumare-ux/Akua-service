@@ -73,14 +73,12 @@ export function AddToCartButton({ product, variant = "outline", quantity = 1, cl
   /*
    * Bouton bleu. Au survol du bouton lui-même (souris uniquement, groupe nommé « atc » : la carte n'a aucun effet) :
    * le fond passe au noir, le texte glisse et s'efface, l'icône du panier se recentre avec un petit rebond,
-   * et un reflet traverse le bouton. Aucune ombre. Juste après l'ajout : bleu avec la coche « Ajouté ».
+   * sans reflet ni ombre. Juste après l'ajout : bleu avec la coche « Ajouté ».
    */
   const base =
     "group/atc relative isolate inline-flex items-center justify-center overflow-hidden bg-akua-blue font-semibold text-akua-white transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]";
   const hover = !done && "hover:bg-akua-ink";
-  const sheen = !done && (
-    <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 -translate-x-full -skew-x-12 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.22),transparent)] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/atc:translate-x-[400%]" />
-  );
+  const sheen = null; // pas de reflet qui balaie le bouton
   const icon = (size: string, hideNarrow = false) =>
     done ? (
       <Check aria-hidden className={cn(size, "shrink-0")} strokeWidth={2.5} />

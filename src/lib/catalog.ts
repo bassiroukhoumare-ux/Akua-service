@@ -2,6 +2,7 @@
 // Catalogue géré depuis l'espace admin (base Neon). Tant que rien n'a été enregistré depuis l'admin,
 // le site affiche ses données d'origine.
 
+import { mixByCategory } from "@/lib/mix";
 import { brandOf } from "@/lib/product-filters";
 import { banners } from "@/data/banners";
 import { categories as baseCategories } from "@/data/categories";
@@ -115,6 +116,8 @@ export async function getProducts(query: ProductQuery = {}): Promise<Product[]> 
           Number(!!b.isFeatured) - Number(!!a.isFeatured) ||
           (b.soldCount ?? 0) - (a.soldCount ?? 0),
       );
+      // promotions : les univers sont mélangés à tour de rôle pour ne pas montrer d'abord que du gaming
+      if (query.categorySlug === PROMO_SLUG) list = mixByCategory(list, [...categories].sort((a, b) => a.order - b.order).map((c) => c.id));
   }
   return list;
 }

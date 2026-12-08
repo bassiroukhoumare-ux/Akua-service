@@ -1,7 +1,6 @@
 import { Globe2, MessageCircleMore, ShieldCheck, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { IconTile } from "@/components/ui/icon-tile";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = { title: "Livraison et garantie", description: "Livraison et expédition possibles, frais et délai confirmés sur WhatsApp. Produits testés et garantis." };
@@ -27,23 +26,22 @@ export default async function DeliveryPage() {
       <PageHero word="Livraison" icon={Truck} eyebrow="Livraison et garantie" title="Livraison et expédition possibles" text="Où que vous soyez, écrivez-nous : nous confirmons avec vous l'envoi vers votre pays, les frais et le délai." />
       <div className="container-akua mt-10">
         <h2 className="font-display text-[26px] font-semibold md:text-[32px]">Comment ça se passe</h2>
-        <ol className="mt-6 grid gap-3 md:grid-cols-3">
+        {/* les trois étapes en rangée, séparées par de fines lignes (pas de cartes) */}
+        <ol className="mt-6 grid border-y border-akua-gray-200 md:grid-cols-3">
           {STEPS.map((x, i) => (
-            <li key={x.t} className="rounded-[12px] border border-akua-gray-200 p-5 md:p-6">
-              <div className="flex items-center justify-between">
-                <x.icon aria-hidden className="size-8 text-akua-blue" strokeWidth={1.5} />
-                <span className="grid size-7 place-items-center rounded-full bg-akua-ink text-[12.5px] font-bold text-akua-white">{i + 1}</span>
-              </div>
-              <p className="mt-4 text-[17px] font-bold">{x.t}</p>
+            <li key={x.t} className={`group py-6 md:px-7 md:py-8 ${i > 0 ? "border-t border-akua-gray-200 md:border-t-0 md:border-l" : "md:pl-0"}`}>
+              <x.icon aria-hidden className="size-8 text-akua-ink transition-[color,transform] duration-500 ease-akua group-hover:-translate-y-0.5 group-hover:-rotate-3 group-hover:text-akua-blue" strokeWidth={1.4} />
+              <p className="mt-4 text-[11.5px] font-bold tracking-[0.16em] text-akua-blue uppercase">Étape {i + 1}</p>
+              <p className="mt-1 text-[17px] font-bold">{x.t}</p>
               <p className="mt-1.5 text-[14px] leading-relaxed text-akua-gray-500">{x.d}</p>
             </li>
           ))}
         </ol>
 
-        <div id="garantie" className="mt-12 flex flex-col gap-5 rounded-[12px] bg-akua-tile p-8 md:flex-row md:items-center">
-          <IconTile icon={ShieldCheck} tone="solid" size="lg" shape="squircle" />
+        <div id="garantie" className="group mt-12 flex flex-col gap-4 border-b border-akua-gray-200 pb-10 md:flex-row md:items-center md:gap-6">
+          <ShieldCheck aria-hidden className="size-10 shrink-0 text-akua-ink transition-[color,transform] duration-500 ease-akua group-hover:-translate-y-0.5 group-hover:text-akua-blue" strokeWidth={1.4} />
           <div>
-            <h2 className="font-display text-[24px] font-semibold">Garantie AKUA.SERVICE</h2>
+            <h2 className="font-display text-[24px] font-semibold md:text-[28px]">Garantie AKUA.SERVICE</h2>
             <p className="mt-2 text-[14.5px] text-akua-gray-500">Tous nos produits sont testés et garantis.</p>
           </div>
         </div>

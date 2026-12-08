@@ -177,10 +177,10 @@ export default async function ProductPage({ params }: Props) {
         </section>
 
         {/* Infos ouvertes directement */}
-        <section aria-label="Informations pratiques" className="mt-4 grid gap-4 md:grid-cols-3">
-          {infos.map(({ icon: Icon, t, d }) => (
-            <div key={t} className="rounded-[12px] border border-akua-gray-200 p-6">
-              <Icon aria-hidden className="size-8 text-akua-ink" strokeWidth={1.4} />
+        <section aria-label="Informations pratiques" className="mt-6 grid border-y border-akua-gray-200 md:grid-cols-3">
+          {infos.map(({ icon: Icon, t, d }, i) => (
+            <div key={t} className={`group py-6 md:px-7 md:py-8 ${i > 0 ? "border-t border-akua-gray-200 md:border-t-0 md:border-l" : "md:pl-0"}`}>
+              <Icon aria-hidden className="size-8 text-akua-ink transition-[color,transform] duration-500 ease-akua group-hover:-translate-y-0.5 group-hover:-rotate-3 group-hover:text-akua-blue" strokeWidth={1.4} />
               <p className="mt-4 text-[16.5px] font-bold">{t}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-akua-gray-500">{d}</p>
             </div>

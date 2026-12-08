@@ -193,7 +193,7 @@ export function SearchDialog() {
 
           {q && results.length === 0 && (
             <div className="py-8 text-center">
-              <span className="mx-auto grid size-12 place-items-center rounded-full bg-akua-page">
+              <span className="mx-auto grid size-12 place-items-center">
                 <Search aria-hidden className="size-5 text-akua-gray-500" strokeWidth={1.8} />
               </span>
               <p className="mt-3 text-[15.5px] font-bold">Aucun produit pour « {q.trim()} »</p>
