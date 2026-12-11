@@ -14,11 +14,11 @@ export function SearchTrigger({ onOpen, size }: { onOpen: () => void; size: "des
   return (
     <div
       className={cn(
-        "group/search relative flex w-full min-w-0 items-stretch rounded-[12px] border border-akua-gray-200 bg-akua-page transition-[background-color,border-color,box-shadow] duration-300 ease-akua hover:border-akua-blue hover:bg-akua-white hover:shadow-[0_0_0_4px_rgb(31_91_255/0.1)] has-[button:active]:border-akua-blue has-[button:active]:bg-akua-white",
+        "group/search relative flex w-full min-w-0 items-stretch rounded-full border border-akua-gray-200 bg-akua-page transition-[background-color,border-color,box-shadow] duration-300 ease-akua hover:border-akua-blue hover:bg-akua-white hover:shadow-[0_0_0_4px_rgb(31_91_255/0.1)] has-[button:active]:border-akua-blue has-[button:active]:bg-akua-white",
         desktop ? "h-12" : "h-11",
       )}
     >
-      <button type="button" onClick={onOpen} aria-label="Rechercher un produit ou une marque" className="flex min-w-0 flex-1 items-center gap-2.5 pl-3.5 text-left text-[14px] text-akua-gray-500 md:pl-4">
+      <button type="button" onClick={onOpen} aria-label="Rechercher un produit ou une marque" className="flex min-w-0 flex-1 items-center gap-2.5 text-left text-[14px] text-akua-gray-500 pl-4 md:pl-5">
         <Search
           aria-hidden
           className="size-[18px] shrink-0 text-akua-blue transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/search:-rotate-12 group-hover/search:scale-115 group-active/search:scale-90"
@@ -32,7 +32,7 @@ export function SearchTrigger({ onOpen, size }: { onOpen: () => void; size: "des
           type="button"
           onClick={onOpen}
           aria-label="Rechercher"
-          className="group/go relative isolate m-1 flex shrink-0 items-center gap-2 overflow-hidden rounded-[9px] bg-akua-blue px-3.5 text-[13.5px] font-semibold text-akua-white transition-colors duration-300 hover:bg-akua-ink lg:px-4"
+          className="group/go relative isolate m-1 flex shrink-0 items-center gap-2 overflow-hidden rounded-full bg-akua-blue px-3.5 text-[13.5px] font-semibold text-akua-white transition-colors duration-300 hover:bg-akua-ink lg:px-4"
         >
           <Search aria-hidden className="size-4 transition-transform duration-300 group-hover/go:scale-110" strokeWidth={2.4} />
           <span className="hidden lg:inline">Rechercher</span>

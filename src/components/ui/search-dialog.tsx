@@ -112,7 +112,7 @@ export function SearchDialog() {
             type="button"
             onClick={close}
             aria-label="Fermer la recherche"
-            className="grid size-12 shrink-0 place-items-center rounded-[18px] text-akua-ink transition-colors hover:bg-akua-page sm:size-14"
+            className="grid size-12 shrink-0 place-items-center rounded-full text-akua-ink transition-colors hover:bg-akua-page sm:size-14"
           >
             <X aria-hidden className="size-5" strokeWidth={1.8} />
           </button>

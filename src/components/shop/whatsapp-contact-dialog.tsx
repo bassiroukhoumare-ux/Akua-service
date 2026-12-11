@@ -162,7 +162,7 @@ export function WhatsAppContactButton({
                 />
               </Field>
               <Field id="wa-phone" label="Téléphone" error={errors.phone}>
-                <input id="wa-phone" type="tel" inputMode="tel" value={f.phone} onChange={up("phone")} autoComplete="tel" placeholder="+228 90 00 00 00" className={field(errors.phone)} {...err("phone")} />
+                <input id="wa-phone" type="tel" inputMode="tel" value={f.phone} onChange={up("phone")} autoComplete="tel" placeholder="+228 XX XX XX XX" className={field(errors.phone)} {...err("phone")} />
               </Field>
               {f.country === OTHER && (
                 <Field id="wa-otherCountry" label="Nom de votre pays" error={errors.otherCountry} className="sm:col-span-2">

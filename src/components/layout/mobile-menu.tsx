@@ -51,7 +51,7 @@ export function MobileMenu() {
 
         <div className="flex items-center justify-between border-b border-akua-gray-200 px-5 py-3">
           <Logo className="h-10" />
-          <button type="button" onClick={close} aria-label="Fermer le menu" className="glow-soft grid size-10 place-items-center rounded-[10px] border border-akua-gray-200">
+          <button type="button" onClick={close} aria-label="Fermer le menu" className="glow-soft grid size-10 place-items-center rounded-full border border-akua-gray-200">
             <X aria-hidden className="size-5" />
           </button>
         </div>

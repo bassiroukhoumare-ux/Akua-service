@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Check, Clock, Copy, ExternalLink, Globe2, Loader2, LockKeyhole, LockKeyholeOpen, MapPin, Navigation, Plus, Send, Store, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Clock, Phone, Copy, ExternalLink, Globe2, Loader2, LockKeyhole, LockKeyholeOpen, MapPin, Navigation, Plus, Send, Store, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, XIcon, YouTubeIcon } from "@/components/ui/social-icons";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -67,6 +67,9 @@ function validate(s: ShopSettings): Errors {
   if (!Number.isFinite(s.lat) || Math.abs(s.lat) > 90 || !Number.isFinite(s.lng) || Math.abs(s.lng) > 180) e.coords = "Position invalide.";
   s.hours.forEach((h) => {
     if (h.open && h.from >= h.to) e[`h${h.day}`] = "L'heure de fermeture doit être après l'ouverture.";
+  });
+  (s.phones ?? []).forEach((n, i) => {
+    if (n.trim() && digits(n).length < 8) e[`phone${i}`] = "Numéro incomplet.";
   });
   s.socials.forEach((so) => {
     if (so.url && !/^https:\/\/\S+\.\S+/.test(so.url)) e[`s${so.id}`] = "Adresse complète attendue, commençant par https://";
@@ -162,6 +165,7 @@ export function SettingsView() {
     }
     const changed: string[] = [];
     if (s.whatsapp !== saved.whatsapp) changed.push("numéro WhatsApp");
+    if (JSON.stringify(s.phones ?? []) !== JSON.stringify(saved.phones ?? [])) changed.push("numéros de téléphone");
     if (JSON.stringify(s.hours) !== JSON.stringify(saved.hours)) changed.push("horaires");
     if (s.lat !== saved.lat || s.lng !== saved.lng || s.mapsLink !== saved.mapsLink) changed.push("localisation");
     if (JSON.stringify(s.socials) !== JSON.stringify(saved.socials)) changed.push("réseaux sociaux");
@@ -202,7 +206,7 @@ export function SettingsView() {
           </Section>
 
           {/* WhatsApp */}
-          <Section icon={() => <WhatsAppIcon size={20} variant="color" />} title="WhatsApp" description="Le numéro qui reçoit les commandes, les devis et les messages du site.">
+          <Section icon={() => <WhatsAppIcon size={20} variant="color" />} title="WhatsApp et téléphone" description="Le numéro WhatsApp reçoit les commandes, les devis et les messages du site. Il est aussi affiché en bas de chaque page, avec les autres numéros, pour appeler en un geste.">
             <Field id="set-whatsapp" label="Numéro WhatsApp" error={errors.whatsapp} hint="Avec l'indicatif du pays.">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input id="set-whatsapp" type="tel" inputMode="tel" value={s.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} className={cn(inputCls(errors.whatsapp), "sm:max-w-[300px]")} />
@@ -213,6 +217,42 @@ export function SettingsView() {
                 )}
               </div>
             </Field>
+          <div className="mt-5 border-t border-akua-gray-200 pt-5">
+              <p className="text-[14px] font-semibold text-akua-ink">Autres numéros affichés sur le site</p>
+              <p className="mt-0.5 text-[12.5px] text-akua-gray-500">Numéros d&apos;appel de la boutique. Le visiteur les touche pour vous appeler.</p>
+              <ul className="mt-3 flex flex-col gap-2">
+                {(s.phones ?? []).map((n, i) => (
+                  <li key={i}>
+                    <div className="flex items-center gap-2">
+                      <input
+                        id={`set-phone${i}`}
+                        type="tel"
+                        inputMode="tel"
+                        value={n}
+                        onChange={(e) => set("phones", (s.phones ?? []).map((x, k) => (k === i ? e.target.value : x)))}
+                        placeholder="+228 …"
+                        aria-label={`Numéro ${i + 2}`}
+                        className={cn(inputCls(errors[`phone${i}`]), "sm:max-w-[300px]")}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => set("phones", (s.phones ?? []).filter((_, k) => k !== i))}
+                        aria-label="Retirer ce numéro"
+                        className="grid size-10 shrink-0 place-items-center rounded-full text-akua-gray-500 hover:bg-akua-red/5 hover:text-akua-red"
+                      >
+                        <Trash2 aria-hidden className="size-4" />
+                      </button>
+                    </div>
+                    {errors[`phone${i}`] && <p className="mt-1 text-[12.5px] text-akua-red">{errors[`phone${i}`]}</p>}
+                  </li>
+                ))}
+              </ul>
+              {(s.phones ?? []).length < 3 && (
+                <button type="button" onClick={() => set("phones", [...(s.phones ?? []), ""])} className={btn({ variant: "outline", size: "md", className: "mt-3" })}>
+                  <Phone aria-hidden className="size-4" /> Ajouter un numéro
+                </button>
+              )}
+            </div>
           </Section>
 
           {/* localisation */}

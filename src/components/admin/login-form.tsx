@@ -74,7 +74,7 @@ export function LoginForm({ kind }: { kind: PortalKind }) {
               onChange={(e) => setIdentifier(e.target.value)}
               autoComplete="username"
               autoFocus
-              placeholder="+228 90 00 00 00"
+              placeholder="+228 XX XX XX XX"
               className={cn(field, border)}
             />
           </div>

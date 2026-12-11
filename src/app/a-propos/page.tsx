@@ -1,4 +1,4 @@
-import { Clock, Globe2, MapPin, MessageCircleMore, Navigation, ShieldCheck, Sparkle, Store, Truck, Users, Warehouse } from "lucide-react";
+import { Clock, Globe2, MapPin, MessageCircleMore, ShieldCheck, Sparkle, Store, Truck, Users, Warehouse } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import { btn } from "@/lib/btn";
 import { getCategories, loadSettings } from "@/lib/catalog";
 import { mapsDirectionsUrl, summarizeHours } from "@/lib/shop-settings";
 import { cn } from "@/lib/utils";
+import { contactLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -83,7 +84,7 @@ export default async function AboutPage() {
   const [all, s] = await Promise.all([getCategories(), loadSettings()]);
   const categories = all.filter((c) => c.slug !== "promos").map((c) => ({ ...c, image: c.image ?? categoryImages[c.id] }));
   const hours = summarizeHours(s.hours);
-  const wa = `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour AKUA.SERVICE, j'ai une question.")}`;
+  const wa = contactLink(s.whatsapp);
   // guidage Google Maps jusqu'aux coordonnées GPS réglées dans l'admin (Paramètres)
   const directions = mapsDirectionsUrl(s.lat, s.lng);
   const img = (id: string) => categories.find((c) => c.id === id)?.image;
@@ -197,7 +198,7 @@ export default async function AboutPage() {
                   </span>
                   {c.description && <p className="hidden text-[15px] leading-relaxed text-akua-gray-500 md:block">{c.description}</p>}
                   {/* bouton « Visiter » : rond avec flèche sur téléphone, pastille avec texte sur ordinateur */}
-                  <span className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-[10px] border border-akua-ink text-[14px] font-semibold text-akua-ink transition-[background-color,border-color,color] duration-300 group-hover:border-akua-blue group-hover:bg-akua-blue group-hover:text-akua-white md:h-11 md:px-5">
+                  <span className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-akua-ink text-[14px] font-semibold text-akua-ink transition-[background-color,border-color,color] duration-300 group-hover:border-akua-blue group-hover:bg-akua-blue group-hover:text-akua-white md:h-11 md:px-5">
                     <span className="hidden md:inline">Visiter</span>
                     <SwapArrow />
                   </span>
@@ -243,7 +244,7 @@ export default async function AboutPage() {
             </SectionTitle>
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 md:justify-start">
               <a href={directions} target="_blank" rel="noopener" className={btn({ variant: "dark", size: "md", className: "group/go" })}>
-                <Navigation aria-hidden className="size-4" /> Voir l&apos;itinéraire
+                <MapPin aria-hidden className="size-[18px]" /> Voir l&apos;itinéraire
               </a>
               <Link href="/contact" className={btn({ variant: "outline", size: "md", className: "group/go" })}>
                 Nous contacter <SwapArrow />

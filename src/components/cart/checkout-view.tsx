@@ -449,7 +449,7 @@ export function CheckoutView() {
                 <input id="f-name" value={draft.name} onChange={up("name")} autoComplete="name" placeholder="Ex. Kossi Mensah" aria-invalid={!!errors.name} aria-describedby={errors.name ? "f-name-err" : undefined} className={inputCls(errors.name)} />
               </Field>
               <Field label="Numéro WhatsApp" htmlFor="f-phone" error={errors.phone}>
-                <input id="f-phone" type="tel" inputMode="tel" value={draft.phone} onChange={up("phone")} autoComplete="tel" placeholder="+228 90 00 00 00" aria-invalid={!!errors.phone} className={inputCls(errors.phone)} />
+                <input id="f-phone" type="tel" inputMode="tel" value={draft.phone} onChange={up("phone")} autoComplete="tel" placeholder="+228 XX XX XX XX" aria-invalid={!!errors.phone} className={inputCls(errors.phone)} />
               </Field>
               <Field label="E-mail" htmlFor="f-email" error={errors.email} optional>
                 <input id="f-email" type="email" value={draft.email} onChange={up("email")} autoComplete="email" placeholder="vous@exemple.com" aria-invalid={!!errors.email} className={inputCls(errors.email)} />

@@ -132,7 +132,7 @@ export function ProductFeed({ products, eyebrow = "Catalogue", title = "Nos prod
           <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-akua-gray-200" />
           <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2">
             <SheetTitle className="text-[20px] font-bold">Filtres</SheetTitle>
-            <button type="button" onClick={() => setSheet(false)} aria-label="Fermer" className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-akua-gray-200 bg-akua-white">
+            <button type="button" onClick={() => setSheet(false)} aria-label="Fermer" className="grid size-10 shrink-0 place-items-center rounded-full border border-akua-gray-200 bg-akua-white">
               <X aria-hidden className="size-5" />
             </button>
           </div>
@@ -140,7 +140,7 @@ export function ProductFeed({ products, eyebrow = "Catalogue", title = "Nos prod
             <FilterPanel value={f} onChange={setF} inSheet />
           </div>
           <div className="shrink-0 border-t border-akua-gray-200 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <button type="button" onClick={() => setSheet(false)} className="h-12 w-full rounded-[10px] bg-akua-ink font-semibold text-akua-white">
+            <button type="button" onClick={() => setSheet(false)} className="h-12 w-full rounded-full bg-akua-ink font-semibold text-akua-white">
               Voir {list.length} produit{list.length > 1 ? "s" : ""}
             </button>
           </div>

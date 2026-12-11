@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircleMore, Navigation, Phone } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircleMore, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqSection } from "@/components/home/sections";
@@ -7,7 +7,7 @@ import { WhatsAppContactButton } from "@/components/shop/whatsapp-contact-dialog
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { loadSettings } from "@/lib/catalog";
-import { mapsDirectionsUrl, mapsEmbedUrl, summarizeHours } from "@/lib/shop-settings";
+import { mapsDirectionsUrl, mapsEmbedUrl, shopNumbers, summarizeHours, telHref } from "@/lib/shop-settings";
 import { btn } from "@/lib/btn";
 
 export const metadata: Metadata = { title: "Contact", description: "Contactez AKUA.SERVICE sur WhatsApp : notre équipe vous répond rapidement." };
@@ -19,7 +19,7 @@ export default async function ContactPage() {
   const MAPS_EMBED_URL = mapsEmbedUrl(s.lat, s.lng);
   const MAPS_DIRECTIONS_URL = mapsDirectionsUrl(s.lat, s.lng);
   const OPENING_SCHEDULE = summarizeHours(s.hours);
-  const tel = s.whatsapp.replace(/[^\d+]/g, "");
+  const numbers = shopNumbers(s);
   const org = {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -27,6 +27,7 @@ export default async function ContactPage() {
     url: SITE_URL,
     sameAs: s.socials.filter((x) => x.url).map((x) => x.url),
     openingHours: s.hours.filter((h) => h.open).map((h) => `${["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][h.day]} ${h.from}-${h.to}`),
+    telephone: numbers.map((n) => telHref(n).slice(4)),
     address: { "@type": "PostalAddress", streetAddress: s.address, addressLocality: "Lomé", addressCountry: "TG" },
     hasMap: s.mapsLink,
     geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng },
@@ -59,9 +60,11 @@ export default async function ContactPage() {
               <WhatsAppContactButton className={btn({ variant: "whatsapp", size: "lg", className: "h-14 w-full px-7 text-[15.5px] sm:w-auto lg:w-full" })}>
                 <WhatsAppIcon size={20} /> Écrire sur WhatsApp
               </WhatsAppContactButton>
-              <a href={`tel:${tel}`} className={btn({ variant: "outline", size: "lg", className: "h-14 w-full bg-akua-white px-7 sm:w-auto lg:w-full" })}>
-                <Phone aria-hidden className="size-4" /> {s.whatsapp}
-              </a>
+              {numbers.map((n) => (
+                <a key={n} href={telHref(n)} aria-label={`Appeler le ${n}`} className={btn({ variant: "outline", size: "lg", className: "h-14 w-full bg-akua-white px-7 font-num text-[16px] tabular-nums sm:w-auto lg:w-full" })}>
+                  <Phone aria-hidden className="size-4 text-akua-blue" /> {n}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -114,7 +117,7 @@ export default async function ContactPage() {
             </div>
             <div className="flex gap-2">
               <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener" className={btn({ variant: "primary", size: "md", className: "flex-1 sm:flex-none" })}>
-                <Navigation aria-hidden className="size-4" /> Suivre l&apos;itinéraire
+                <MapPin aria-hidden className="size-[18px]" /> Suivre l&apos;itinéraire
               </a>
               <a href={s.mapsLink} target="_blank" rel="noopener" aria-label="Ouvrir dans Google Maps" title="Ouvrir dans Google Maps" className={btn({ variant: "outline", size: "icon" })}>
                 <ExternalLink aria-hidden className="size-4" />

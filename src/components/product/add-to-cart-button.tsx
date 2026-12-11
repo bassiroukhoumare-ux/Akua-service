@@ -104,7 +104,7 @@ export function AddToCartButton({ product, variant = "outline", quantity = 1, cl
   // carte produit : bouton sur toute la largeur
   if (variant === "block") {
     return (
-      <button type="button" onClick={onClick} aria-label={`Ajouter ${product.name} au panier`} className={cn(base, hover, "flex h-10 w-full rounded-[8px] px-1.5 text-[12px] @min-[150px]:text-[13px]", className)}>
+      <button type="button" onClick={onClick} aria-label={`Ajouter ${product.name} au panier`} className={cn(base, hover, "flex h-10 w-full rounded-full px-1.5 text-[12px] @min-[150px]:text-[13px]", className)}>
         {sheen}
         {icon("size-4", true)}
         {text(done ? "Ajouté" : label, "@min-[150px]:ml-2")}
@@ -115,7 +115,7 @@ export function AddToCartButton({ product, variant = "outline", quantity = 1, cl
   // barre fixe sur mobile : bouton rond, icône seule
   if (variant === "icon") {
     return (
-      <button type="button" onClick={onClick} aria-label={`Ajouter ${product.name} au panier`} className={cn(base, hover, "size-11 shrink-0 rounded-[10px]", className)}>
+      <button type="button" onClick={onClick} aria-label={`Ajouter ${product.name} au panier`} className={cn(base, hover, "size-11 shrink-0 rounded-full", className)}>
         {sheen}
         {icon("size-5")}
       </button>
@@ -128,7 +128,7 @@ export function AddToCartButton({ product, variant = "outline", quantity = 1, cl
       type="button"
       onClick={onClick}
       aria-label={`Ajouter ${product.name} au panier`}
-      className={cn(base, hover, "h-11 rounded-[10px] px-5 text-[14px]", variant === "full" && "w-full", className)}
+      className={cn(base, hover, "h-11 rounded-full px-5 text-[14px]", variant === "full" && "w-full", className)}
     >
       {sheen}
       {icon("size-[18px]")}

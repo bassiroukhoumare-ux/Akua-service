@@ -53,6 +53,15 @@ export function waLink(text: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
+/** Message prédéfini quand un visiteur nous contacte sur WhatsApp depuis le site. */
+export const CONTACT_MESSAGE = `Bonjour ${SITE_NAME}, je vous contacte depuis votre site internet.`;
+
+/** Lien WhatsApp direct avec le message prédéfini (numéro des réglages si fourni, sinon celui appliqué au chargement). */
+export function contactLink(whatsapp?: string): string {
+  const d = whatsapp?.replace(/\D/g, "") ?? "";
+  return `https://wa.me/${d.length >= 8 ? d : number}?text=${encodeURIComponent(CONTACT_MESSAGE)}`;
+}
+
 export function buildOrderMessage(cart: WhatsAppLine[], customer: WhatsAppCustomer = {}): string {
   const total = cart.reduce((sum, l) => sum + l.price * l.quantity, 0);
   return [
@@ -120,6 +129,8 @@ export function buildCheckoutMessage(o: CheckoutOrder): string {
 export function buildWholesaleLink(req: WholesaleRequest): string {
   return waLink(
     [
+      CONTACT_MESSAGE,
+      "",
       "Demande de devis — Vente en gros",
       "",
       `Nom : ${req.name}`,
@@ -148,7 +159,7 @@ export interface ContactRequest {
 export function buildContactLink(req: ContactRequest): string {
   return waLink(
     [
-      `Bonjour ${SITE_NAME},`,
+      CONTACT_MESSAGE,
       "",
       "NOUVELLE DEMANDE",
       `Nom : ${req.firstName} ${req.lastName}`,

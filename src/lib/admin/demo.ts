@@ -78,9 +78,9 @@ export const DEMO_REVIEWS = [
 ];
 
 export const DEMO_CARTS = [
-  { id: "c1", name: "Edem Agbeko", phone: "+228 90 12 34 56", items: 2, total: 215000, at: ago(18) },
-  { id: "c2", name: "Fatou Sow", phone: "+221 77 456 78 90", items: 1, total: 45000, at: ago(60 * 3) },
-  { id: "c3", name: "Komla Adjo", phone: "+228 92 45 67 89", items: 3, total: 98000, at: ago(60 * 20) },
+  { id: "c1", name: "Edem Agbeko", phone: "+228 93 56 95 42", items: 2, total: 215000, at: ago(18) },
+  { id: "c2", name: "Fatou Sow", phone: "+228 99 60 09 09", items: 1, total: 45000, at: ago(60 * 3) },
+  { id: "c3", name: "Komla Adjo", phone: "+228 99 60 09 09", items: 3, total: 98000, at: ago(60 * 20) },
 ];
 
 /* ------------------------------------------------------------------ équipe */
@@ -101,8 +101,8 @@ export interface TeamMember {
 
 export const DEMO_TEAM: TeamMember[] = [
   { id: "m0", name: "Propriétaire AKUA.SERVICE", identifier: "Connexion par mot de passe seul", owner: true, modules: [], status: "active", lastSeen: ago(1), createdAt: ago(60 * 24 * 90) },
-  { id: "m1", name: "Afi Lawson", identifier: "+228 91 23 45 67", modules: ["products", "categories", "deals"], status: "active", lastSeen: ago(60 * 2), createdAt: ago(60 * 24 * 30) },
-  { id: "m2", name: "Kodjo Amegah", identifier: "+228 99 87 65 43", modules: ["reviews", "carts", "favorites"], status: "pending", createdAt: ago(60 * 24 * 2) },
+  { id: "m1", name: "Afi Lawson", identifier: "+228 93 56 95 42", modules: ["products", "categories", "deals"], status: "active", lastSeen: ago(60 * 2), createdAt: ago(60 * 24 * 30) },
+  { id: "m2", name: "Kodjo Amegah", identifier: "+228 99 60 09 09", modules: ["reviews", "carts", "favorites"], status: "pending", createdAt: ago(60 * 24 * 2) },
 ];
 
 /** mot de passe provisoire lisible (sans caractères ambigus) */
@@ -202,7 +202,7 @@ export const DEMO_REVIEW_ITEMS: Review[] = [
 ];
 
 export const DEMO_SAVED_CARTS: SavedCart[] = [
-  { id: "demo-c1", name: "Edem Agbeko", phone: "+228 90 12 34 56", email: "edem@exemple.com", country: "Togo", city: "Lomé", items: [item(0), item(3)], subtotal: products[0].price + products[3].price, status: "pending", savedAt: iso(18), updatedAt: iso(18) },
-  { id: "demo-c2", name: "Fatou Sow", phone: "+221 77 456 78 90", country: "Sénégal", items: [item(3)], subtotal: products[3].price, status: "contacted", savedAt: iso(60 * 3), updatedAt: iso(60), contactedAt: iso(60), contactedBy: "Afi Lawson" },
-  { id: "demo-c3", name: "Komla Adjo", phone: "+228 92 45 67 89", country: "Togo", city: "Kpalimé", items: [item(5, 2), item(7)], subtotal: products[5].price * 2 + products[7].price, status: "ordered", savedAt: iso(60 * 20), updatedAt: iso(60 * 19), orderedAt: iso(60 * 19) },
+  { id: "demo-c1", name: "Edem Agbeko", phone: "+228 93 56 95 42", email: "edem@exemple.com", country: "Togo", city: "Lomé", items: [item(0), item(3)], subtotal: products[0].price + products[3].price, status: "pending", savedAt: iso(18), updatedAt: iso(18) },
+  { id: "demo-c2", name: "Fatou Sow", phone: "+228 99 60 09 09", country: "Sénégal", items: [item(3)], subtotal: products[3].price, status: "contacted", savedAt: iso(60 * 3), updatedAt: iso(60), contactedAt: iso(60), contactedBy: "Afi Lawson" },
+  { id: "demo-c3", name: "Komla Adjo", phone: "+228 99 60 09 09", country: "Togo", city: "Kpalimé", items: [item(5, 2), item(7)], subtotal: products[5].price * 2 + products[7].price, status: "ordered", savedAt: iso(60 * 20), updatedAt: iso(60 * 19), orderedAt: iso(60 * 19) },
 ];

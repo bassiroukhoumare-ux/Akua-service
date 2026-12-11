@@ -164,7 +164,7 @@ export function AudienceExplorer({ images }: { images: AudienceImages }) {
               </ul>
               <Link
                 href={a.href}
-                className="group/go mt-7 inline-flex h-11 items-center gap-2 rounded-[10px] bg-akua-ink px-5 text-[14px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua hover:-translate-y-0.5 hover:bg-akua-blue active:scale-[0.98]"
+                className="group/go mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-akua-ink px-5 text-[14px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua hover:-translate-y-0.5 hover:bg-akua-blue active:scale-[0.98]"
               >
                 {a.cta} <SwapArrow />
               </Link>

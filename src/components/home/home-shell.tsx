@@ -90,7 +90,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
           <div className={cn("mx-auto mt-3 h-1.5 w-12 rounded-full bg-akua-gray-200", wide && "hidden")} />
           <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2">
             <SheetTitle className="text-[20px] font-bold">Filtres</SheetTitle>
-            <button type="button" onClick={() => setSheet(false)} aria-label="Fermer" className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-akua-gray-200 bg-akua-white">
+            <button type="button" onClick={() => setSheet(false)} aria-label="Fermer" className="grid size-10 shrink-0 place-items-center rounded-full border border-akua-gray-200 bg-akua-white">
               <X aria-hidden className="size-5" />
             </button>
           </div>
@@ -104,7 +104,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
                 setSheet(false);
                 window.setTimeout(() => revealResults(true), 250);
               }}
-              className="glow-ink h-12 w-full rounded-[10px] bg-akua-ink font-semibold text-akua-white transition-[background-color,box-shadow] hover:bg-akua-blue"
+              className="glow-ink h-12 w-full rounded-full bg-akua-ink font-semibold text-akua-white transition-[background-color,box-shadow] hover:bg-akua-blue"
             >
               Voir {total} produit{total > 1 ? "s" : ""}
             </button>

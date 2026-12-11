@@ -60,7 +60,7 @@ export function FeedControls({
           <span className="font-semibold text-akua-ink">{catLabel}</span> · {total} produit{total > 1 ? "s" : ""}
         </p>
         <div className="flex w-full items-center gap-2 sm:w-auto">
-          <button type="button" onClick={onOpenFilters} className={cn("group/filter flex h-10 shrink-0 items-center gap-2 rounded-[10px] bg-akua-ink px-4 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua hover:bg-akua-blue active:scale-95", !alwaysFilters && "lg:hidden")}>
+          <button type="button" onClick={onOpenFilters} className={cn("group/filter flex h-10 shrink-0 items-center gap-2 rounded-full bg-akua-ink px-4 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua hover:bg-akua-blue active:scale-95", !alwaysFilters && "lg:hidden")}>
             <FilterIcon className="size-4" /> Filtres
             {count > 0 && <span className="grid size-5 place-items-center rounded-full bg-akua-white text-[11px] text-akua-ink">{count}</span>}
           </button>

@@ -203,7 +203,7 @@ function MemberPage({ initial, onCancel, onSave }: { initial?: TeamMember; onCan
                 <label htmlFor="tm-id" className="mb-1.5 block text-[13.5px] font-medium">
                   Identifiant de connexion
                 </label>
-                <input id="tm-id" value={d.identifier} onChange={(e) => setD({ ...d, identifier: e.target.value })} placeholder="+228 90 00 00 00" inputMode="tel" autoComplete="off" className={field(errors.identifier)} />
+                <input id="tm-id" value={d.identifier} onChange={(e) => setD({ ...d, identifier: e.target.value })} placeholder="+228 XX XX XX XX" inputMode="tel" autoComplete="off" className={field(errors.identifier)} />
                 {errors.identifier ? <p className="mt-1 text-[12.5px] font-medium text-akua-red">{errors.identifier}</p> : <p className="mt-1 text-[12px] text-akua-gray-500">Son numéro WhatsApp, avec l&apos;indicatif. Il s&apos;en servira pour se connecter.</p>}
               </div>
             </div>

@@ -4,7 +4,7 @@ export type BtnVariant = "primary" | "dark" | "outline" | "light" | "whatsapp" |
 export type BtnSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const base =
-  "btn-shine inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] font-semibold whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:relative [&_svg]:z-[2]";
+  "btn-shine inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:relative [&_svg]:z-[2]";
 
 const variants: Record<BtnVariant, string> = {
   primary: "bg-akua-blue text-akua-white glow-blue hover:bg-akua-blue-600",

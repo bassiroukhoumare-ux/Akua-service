@@ -89,7 +89,7 @@ export function AnnouncementView({ a, code, onClose, preview }: { a: Announcemen
               onClick={copy}
               aria-label={copied ? "Code copié" : `Copier le code ${code.code}`}
               className={cn(
-                "group/ticket inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 text-[12.5px] font-extrabold tracking-[0.08em] outline-1 outline-offset-2 outline-dashed transition-transform duration-300 active:scale-95",
+                "group/ticket inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-extrabold tracking-[0.08em] outline-1 outline-offset-2 outline-dashed transition-transform duration-300 active:scale-95",
                 t.ticket,
               )}
             >
@@ -103,7 +103,7 @@ export function AnnouncementView({ a, code, onClose, preview }: { a: Announcemen
           )}
           {showTimer && <Remaining end={code!.endsAt!} box={t.box} muted={t.muted} />}
           {a.link && !preview && (
-            <Link href={a.link} className={cn("group/cta inline-flex h-7 shrink-0 items-center gap-1 rounded-[6px] px-2.5 text-[12px] font-bold transition-colors", t.cta)}>
+            <Link href={a.link} className={cn("group/cta inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-[12px] font-bold transition-colors", t.cta)}>
               J&apos;en profite <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover/cta:translate-x-0.5" />
             </Link>
           )}

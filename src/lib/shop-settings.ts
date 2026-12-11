@@ -1,6 +1,6 @@
 // Paramètres de la boutique (coordonnées, horaires, réseaux, livraison) : types et outils
 // communs à l'espace admin et au site public. Valeurs d'origine tirées de config/site.
-import { ADDRESS, DELIVERY_COUNTRIES, FACEBOOK_URL, MAPS_URL, SHOP_COORDS, SITE_NAME, SITE_TAGLINE, TIKTOK_URL, WHATSAPP_DISPLAY } from "@/config/site";
+import { ADDRESS, DELIVERY_COUNTRIES, FACEBOOK_URL, MAPS_URL, SHOP_COORDS, SITE_NAME, SITE_TAGLINE, TIKTOK_URL, WHATSAPP_DISPLAY, PHONE_2_DISPLAY } from "@/config/site";
 
 export type SocialNetwork = "facebook" | "instagram" | "tiktok" | "youtube" | "x" | "snapchat" | "linkedin" | "telegram" | "other";
 export interface SocialLink {
@@ -25,6 +25,8 @@ export interface ShopSettings {
   address: string;
   email: string;
   whatsapp: string;
+  /** autres numéros à afficher sur le site (appel direct), en plus du WhatsApp */
+  phones?: string[];
   mapsLink: string;
   lat: number;
   lng: number;
@@ -45,6 +47,7 @@ export const initialSettings: ShopSettings = {
   address: ADDRESS,
   email: "",
   whatsapp: WHATSAPP_DISPLAY,
+  phones: [PHONE_2_DISPLAY],
   mapsLink: MAPS_URL,
   lat: SHOP_COORDS.lat,
   lng: SHOP_COORDS.lng,
@@ -64,6 +67,25 @@ const hh = (t: string) => {
   const [h, m] = t.split(":").map(Number);
   return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
 };
+
+/** Lien d'appel « tel: » à partir d'un numéro saisi librement (8 chiffres seuls = numéro togolais). */
+export function telHref(n: string) {
+  const d = n.replace(/\D/g, "");
+  return `tel:+${d.length === 8 ? `228${d}` : d}`;
+}
+
+/** Numéros affichés sur le site : le WhatsApp d'abord, puis les autres, sans doublon. */
+export function shopNumbers(s: Pick<ShopSettings, "whatsapp" | "phones">) {
+  const seen = new Set<string>();
+  return [s.whatsapp, ...(s.phones ?? [])]
+    .map((n) => n.trim())
+    .filter((n) => {
+      const d = n.replace(/\D/g, "");
+      if (d.length < 8 || seen.has(d)) return false;
+      seen.add(d);
+      return true;
+    });
+}
 
 /** Regroupe les jours consécutifs identiques : « Lundi – Samedi : 8h – 20h », « Dimanche : Fermé ». */
 export function summarizeHours(hours: DayHours[]) {

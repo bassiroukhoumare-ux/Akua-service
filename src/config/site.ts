@@ -7,6 +7,8 @@ export const SITE_URL = "https://akua-service.vercel.app";
 // format international sans « + » (utilisé dans les liens wa.me)
 export const WHATSAPP_NUMBER = "22893569542";
 export const WHATSAPP_DISPLAY = "+228 93 56 95 42";
+/** second numéro de la boutique (appels), affiché avec le WhatsApp partout où les numéros apparaissent */
+export const PHONE_2_DISPLAY = "+228 99 60 09 09";
 
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100086873081543";
 export const TIKTOK_URL = "https://www.tiktok.com/@akua.service.togo";

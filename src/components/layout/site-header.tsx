@@ -2,7 +2,7 @@
 
 import { useSitePath } from "@/lib/use-site-path";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, LayoutGrid, ShoppingBag } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, LayoutGrid, Phone, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,6 @@ import { primeKeyboard } from "@/components/ui/search-dialog";
 import { TopBanner } from "./top-banner";
 import { useShopSettings } from "@/components/shop-settings-provider";
 import { CurrencySwitch, useMoney } from "@/components/currency";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { useCatalog } from "@/components/catalog-provider";
 import { discountPercent } from "@/lib/format";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -23,6 +22,7 @@ import { FilterIcon } from "@/components/search/filter-icon";
 import { selectCount, selectTotal, useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUI } from "@/store/ui";
+import { shopNumbers, telHref } from "@/lib/shop-settings";
 
 type MegaKind = "shop" | "offers";
 const NAV: {
@@ -181,8 +181,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
-  // Support client : ouvre directement la conversation WhatsApp de la boutique
-  const support = `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour AKUA.SERVICE, j'ai une question.")}`;
+  // les deux numéros de la boutique, affichés dans la ligne du menu (ordinateur)
+  const numbers = shopNumbers(settings);
   // Filtrer (téléphone) : ouvre le panneau de filtres de la page ; ailleurs, on passe d'abord par la boutique
   const router = useRouter();
   const setFiltersOpen = useUI((s) => s.setFiltersOpen);
@@ -248,10 +248,6 @@ export function SiteHeader() {
                   <CurrencySwitch size="sm" />
                   <span className={actionLabel}>Devise</span>
                 </div>
-                <a href={support} target="_blank" rel="noopener" aria-label="Support client sur WhatsApp" className={cn(action, "w-auto px-1.5 lg:w-auto")}>
-                  <WhatsAppIcon size={24} variant="color" />
-                  <span className={cn(actionLabel, "whitespace-nowrap")}>Support client</span>
-                </a>
                 <Link href="/favoris" aria-label="Mes favoris" className={action}>
                   <span className="relative">
                     <Heart aria-hidden className="size-6" strokeWidth={1.7} />
@@ -287,7 +283,7 @@ export function SiteHeader() {
                   type="button"
                   onClick={openFilters}
                   aria-label="Filtrer les produits"
-                  className="group/filter flex h-11 shrink-0 items-center gap-1.5 rounded-[12px] bg-akua-ink px-3.5 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua active:scale-95 active:bg-akua-blue"
+                  className="group/filter flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-akua-ink px-3.5 text-[13.5px] font-semibold text-akua-white transition-[background-color,transform] duration-300 ease-akua active:scale-95 active:bg-akua-blue"
                 >
                   <FilterIcon />
                   <span className="max-[359px]:hidden">Filtrer</span>
@@ -309,7 +305,7 @@ export function SiteHeader() {
               onClick={() => setMega("shop")}
               aria-expanded={mega === "shop"}
               className={cn(
-                "group/cat my-2 flex shrink-0 items-center gap-2.5 rounded-[10px] px-3.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,color] duration-300 xl:w-[248px]",
+                "group/cat my-2 flex shrink-0 items-center gap-2.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,color] duration-300",
                 mega === "shop" ? "bg-akua-ink text-akua-white" : "bg-akua-page text-akua-ink hover:bg-akua-blue-100 hover:text-akua-blue",
               )}
             >
@@ -332,15 +328,32 @@ export function SiteHeader() {
                       setHover(n.href);
                       setMega(n.mega ?? null);
                     }}
-                    className={cn("relative flex shrink-0 items-center gap-1 px-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-300 lg:px-3 lg:text-[14.5px] xl:px-4", active ? "text-akua-ink" : "text-akua-gray-500 hover:text-akua-ink")}
+                    className={cn("relative flex shrink-0 items-center gap-1 px-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-300 lg:px-3 lg:text-[14.5px]", active ? "text-akua-ink" : "text-akua-gray-500 hover:text-akua-ink")}
                   >
                     {n.label}
                     {n.mega && <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", mega === n.mega && "rotate-180")} strokeWidth={2.2} />}
-                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-akua-blue lg:inset-x-3 xl:inset-x-4" />}
+                    {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-akua-blue lg:inset-x-3" />}
                   </Link>
                 );
               })}
             </nav>
+            {/* numéros de la boutique, bien visibles à droite du menu : un clic lance l'appel */}
+            {numbers.length > 0 && (
+              <div className="hidden shrink-0 items-center gap-2.5 pl-3 xl:flex">
+                {/* icône seule, sans tuile : elle « sonne » brièvement toutes les 10 secondes */}
+                <Phone aria-hidden className="phone-ring size-7 shrink-0 text-akua-blue" strokeWidth={1.9} />
+                <p className="flex items-center gap-3">
+                  {numbers.map((n, i) => (
+                    <span key={n} className="flex items-center gap-3">
+                      {i > 0 && <span aria-hidden className="h-5 w-px bg-akua-gray-200" />}
+                      <a href={telHref(n)} aria-label={`Appeler le ${n}`} className="font-num text-[19px] font-extrabold tracking-[0.01em] whitespace-nowrap text-akua-ink tabular-nums transition-colors duration-300 hover:text-akua-blue">
+                        {n.replace(/^\+228\s*/, "")}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            )}
             <AnimatePresence mode="wait">
               {mega === "shop" && <MegaMenu key="shop" onClose={() => setMega(null)} />}
               {mega === "offers" && <OffersMenu key="offers" onClose={() => setMega(null)} />}
