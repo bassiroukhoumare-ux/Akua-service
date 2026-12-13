@@ -566,7 +566,7 @@
   .phone-ring { animation: none; }
 }
 
-/* Bande « Une question avant de commander ? » : numéros et WhatsApp vibrent quand la bande apparaît */
+/* Bande « Une question avant d'acheter ? » : WhatsApp et le numéro vibrent quand la bande apparaît */
 @keyframes akua-buzz {
   0%, 100% { transform: translateX(0) rotate(0); }
   10%, 30%, 50%, 70% { transform: translateX(-2px) rotate(-1.5deg); }

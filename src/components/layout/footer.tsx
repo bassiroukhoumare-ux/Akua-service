@@ -9,7 +9,7 @@ import { useShopSettings } from "@/components/shop-settings-provider";
 import { SocialBrandBadge } from "@/components/ui/social-brand";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { contactLink } from "@/lib/whatsapp";
-import { mapsDirectionsUrl, shopNumbers, summarizeHours, telHref } from "@/lib/shop-settings";
+import { mapsDirectionsUrl, summarizeHours, telHref } from "@/lib/shop-settings";
 
 const ORDER = [
   { label: "Toute la boutique", href: "/boutique" },
@@ -57,9 +57,8 @@ export function Footer() {
   const s = useShopSettings();
   const { categories } = useCatalog();
   const hours = summarizeHours(s.hours);
-  const numbers = shopNumbers(s);
-  const waDigits = s.whatsapp.replace(/\D/g, "");
-  // bande « Une question avant de commander ? » : les numéros et WhatsApp vibrent à l'arrivée sur la bande, puis toutes les 6 s tant qu'elle reste visible
+  const phone = s.whatsapp.trim();
+  // bande « Une question avant d'acheter ? » : WhatsApp et le numéro vibrent à l'arrivée sur la bande, puis toutes les 6 s tant qu'elle reste visible
   const bandRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bandRef.current;
@@ -91,49 +90,42 @@ export function Footer() {
 
   return (
     <footer className="mt-12 bg-akua-white pb-[calc(var(--mobile-dock)+env(safe-area-inset-bottom))] md:mt-16 lg:pb-0">
-      {/* 0. Bande bleue : une question, nos numéros (appel direct) et WhatsApp */}
+      {/* 0. Bande bleue : une question, WhatsApp direct et appel */}
       <div ref={bandRef} className="bg-akua-blue">
         <div className="container-akua flex flex-col items-stretch gap-5 py-6 lg:flex-row lg:items-center lg:justify-between md:py-7">
           <div className="flex items-center gap-4 text-akua-white">
             <MessagesSquare aria-hidden className="hidden size-10 shrink-0 sm:block" strokeWidth={1.4} />
             <div>
-              <p className="font-num text-[17px] leading-tight font-extrabold tracking-[-0.01em] uppercase md:text-[20px]">Une question avant de commander&nbsp;?</p>
-              <p className="mt-1 text-[13.5px] text-akua-white/85">Appelez-nous ou écrivez-nous sur WhatsApp : on vous répond vite.</p>
+              <p className="font-num text-[17px] leading-tight font-extrabold tracking-[-0.01em] uppercase md:text-[20px]">Une question avant d&apos;acheter&nbsp;?</p>
+              <p className="mt-1 text-[13.5px] text-akua-white/85">Notre équipe répond par téléphone et sur WhatsApp, du choix du produit jusqu&apos;à la livraison.</p>
             </div>
           </div>
-          {/* les numéros de la boutique (appel direct), puis WhatsApp sur la hauteur des deux numéros sur mobile */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5 sm:flex sm:flex-wrap lg:justify-end">
-            <ul className="flex flex-col gap-2.5 sm:flex-row" aria-label="Nos numéros">
-              {numbers.map((n, i) => (
-                <li key={n}>
-                  <a
-                    href={telHref(n)}
-                    aria-label={`Appeler le ${n}`}
-                    style={{ "--d": `${i * 140}ms` } as React.CSSProperties}
-                    className="buzz group/tel inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-akua-white px-5 text-akua-ink transition-shadow hover:shadow-[0_0_0_4px_rgb(255_255_255/0.25),0_14px_30px_-12px_rgb(7_8_12/0.6)]"
-                  >
-                    <Phone aria-hidden className="buzz-icon size-[18px] text-akua-blue transition-transform duration-300 group-hover/tel:-rotate-12" strokeWidth={2} />
-                    <span className="font-num text-[17px] font-extrabold tracking-[0.01em] whitespace-nowrap tabular-nums">{n}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {waDigits.length >= 8 && (
+          {/* WhatsApp direct en haut, appel en dessous : les deux vibrent à l'arrivée sur la bande */}
+          {phone && (
+            <div className="flex w-full flex-col gap-2.5 sm:w-[320px] sm:shrink-0">
               <a
-                href={contactLink(s.whatsapp)}
+                href={contactLink(phone)}
                 target="_blank"
                 rel="noopener"
-                aria-label={`Écrire sur WhatsApp au ${s.whatsapp}`}
-                title="Écrire sur WhatsApp"
-                style={{ "--d": `${numbers.length * 140}ms` } as React.CSSProperties}
-                className="buzz grid w-14 place-items-center rounded-full bg-akua-white transition-transform duration-300 hover:-translate-y-0.5 sm:size-12"
+                aria-label={`Écrire sur WhatsApp au ${phone}`}
+                className="buzz inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-akua-whatsapp px-6 text-[15.5px] font-bold text-akua-white shadow-[0_14px_30px_-14px_rgb(7_8_12/0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_4px_rgb(255_255_255/0.25),0_14px_30px_-12px_rgb(7_8_12/0.6)]"
               >
                 <span className="buzz-icon grid">
-                  <WhatsAppIcon size={24} variant="color" />
+                  <WhatsAppIcon size={22} />
                 </span>
+                Écrire sur WhatsApp
               </a>
-            )}
-          </div>
+              <a
+                href={telHref(phone)}
+                aria-label={`Appeler le ${phone}`}
+                style={{ "--d": "160ms" } as React.CSSProperties}
+                className="buzz group/tel inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-akua-white px-6 text-akua-ink transition-shadow duration-300 hover:shadow-[0_0_0_4px_rgb(255_255_255/0.25),0_14px_30px_-12px_rgb(7_8_12/0.6)]"
+              >
+                <Phone aria-hidden className="buzz-icon size-[19px] text-akua-blue" strokeWidth={2.1} />
+                <span className="font-num text-[17.5px] font-extrabold tracking-[0.01em] whitespace-nowrap tabular-nums">{phone}</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
 

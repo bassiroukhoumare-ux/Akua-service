@@ -22,7 +22,9 @@ import { FilterIcon } from "@/components/search/filter-icon";
 import { selectCount, selectTotal, useCart } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUI } from "@/store/ui";
-import { shopNumbers, telHref } from "@/lib/shop-settings";
+import { telHref } from "@/lib/shop-settings";
+import { contactLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 type MegaKind = "shop" | "offers";
 const NAV: {
@@ -181,8 +183,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
-  // les deux numéros de la boutique, affichés dans la ligne du menu (ordinateur)
-  const numbers = shopNumbers(settings);
+  // numéro de la boutique, affiché dans la ligne du menu (ordinateur)
+  const phone = settings.whatsapp.trim();
   // Filtrer (téléphone) : ouvre le panneau de filtres de la page ; ailleurs, on passe d'abord par la boutique
   const router = useRouter();
   const setFiltersOpen = useUI((s) => s.setFiltersOpen);
@@ -337,21 +339,23 @@ export function SiteHeader() {
                 );
               })}
             </nav>
-            {/* numéros de la boutique, bien visibles à droite du menu : un clic lance l'appel */}
-            {numbers.length > 0 && (
-              <div className="hidden shrink-0 items-center gap-2.5 pl-3 xl:flex">
-                {/* icône seule, sans tuile : elle « sonne » brièvement toutes les 10 secondes */}
-                <Phone aria-hidden className="phone-ring size-7 shrink-0 text-akua-blue" strokeWidth={1.9} />
-                <p className="flex items-center gap-3">
-                  {numbers.map((n, i) => (
-                    <span key={n} className="flex items-center gap-3">
-                      {i > 0 && <span aria-hidden className="h-5 w-px bg-akua-gray-200" />}
-                      <a href={telHref(n)} aria-label={`Appeler le ${n}`} className="font-num text-[19px] font-extrabold tracking-[0.01em] whitespace-nowrap text-akua-ink tabular-nums transition-colors duration-300 hover:text-akua-blue">
-                        {n.replace(/^\+228\s*/, "")}
-                      </a>
-                    </span>
-                  ))}
-                </p>
+            {/* numéro de la boutique, bien visible à droite du menu : appel d'un clic + WhatsApp direct */}
+            {phone && (
+              <div className="hidden shrink-0 items-center gap-3 pl-2 xl:flex">
+                <a href={telHref(phone)} aria-label={`Appeler le ${phone}`} className="group/tel flex items-center gap-2 text-akua-ink transition-colors duration-300 hover:text-akua-blue">
+                  {/* icône seule, sans tuile : elle « sonne » brièvement toutes les 10 secondes */}
+                  <Phone aria-hidden className="phone-ring size-6 shrink-0 text-akua-blue" strokeWidth={1.9} />
+                  <span className="font-num text-[19px] font-extrabold tracking-[0.01em] whitespace-nowrap tabular-nums">{phone.replace(/^\+228\s*/, "")}</span>
+                </a>
+                <a
+                  href={contactLink(phone)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Écrire sur WhatsApp"
+                  className="group/wa inline-flex h-10 shrink-0 items-center gap-2 self-center rounded-full bg-akua-whatsapp pr-4 pl-3 text-[14px] font-bold whitespace-nowrap text-akua-white shadow-[0_8px_18px_-10px_rgb(37_211_102/0.9)] transition-[box-shadow,transform,background-color] duration-300 hover:-translate-y-px hover:bg-[#1fbe5a] hover:shadow-[0_12px_26px_-10px_rgb(37_211_102/0.95)]"
+                >
+                  <WhatsAppIcon size={20} className="transition-transform duration-300 group-hover/wa:-rotate-12" /> WhatsApp
+                </a>
               </div>
             )}
             <AnimatePresence mode="wait">

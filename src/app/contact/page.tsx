@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqSection } from "@/components/home/sections";
 import { OpenStatus } from "@/components/shop/open-status";
-import { WhatsAppContactButton } from "@/components/shop/whatsapp-contact-dialog";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { loadSettings } from "@/lib/catalog";
-import { mapsDirectionsUrl, mapsEmbedUrl, shopNumbers, summarizeHours, telHref } from "@/lib/shop-settings";
+import { contactLink } from "@/lib/whatsapp";
+import { mapsDirectionsUrl, mapsEmbedUrl, summarizeHours, telHref } from "@/lib/shop-settings";
 import { btn } from "@/lib/btn";
 
 export const metadata: Metadata = { title: "Contact", description: "Contactez AKUA.SERVICE sur WhatsApp : notre équipe vous répond rapidement." };
@@ -19,7 +19,7 @@ export default async function ContactPage() {
   const MAPS_EMBED_URL = mapsEmbedUrl(s.lat, s.lng);
   const MAPS_DIRECTIONS_URL = mapsDirectionsUrl(s.lat, s.lng);
   const OPENING_SCHEDULE = summarizeHours(s.hours);
-  const numbers = shopNumbers(s);
+  const phone = s.whatsapp.trim();
   const org = {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -27,7 +27,7 @@ export default async function ContactPage() {
     url: SITE_URL,
     sameAs: s.socials.filter((x) => x.url).map((x) => x.url),
     openingHours: s.hours.filter((h) => h.open).map((h) => `${["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][h.day]} ${h.from}-${h.to}`),
-    telephone: numbers.map((n) => telHref(n).slice(4)),
+    telephone: telHref(phone).slice(4),
     address: { "@type": "PostalAddress", streetAddress: s.address, addressLocality: "Lomé", addressCountry: "TG" },
     hasMap: s.mapsLink,
     geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng },
@@ -57,14 +57,13 @@ export default async function ContactPage() {
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-akua-gray-500">Un conseil pour choisir un ordinateur, une tablette ou une console, une disponibilité, une commande : notre équipe vous répond sur WhatsApp.</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <WhatsAppContactButton className={btn({ variant: "whatsapp", size: "lg", className: "h-14 w-full px-7 text-[15.5px] sm:w-auto lg:w-full" })}>
+              {/* WhatsApp direct, puis l'appel au même numéro */}
+              <a href={contactLink(phone)} target="_blank" rel="noopener" aria-label={`Écrire sur WhatsApp au ${phone}`} className={btn({ variant: "whatsapp", size: "lg", className: "h-14 w-full px-7 text-[15.5px] sm:w-auto lg:w-full" })}>
                 <WhatsAppIcon size={20} /> Écrire sur WhatsApp
-              </WhatsAppContactButton>
-              {numbers.map((n) => (
-                <a key={n} href={telHref(n)} aria-label={`Appeler le ${n}`} className={btn({ variant: "outline", size: "lg", className: "h-14 w-full bg-akua-white px-7 font-num text-[16px] tabular-nums sm:w-auto lg:w-full" })}>
-                  <Phone aria-hidden className="size-4 text-akua-blue" /> {n}
-                </a>
-              ))}
+              </a>
+              <a href={telHref(phone)} aria-label={`Appeler le ${phone}`} className={btn({ variant: "outline", size: "lg", className: "h-14 w-full bg-akua-white px-7 font-num text-[16.5px] font-extrabold tabular-nums sm:w-auto lg:w-full" })}>
+                <Phone aria-hidden className="size-[18px] text-akua-blue" /> {phone}
+              </a>
             </div>
           </div>
         </div>
