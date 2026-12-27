@@ -585,3 +585,8 @@
   [data-ring="on"] .buzz,
   [data-ring="on"] .buzz-icon { animation: none; }
 }
+
+/* Page « bientôt disponible » : seule à l'écran, sans l'en-tête, le pied de page ni les boutons flottants du site */
+body:has([data-coming-soon]) [data-chrome] {
+  display: none !important;
+}
