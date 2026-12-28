@@ -28,7 +28,7 @@ export default async function HomePage() {
       <HomeIntro />
       <CategoryRail categories={categories} products={products} />
       {shown("deals") && <DealsSection deals={deals} config={home?.deals ?? null} />}
-      <ShopShowcase categories={categories} products={products} exclude={dealIds} />
+      {shown("catalogue") && <ShopShowcase categories={categories} products={products} exclude={dealIds} />}
       {shown("platforms") && <PlatformMarquee />}
     </>
   );

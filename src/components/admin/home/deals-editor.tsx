@@ -17,7 +17,6 @@ import { useAdmin, useCan } from "../actor-context";
 import { ReadOnlyNotice } from "../read-only";
 import { Field, inputCls, Segmented, Toggle } from "../form";
 import { PageHeader } from "../ui";
-import { SectionHeading } from "@/components/home/section-heading";
 import { PromoTimer } from "@/components/home/promo-timer";
 import { ProductCard } from "@/components/product/product-card";
 
@@ -340,17 +339,19 @@ export function DealsEditor() {
           <div inert className="mt-5 rounded-[12px] border border-dashed border-akua-gray-200 p-3 select-none md:p-5">
             {d.enabled && selected.length ? (
               <>
-                <SectionHeading
-                  title={
-                    <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span>
-                        {d.title || "Offre spéciale"} <span className="text-akua-blue">{d.highlight}</span>
-                      </span>
-                      <PromoTimer timing={{ mode: d.mode, hours: d.hours, startedAt: d.startedAt, repeat: d.repeat }} />
-                    </span>
-                  }
-                />
-                <div className="mt-4 grid grid-cols-2 gap-2.5 md:mt-5 lg:grid-cols-4 lg:gap-4">
+                {/* même présentation que sur l'accueil : titre centré et agrandi, grand compte à rebours */}
+                <div className="text-center">
+                  <p className="text-[11px] font-bold tracking-[0.16em] text-akua-red uppercase">En ce moment</p>
+                  <p className="mt-2 text-[26px] leading-[1.05] font-extrabold tracking-[-0.04em] md:text-[34px]">
+                    {d.title || "Promotion"} <span className="text-akua-blue">{d.highlight}</span>
+                  </p>
+                  {d.text && <p className="mx-auto mt-2 max-w-[520px] text-[13px] text-akua-gray-500">{d.text}</p>}
+                  <div className="mt-4 flex flex-col items-center gap-2">
+                    <span className="text-[11px] font-semibold tracking-[0.12em] text-akua-gray-500 uppercase">Se termine dans</span>
+                    <PromoTimer large timing={{ mode: d.mode, hours: d.hours, startedAt: d.startedAt, repeat: d.repeat }} />
+                  </div>
+                </div>
+                <div className="mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
                   {selected.slice(0, MAX_DEAL_PRODUCTS).map((p) => (
                     <div key={p.id} className="min-w-0">
                       <ProductCard product={p} />

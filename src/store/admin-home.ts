@@ -112,9 +112,9 @@ const initialDeals: DealsConfig = {
 
 export const HOME_SECTION_META: Record<HomeSectionId, { label: string; description: string; editable?: boolean }> = {
   platforms: { label: "Bandeau des marques", description: "Logos des marques et plateformes (PS5, Switch, HP, Apple…) qui défilent en bas de l'accueil." },
-  deals: { label: "Offre spéciale", description: "Compte à rebours et 4 produits en promotion, choisis dans « Offre spéciale »." },
-  catalogue: { label: "Nos produits disponibles", description: "Le catalogue avec ses filtres : 20 produits (4 lignes sur ordinateur), puis « Afficher plus ».", editable: true },
-  packs: { label: "Affiche des packs", description: "L'affiche « Packs prêts à l'emploi » sous le catalogue, qui mène à la page des packs." },
+  deals: { label: "Promotion exclusive", description: "Section centrée et agrandie : titre, grand compte à rebours et 4 produits en promotion, choisis dans « Offre spéciale »." },
+  catalogue: { label: "Nos produits", description: "Un onglet par univers (« Tout » les mélange) : 16 produits sur ordinateur (4 lignes de 4), 8 sur téléphone, puis « Voir tous les produits ». Les produits de la promotion exclusive n'y sont pas répétés." },
+  packs: { label: "Affiche des packs", description: "Dernière image des bannières défilantes du haut de l'accueil ; elle mène à la page des packs." },
   faq: { label: "Questions fréquentes et contact", description: "Les questions fréquentes et le bloc « Écrivez-nous ».", editable: true },
 };
 

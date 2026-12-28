@@ -51,7 +51,7 @@ export function TeamDashboard({ name, memberId }: { name: string; memberId: stri
   const stat: Partial<Record<AdminModuleId, { value: string; hint: string; alert?: boolean }>> = {
     products: { value: String(products.length), hint: low.length ? `${low.length} à réapprovisionner` : "produits et packs", alert: low.length > 0 },
     categories: { value: String(categories.length), hint: "catégories" },
-    home: { value: "2", hint: "visuels de l'accueil" },
+    home: { value: "3", hint: "bannières défilantes" },
     deals: { value: dealOn ? "En cours" : "Arrêtée", hint: `${deals.productIds.length} produit${deals.productIds.length > 1 ? "s" : ""} en promo` },
     promos: { value: String(codes.filter((c) => promoStatus(c) === "active").length), hint: "codes actifs" },
     reviews: { value: String(reviews.length), hint: recentReviews.length ? `${recentReviews.length} cette semaine` : "avis clients" },

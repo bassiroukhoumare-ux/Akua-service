@@ -78,7 +78,7 @@ export const ADMIN_GROUPS: AdminGroup[] = [
     modules: [
       { id: "home", label: "Accueil et bannières", description: "Affiche, bannières et sections de l'accueil", href: `${ADMIN_BASE}/accueil`, slug: "accueil", icon: PanelsTopLeft, step: 3 },
       { id: "deals", label: "Offre spéciale", description: "Produits en promo, durée et vidéos TikTok", href: `${ADMIN_BASE}/offre-speciale`, slug: "offre-speciale", icon: Timer, step: 3 },
-      { id: "promos", label: "Codes promo", description: "Codes de réduction et bannière d'annonce", href: `${ADMIN_BASE}/codes-promo`, slug: "codes-promo", icon: TicketPercent, step: 4 },
+      { id: "promos", label: "Codes promo", description: "Codes de réduction appliqués au panier", href: `${ADMIN_BASE}/codes-promo`, slug: "codes-promo", icon: TicketPercent, step: 4 },
     ],
   },
   {

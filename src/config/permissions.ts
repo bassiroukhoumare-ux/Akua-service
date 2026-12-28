@@ -37,7 +37,6 @@ export const PERMISSIONS: Partial<Record<AdminModuleId, PermDef[]>> = {
     { id: "edit", label: "Modifier un code" },
     { id: "toggle", label: "Activer ou désactiver un code" },
     { id: "delete", label: "Supprimer un code" },
-    { id: "announcement", label: "Gérer la bannière d'annonce" },
   ],
   orders: [
     { id: "view", label: "Voir les commandes et les clients" },

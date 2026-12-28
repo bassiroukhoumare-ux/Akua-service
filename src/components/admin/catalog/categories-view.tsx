@@ -354,7 +354,7 @@ export function CategoriesView() {
                   </div>
                 </div>
                 {auto ? (
-                  <p className="mt-3 text-[13px] leading-snug text-akua-gray-500">Regroupe tout seul les produits qui ont un prix barré. Il apparaît dans le menu « Offres » et les filtres de la boutique, pas dans les catégories de l&apos;accueil.</p>
+                  <p className="mt-3 text-[13px] leading-snug text-akua-gray-500">Regroupe tout seul les produits qui ont un prix barré. Il apparaît dans le menu « Promotions » et les filtres de la boutique, pas dans les catégories de l&apos;accueil.</p>
                 ) : (
                   c.description && <p className="mt-3 line-clamp-2 text-[13.5px] text-akua-gray-500">{c.description}</p>
                 )}

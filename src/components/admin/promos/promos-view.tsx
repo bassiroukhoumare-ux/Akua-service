@@ -1,19 +1,17 @@
 "use client";
 
-import { Check, Copy, Megaphone, MoreHorizontal, Pencil, Plus, Power, Receipt, Shuffle, TicketPercent, Trash2, X } from "lucide-react";
+import { Check, Copy, MoreHorizontal, Pencil, Plus, Power, Receipt, Shuffle, TicketPercent, Trash2, X } from "lucide-react";
 import { usePromoUsage, UsageDialog } from "./promo-usage";
 import { useEffect, useMemo, useState } from "react";
-import { AnnouncementView } from "@/components/layout/announcement-bar";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { SearchSelect } from "@/components/ui/search-select";
 import type { PromoCode } from "@/data/promo-codes";
 import { btn } from "@/lib/btn";
 import { formatFCFA } from "@/lib/format";
 import { computeDiscount } from "@/lib/promo";
 import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
-import { type Announcement, type AnnouncementTheme, newPromoId, promoLabel, promoStatus, type PromoStatus, useAdminPromos } from "@/store/admin-promos";
+import { newPromoId, promoLabel, promoStatus, type PromoStatus, useAdminPromos } from "@/store/admin-promos";
 import { useAdmin, useCan } from "../actor-context";
 import { ReadOnlyNotice } from "../read-only";
 import { Field, inputCls, PriceInput, Segmented, Toggle } from "../form";
@@ -26,13 +24,6 @@ const STATUS: Record<PromoStatus, { label: string; tone: string }> = {
   disabled: { label: "Désactivé", tone: "bg-akua-page text-akua-gray-500" },
 };
 const fmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-const PAGES = [
-  { value: "", label: "Aucun lien" },
-  { value: "/boutique", label: "Boutique" },
-  { value: "/boutique/promos", label: "Promotions" },
-  { value: "/packs", label: "Packs" },
-];
-
 function validity(p: PromoCode) {
   const s = promoStatus(p);
   if (s === "scheduled" && p.startsAt) return `Commence le ${fmt.format(new Date(p.startsAt))}`;
@@ -265,130 +256,6 @@ function CodeDialog({ open, onOpenChange, initial }: { open: boolean; onOpenChan
   );
 }
 
-/* ----------------------------------------------------- bannière d'annonce */
-
-const TEMPLATES = [
-  "Utilisez le code {CODE} et profitez de {REMISE}",
-  "{REMISE} avec le code {CODE}, jusqu'à demain seulement",
-  "Code {CODE} : {REMISE} sur toute la boutique",
-  "Livraison au Togo et dans la sous-région, commandez sur WhatsApp",
-];
-
-function AnnouncementPanel() {
-  const { actor } = useAdmin();
-  const saved = useAdminPromos((s) => s.announcement);
-  const codes = useAdminPromos((s) => s.codes);
-  const saveA = useAdminPromos((s) => s.saveAnnouncement);
-  const [a, setA] = useState<Announcement>(saved);
-  const [ok, setOk] = useState(false);
-  const dirty = JSON.stringify(a) !== JSON.stringify(saved);
-  const set = <K extends keyof Announcement>(k: K, v: Announcement[K]) => setA((x) => ({ ...x, [k]: v }));
-  const code = a.codeId ? (codes.find((c) => c.id === a.codeId) ?? null) : null;
-  const codeStatus = code ? promoStatus(code) : null;
-
-  return (
-    <section className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <Megaphone aria-hidden className="mt-0.5 size-7 shrink-0 text-akua-blue" strokeWidth={1.5} />
-          <div>
-            <h2 className="text-[16.5px] font-bold">Bannière d&apos;annonce</h2>
-            <p className="mt-0.5 text-[13px] text-akua-gray-500">Un bandeau tout en haut du site pour mettre en avant un code promo. Il disparaît seul quand le code expire.</p>
-          </div>
-        </div>
-      </div>
-
-      {/* aperçus */}
-      <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="overflow-hidden rounded-[12px] border border-akua-gray-200">
-          <p className="bg-akua-page px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Ordinateur</p>
-          <AnnouncementView a={a} code={code} preview onClose={() => {}} />
-          <div className="h-10 bg-[linear-gradient(var(--akua-white),var(--akua-page))]" />
-        </div>
-        <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[12px] border border-akua-gray-200">
-          <p className="bg-akua-page px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Mobile</p>
-          <AnnouncementView a={a} code={code} preview onClose={() => {}} />
-          <div className="h-10 bg-[linear-gradient(var(--akua-white),var(--akua-page))]" />
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-4">
-        <Toggle checked={a.enabled} onChange={(v) => set("enabled", v)} label="Afficher la bannière sur le site" icon={Megaphone} />
-        <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Code mis en avant" hint={codeStatus && codeStatus !== "active" ? `Ce code est ${STATUS[codeStatus].label.toLowerCase()} : la bannière ne s'affichera pas.` : undefined}>
-            <SearchSelect
-              value={a.codeId ?? "none"}
-              onChange={(v) => set("codeId", v === "none" ? null : v)}
-              options={[{ value: "none", label: "Aucun (message seul)" }, ...codes.map((c) => ({ value: c.id!, label: c.code, hint: STATUS[promoStatus(c)].label }))]}
-              aria-label="Code mis en avant"
-            />
-          </Field>
-          <Field label="Lien au clic sur le message">
-            <SearchSelect value={a.link} onChange={(v) => set("link", v)} options={PAGES} aria-label="Lien" />
-          </Field>
-        </div>
-        <Field label="Message" hint="{CODE} et {REMISE} sont remplacés automatiquement par le code et sa réduction.">
-          <input value={a.message} onChange={(e) => set("message", e.target.value)} className={inputCls()} />
-        </Field>
-        <div className="-mt-1 flex flex-wrap gap-1.5">
-          {TEMPLATES.map((tpl) => (
-            <button
-              key={tpl}
-              type="button"
-              onClick={() => set("message", tpl)}
-              className="h-8 rounded-[8px] border border-dashed border-akua-gray-200 px-3 text-[12.5px] font-medium text-akua-gray-500 hover:border-akua-blue hover:text-akua-blue"
-            >
-              {tpl.replace("{CODE}", "CODE").replace("{REMISE}", "-20 %")}
-            </button>
-          ))}
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Couleur">
-            <Segmented<AnnouncementTheme>
-              value={a.theme}
-              onChange={(v) => set("theme", v)}
-              options={[
-                { value: "blue", label: "Bleu" },
-                { value: "dark", label: "Noir" },
-                { value: "gold", label: "Doré" },
-              ]}
-            />
-          </Field>
-          <Toggle
-            checked={a.countdown}
-            onChange={(v) => set("countdown", v)}
-            label="Afficher le temps restant"
-            description={code?.endsAt ? "Compte à rebours jusqu'à la fin du code." : "Disponible pour un code avec une date de fin."}
-          />
-        </div>
-        <div className="flex items-center justify-end gap-3">
-          {ok && !dirty && (
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#128c4a]">
-              <Check aria-hidden className="size-4" /> Enregistré
-            </span>
-          )}
-          {dirty && (
-            <button type="button" onClick={() => setA(saved)} className={btn({ variant: "outline", size: "md" })}>
-              Annuler
-            </button>
-          )}
-          <button
-            type="button"
-            disabled={!dirty}
-            onClick={() => {
-              saveA(a, actor);
-              setOk(true);
-            }}
-            className={btn({ variant: "primary", size: "md" })}
-          >
-            <Check aria-hidden className="size-4" /> Enregistrer la bannière
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* --------------------------------------------------------------- liste */
 
 function CodeMenu({ c, onEdit, onDelete }: { c: PromoCode; onEdit: () => void; onDelete: () => void }) {
@@ -487,7 +354,7 @@ export function PromosView() {
     <div className="flex flex-col gap-5 md:gap-6">
       <PageHeader
         title="Codes promo"
-        description="Créez des codes de réduction à communiquer à vos clients, et annoncez-les en haut du site."
+        description="Créez des codes de réduction à communiquer à vos clients (WhatsApp, réseaux sociaux) : ils s'appliquent dans le panier."
         actions={
           can("promos", "create") && (
             <button
@@ -615,8 +482,6 @@ export function PromosView() {
           </ul>
         )}
       </section>
-
-      {can("promos", "announcement") && <AnnouncementPanel />}
 
       <CodeDialog open={open} onOpenChange={setOpen} initial={editing} />
       <UsageDialog code={usageOf} onClose={() => setUsageOf(null)} />

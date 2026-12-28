@@ -202,7 +202,7 @@ export function SettingsView() {
           </Section>
 
           {/* WhatsApp */}
-          <Section icon={() => <WhatsAppIcon size={20} variant="color" />} title="WhatsApp et téléphone" description="Le numéro de la boutique : il reçoit les commandes, les devis et les messages WhatsApp, et il est affiché sur le site avec un bouton d'appel.">
+          <Section icon={() => <WhatsAppIcon size={20} variant="color" />} title="WhatsApp et téléphone" description="Le numéro de la boutique : il reçoit les commandes et les messages WhatsApp. Il est affiché sur le site avec un bouton d'appel, et le bouton WhatsApp fixe (visible sur toutes les pages) ouvre la discussion avec ce numéro.">
             <Field id="set-whatsapp" label="Numéro WhatsApp" error={errors.whatsapp} hint="Avec l'indicatif du pays.">
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input id="set-whatsapp" type="tel" inputMode="tel" value={s.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} className={cn(inputCls(errors.whatsapp), "sm:max-w-[300px]")} />
@@ -249,7 +249,7 @@ export function SettingsView() {
           </Section>
 
           {/* horaires */}
-          <Section icon={Clock} title="Horaires d'ouverture" description="Affichés sur la page Contact et dans le pied de page du site, avec l'indication « Ouvert » ou « Fermé » en temps réel.">
+          <Section icon={Clock} title="Horaires d'ouverture" description="Affichés sur la page Contact, dans le menu du téléphone et dans le pied de page de l'accueil, avec l'indication « Ouvert » ou « Fermé » en temps réel.">
             <ul className="flex flex-col divide-y divide-akua-gray-200">
               {WEEK_ORDER.map((day) => {
                 const h = s.hours.find((x) => x.day === day)!;
@@ -284,7 +284,7 @@ export function SettingsView() {
           </Section>
 
           {/* réseaux sociaux */}
-          <Section icon={Globe2} title="Réseaux sociaux" description="Affichés dans le pied de page du site. Un réseau sans adresse n'est pas affiché.">
+          <Section icon={Globe2} title="Réseaux sociaux" description="Affichés sur la page Contact (« Suivez-nous sur les réseaux »), dans le menu du téléphone et dans le pied de page de l'accueil. Un réseau sans adresse n'est pas affiché.">
             <ul className="flex flex-col gap-3">
               {s.socials.map((so, i) => {
                 const N = NETWORKS[so.network];
@@ -354,7 +354,7 @@ export function SettingsView() {
             </ul>
           </div>
           <div className="rounded-[12px] border border-akua-gray-200 bg-akua-white p-5">
-            <p className="text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Pied de page</p>
+            <p className="text-[11px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase">Pied de page (accueil uniquement)</p>
             <p className="mt-3 text-[12.5px] font-semibold">Livraison et expédition possibles</p>
             <p className="mt-1 text-[12px] text-akua-gray-500">Aucun pays n&apos;est listé sur le site : l&apos;envoi est confirmé avec chaque client sur WhatsApp.</p>
             <p className="mt-4 text-[12.5px] font-semibold">Suivez-nous :</p>
