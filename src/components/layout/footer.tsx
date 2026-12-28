@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Clock, Globe2, MapPin, MessagesSquare, Phone, Warehouse } from "lucide-react";
+import { ArrowUpRight, Clock, Globe2, MapPin, MessagesSquare, Phone } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/ui/logo";
@@ -20,8 +20,6 @@ const ORDER = [
 ];
 
 const PRO = [
-  { label: "Vente en gros", href: "/vente-en-gros" },
-  { label: "Demander un devis", href: "/vente-en-gros" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
   { label: "Livraison", href: "/livraison" },
@@ -145,7 +143,7 @@ export function Footer() {
             href={mapsDirectionsUrl(s.lat, s.lng)}
             target="_blank"
             rel="noopener"
-            className="group/go mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-akua-blue px-6 text-[16px] font-bold text-akua-white shadow-[0_14px_30px_-14px_rgb(31_91_255/0.75)] transition-colors duration-300 hover:bg-akua-ink"
+            className="group/go mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-akua-map px-6 text-[16px] font-bold text-akua-white shadow-[0_14px_30px_-14px_rgb(181_18_46/0.75)] transition-colors duration-300 hover:bg-akua-map-dark"
           >
             <MapPin aria-hidden className="size-[22px] fill-akua-white/25 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/go:-translate-y-1" strokeWidth={2} />
             Voir l&apos;itinéraire
@@ -179,9 +177,6 @@ export function Footer() {
             <span className="font-semibold text-akua-ink">AKUA.SERVICE</span> vous propose une large gamme de consoles de jeux vidéo, d&apos;ordinateurs, de tablettes, d&apos;accessoires
             informatiques et d&apos;équipements électroniques, répondant aux besoins des particuliers et des professionnels.
           </p>
-          <p className="mt-4 inline-flex items-center gap-2 text-[15.5px] font-bold text-akua-blue md:text-[16.5px]">
-            <Warehouse aria-hidden className="size-[18px] shrink-0" strokeWidth={1.8} /> Vente en gros et au détail.
-          </p>
           {socials.length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Réseaux sociaux">
               {socials.map(({ id, label, url, network }) => (
@@ -206,7 +201,7 @@ export function Footer() {
             <LinkCol title="Nos univers" links={universes} />
           </div>
           <LinkCol title="Commander" links={ORDER} />
-          <LinkCol title="Professionnels" links={PRO} />
+          <LinkCol title="Informations" links={PRO} />
         </div>
       </div>
 

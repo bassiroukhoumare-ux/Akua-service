@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales de vente",
-  description: `Conditions générales de vente d'${SITE_NAME} : commande sur WhatsApp, packs, prix, paiement, livraison et expédition, retrait en boutique, vente en gros, garantie et retours.`,
+  description: `Conditions générales de vente d'${SITE_NAME} : commande sur WhatsApp, packs, prix, paiement, livraison et expédition, retrait en boutique, garantie et retours.`,
   alternates: { canonical: "/conditions-generales-de-vente" },
 };
 
@@ -24,10 +24,6 @@ const SECTIONS: LegalSection[] = [
         <P>
           Le site présente le catalogue et permet de préparer une commande. La vente n&apos;est conclue qu&apos;après confirmation de la commande par le Vendeur sur WhatsApp, dans les
           conditions décrites ci-dessous. Toute commande implique l&apos;acceptation pleine et entière des présentes CGV, qui prévalent sur tout autre document.
-        </P>
-        <P>
-          Les ventes en gros destinées aux professionnels (revendeurs, entreprises, écoles, salles de jeux) peuvent faire l&apos;objet de conditions particulières convenues par écrit, qui complètent alors les
-          présentes CGV.
         </P>
       </>
     ),
@@ -153,23 +149,6 @@ const SECTIONS: LegalSection[] = [
           Si la commande ne peut être honorée du fait du Vendeur (produit indisponible notamment), l&apos;acompte est intégralement remboursé. En cas d&apos;annulation par le Client ou
           d&apos;absence de retrait sans nouvelles de sa part dans un délai de sept (7) jours après la date convenue, le Vendeur peut remettre les produits en vente ; le sort de
           l&apos;acompte est alors réglé à l&apos;amiable entre les parties.
-        </P>
-      </>
-    ),
-  },
-  {
-    id: "gros",
-    title: "Vente en gros et demandes de devis",
-    body: (
-      <>
-        <P>
-          Les revendeurs, entreprises, écoles, salles de jeux et autres professionnels peuvent demander un devis depuis la page Vente en gros : ils choisissent les produits du site qui les
-          intéressent (ou décrivent les produits souhaités), indiquent les quantités, leurs coordonnées et l&apos;adresse de livraison, puis envoient la demande sur WhatsApp.
-        </P>
-        <P>
-          Les prix affichés sur le site sont des prix à l&apos;unité et ne constituent pas un devis. Le devis, les tarifs dégressifs, la disponibilité des quantités demandées et les
-          modalités de paiement et de livraison sont communiqués par le Vendeur sur WhatsApp. La commande en gros n&apos;est ferme qu&apos;après acceptation du devis par le Client et
-          confirmation par le Vendeur.
         </P>
       </>
     ),
@@ -319,7 +298,7 @@ export default function CgvPage() {
     <LegalPage
       eyebrow="Conditions générales de vente"
       title="Conditions générales de vente"
-      intro="Comment se passent la commande, les packs, le paiement, la livraison et l'expédition, le retrait en boutique, la vente en gros, la garantie et les retours chez AKUA.SERVICE."
+      intro="Comment se passent la commande, les packs, le paiement, la livraison et l'expédition, le retrait en boutique, la garantie et les retours chez AKUA.SERVICE."
       updated="22 novembre 2026"
       sections={SECTIONS}
       related={{ label: "Politique de confidentialité", href: "/politique-de-confidentialite" }}

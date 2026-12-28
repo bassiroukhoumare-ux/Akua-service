@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type BtnVariant = "primary" | "dark" | "outline" | "light" | "whatsapp" | "soft";
+export type BtnVariant = "primary" | "dark" | "outline" | "light" | "whatsapp" | "soft" | "map";
 export type BtnSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const base =
@@ -12,6 +12,8 @@ const variants: Record<BtnVariant, string> = {
   outline: "border border-akua-gray-200 bg-akua-white text-akua-ink glow-soft [--shine:rgb(31_91_255/0.2)] hover:text-akua-blue",
   light: "bg-akua-white text-akua-ink [--shine:rgb(31_91_255/0.24)] hover:shadow-[0_12px_30px_-12px_rgb(7_8_12/0.45)]",
   whatsapp: "bg-akua-whatsapp text-akua-white hover:shadow-[0_12px_30px_-10px_rgb(37_211_102/0.7)]",
+  // localisation (itinéraire) : rouge bordeaux vif, bien visible
+  map: "bg-akua-map text-akua-white shadow-[0_12px_26px_-12px_rgb(181_18_46/0.75)] hover:bg-akua-map-dark",
   soft: "bg-akua-blue-100 text-akua-blue [--shine:rgb(255_255_255/0.8)] hover:bg-akua-blue hover:text-akua-white",
 };
 

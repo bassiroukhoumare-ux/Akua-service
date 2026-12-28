@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   BadgePercent,
   Tag,
-  Store,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -544,7 +543,6 @@ export function ProductEditor({ productId, pack }: { productId?: string; pack?: 
                   <input id="pe-warranty" value={d.warrantyLabel} onChange={(e) => set("warrantyLabel", e.target.value)} placeholder="Ex. 3 mois" className={inputCls()} />
                 </Field>
               )}
-              <Toggle checked={d.wholesale} onChange={(v) => set("wholesale", v)} label="Disponible en vente en gros" description="Propose un devis aux revendeurs et salles de jeux." icon={Store} />
               <Toggle checked={d.isNew} onChange={(v) => set("isNew", v)} label="Badge « Nouveau »" description="Met en avant un produit qui vient d'arriver." icon={Tag} />
               <Toggle checked={d.featured} onChange={(v) => set("featured", v)} label="Mettre en avant" description="Apparaît en priorité dans les suggestions." icon={BadgeCheck} />
             </div>

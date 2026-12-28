@@ -4,7 +4,6 @@ import { useSitePath } from "@/lib/use-site-path";
 import { AddedToast } from "@/components/cart/added-toast";
 import { WhatsAppFab } from "@/components/cart/whatsapp-order-bar";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
@@ -23,12 +22,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <a href="#contenu" className="sr-only z-[70] rounded-lg bg-akua-blue px-4 py-2 text-akua-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Aller au contenu
         </a>
-        <AnnouncementBar />
         <SiteHeader />
       </div>
-      <main id="contenu">{children}</main>
+      {/* sans pied de page (toutes les pages sauf l'accueil) : marge du bas pour ne rien cacher sous la barre mobile */}
+      <main id="contenu" className={path === "/" ? undefined : "pb-[calc(var(--mobile-dock)+env(safe-area-inset-bottom)+28px)] lg:pb-20"}>
+        {children}
+      </main>
       <div data-chrome className="contents">
-        <Footer />
+        {/* pied de page uniquement sur l'accueil (demande de la boutique) : la page Contact regroupe toutes les infos */}
+        {path === "/" && <Footer />}
         <MobileBottomNav />
         <MobileMenu />
         <WhatsAppFab />

@@ -25,7 +25,6 @@ const PAGES = [
   { value: "/boutique", label: "Boutique (tous les produits)" },
   { value: "/boutique/promos", label: "Promotions" },
   { value: "/packs", label: "Packs" },
-  { value: "/vente-en-gros", label: "Vente en gros" },
   { value: "/contact", label: "Contact" },
   { value: "/livraison", label: "Livraison" },
 ];

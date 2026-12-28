@@ -24,6 +24,8 @@
   --akua-gray-500: #5b6478;
 
   --akua-red: #e5243b; /* promo, stock faible, prix barré */
+  --akua-map: #b5122e; /* rouge bordeaux vif : boutons de localisation (itinéraire) */
+  --akua-map-dark: #8f0d23;
   --akua-yellow: #ffc93c; /* compte à rebours, bouton bannière mobile */
   --akua-whatsapp: #25d366; /* boutons WhatsApp uniquement */
   --akua-gold: #c9a227; /* uniquement : mise en avant « le plus vendu » */
@@ -71,6 +73,8 @@
   --color-akua-gray-200: var(--akua-gray-200);
   --color-akua-gray-500: var(--akua-gray-500);
   --color-akua-red: var(--akua-red);
+  --color-akua-map: var(--akua-map);
+  --color-akua-map-dark: var(--akua-map-dark);
   --color-akua-yellow: var(--akua-yellow);
   --color-akua-whatsapp: var(--akua-whatsapp);
   --color-akua-tile: var(--akua-tile);
@@ -98,8 +102,8 @@
   --color-ring: var(--ring);
 
   /* Typographie */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, sans-serif;
   --font-heading: var(--font-display);
 
   /* Arrondis : badge 8, bouton 12, carte 16–20, bannière 24–32 */
@@ -589,4 +593,60 @@
 /* Page « bientôt disponible » : seule à l'écran, sans l'en-tête, le pied de page ni les boutons flottants du site */
 body:has([data-coming-soon]) [data-chrome] {
   display: none !important;
+}
+
+/* Bouton WhatsApp fixe : sur téléphone, il se place au-dessus de la barre d'achat (fiche produit, panier) */
+@media (width < 1024px) {
+  body:has([data-dock-bar]) .wa-fab {
+    bottom: calc(76px + env(safe-area-inset-bottom) + var(--dock-bar-h, 76px) + 12px);
+  }
+}
+
+/*
+ * Grilles de produits (souris uniquement) : la carte survolée avance vers l'écran,
+ * les autres reculent légèrement et s'estompent, pour mettre le produit en avant.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .focus-grid > * {
+    position: relative;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .focus-grid:has(> *:hover) > *:not(:hover) {
+    transform: scale(0.955);
+    opacity: 0.68;
+    filter: saturate(0.7);
+  }
+  .focus-grid > *:hover {
+    z-index: 2;
+    transform: translateY(-10px) scale(1.04);
+  }
+  .focus-grid > *:hover > article,
+  .focus-grid > article:hover {
+    box-shadow: 0 36px 70px -34px rgb(11 16 32 / 0.5), 0 0 0 1px rgb(31 91 255 / 0.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-grid > *,
+  .focus-grid:has(> *:hover) > *:not(:hover),
+  .focus-grid > *:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Prix : léger fondu montant quand la devise change */
+@keyframes akua-money-swap {
+  from { opacity: 0; transform: translateY(35%); }
+  to { opacity: 1; transform: none; }
+}
+.money-swap {
+  display: inline-block;
+  animation: akua-money-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .money-swap { animation: none; }
 }

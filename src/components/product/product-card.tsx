@@ -1,6 +1,6 @@
 "use client";
 
-import { useMoney } from "@/components/currency";
+import { Money } from "@/components/currency";
 import { PackageCheck, PackageMinus, PackageSearch, PackageX } from "lucide-react";
 import Link from "next/link";
 import { shelfLabel, useCatalog } from "@/components/catalog-provider";
@@ -65,7 +65,6 @@ export function CardBadges({ product, className }: { product: Product; className
  */
 export function ProductCard({ product, className, priority, sizes = "(min-width:1024px) 23vw, (min-width:768px) 31vw, 48vw" }: ProductCardProps) {
   const { categories } = useCatalog();
-  const money = useMoney();
   const href = `/produit/${product.slug}`;
   const promo = !!product.compareAtPrice;
 
@@ -100,8 +99,8 @@ export function ProductCard({ product, className, priority, sizes = "(min-width:
 
         <div className="mt-auto pt-3">
           <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-num text-[17px] leading-tight font-extrabold tracking-[-0.03em] text-akua-blue tabular-nums @min-[250px]:text-[20px]">{money(product.price)}</span>
-            {promo && <span className="text-[11.5px] leading-tight text-akua-gray-500 line-through tabular-nums @min-[250px]:text-[12.5px]">{money(product.compareAtPrice!)}</span>}
+            <span className="font-num text-[17px] leading-tight font-extrabold tracking-[-0.03em] text-akua-blue tabular-nums @min-[250px]:text-[20px]"><Money amount={product.price} /></span>
+            {promo && <span className="text-[11.5px] leading-tight text-akua-gray-500 line-through tabular-nums @min-[250px]:text-[12.5px]"><Money amount={product.compareAtPrice!} /></span>}
           </p>
           <AddToCartButton product={product} variant="block" label="Ajouter au panier" className="mt-3" />
         </div>

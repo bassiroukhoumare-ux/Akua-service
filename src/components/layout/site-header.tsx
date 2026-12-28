@@ -2,7 +2,7 @@
 
 import { useSitePath } from "@/lib/use-site-path";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, LayoutGrid, Phone, ShoppingBag } from "lucide-react";
+import { ArrowRight, BadgePercent, ChevronDown, Heart, MessageCircleMore, Phone, ShoppingBag, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,6 +25,7 @@ import { useUI } from "@/store/ui";
 import { telHref } from "@/lib/shop-settings";
 import { contactLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { favPulse, useFavPulse } from "@/lib/use-fav-pulse";
 
 type MegaKind = "shop" | "offers";
 const NAV: {
@@ -32,14 +33,11 @@ const NAV: {
   href: string;
   mega?: MegaKind;
   match?: string[];
+  icon: LucideIcon;
 }[] = [
-  { label: "Accueil", href: "/" },
-  { label: "Boutique", href: "/boutique", match: ["/boutique", "/produit"] },
-  { label: "Promotions", href: "/boutique/promos", mega: "offers", match: ["/boutique/promos"] },
-  { label: "Packs", href: "/packs" },
-  { label: "Vente en gros", href: "/vente-en-gros" },
-  { label: "À propos", href: "/a-propos" },
-  { label: "Contact", href: "/contact" },
+  // demande de la boutique : le menu ne garde que « Promotions » et « Contact »
+  { label: "Promotions", href: "/boutique/promos", mega: "offers", match: ["/boutique/promos"], icon: BadgePercent },
+  { label: "Contact", href: "/contact", icon: MessageCircleMore },
 ];
 
 const COVER = (src: string) => src.includes("/fb-") || src.includes("g29") || src.includes("camera");
@@ -73,44 +71,6 @@ function MenuHead({ title, href, label, onClose }: { title: React.ReactNode; hre
         {label} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
     </div>
-  );
-}
-
-/** Menu « Boutique » : les catégories et leurs sous-rayons, en texte (les photos sont déjà sur l'accueil). */
-function MegaMenu({ onClose }: { onClose: () => void }) {
-  const { categories } = useCatalog();
-  return (
-    <motion.div {...motionProps} className={panelWrap}>
-      <div className={panel}>
-        <MenuHead title="Catégories" href="/boutique" label="Voir toute la boutique" onClose={onClose} />
-        <ul className="grid grid-cols-3 gap-x-6 gap-y-7 px-6 pt-4 pb-6 xl:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]" style={{ "--cols": Math.min(Math.max(categories.filter((c) => c.slug !== "promos").length, 4), 7) } as React.CSSProperties}>
-          {categories
-            .filter((c) => c.slug !== "promos")
-            .map((c) => (
-              <li key={c.id} className="min-w-0">
-                <Link href={`/boutique/${c.slug}`} onClick={onClose} className="group flex min-h-[2.6em] items-start gap-1 text-[13px] leading-tight font-extrabold tracking-[0.02em] text-akua-ink uppercase transition-colors hover:text-akua-blue">
-                  {c.name}
-                  <ArrowRight aria-hidden className="size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                </Link>
-                <ul className="mt-3 grid gap-0.5 border-t border-akua-gray-200 pt-2.5">
-                  {(c.groups ?? []).map((g) => (
-                    <li key={g.slug}>
-                      <Link href={`/boutique/${c.slug}?type=${g.slug}`} onClick={onClose} className="-mx-2 block truncate rounded-lg px-2 py-1.5 text-[13.5px] text-akua-gray-500 transition-colors hover:bg-akua-page hover:text-akua-ink">
-                        {g.name}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href={`/boutique/${c.slug}`} onClick={onClose} className="-mx-2 block rounded-lg px-2 py-1.5 text-[13.5px] font-semibold text-akua-blue transition-colors hover:bg-akua-page">
-                      Tout voir
-                    </Link>
-                  </li>
-                </ul>
-              </li>
-            ))}
-        </ul>
-      </div>
-    </motion.div>
   );
 }
 
@@ -176,6 +136,7 @@ export function SiteHeader() {
   const count = useCart(selectCount);
   const total = useCart(selectTotal);
   const favs = useFavorites((s) => s.ids.length);
+  const pulse = useFavPulse();
   const setSearchOpen = useUI((s) => s.setSearchOpen);
   const settings = useShopSettings();
   const money = useMoney();
@@ -188,8 +149,10 @@ export function SiteHeader() {
   // Filtrer (téléphone) : ouvre le panneau de filtres de la page ; ailleurs, on passe d'abord par la boutique
   const router = useRouter();
   const setFiltersOpen = useUI((s) => s.setFiltersOpen);
+  // plus de filtre sur l'accueil : le bouton « Filtrer » n'apparaît que dans la boutique
+  const canFilter = path.startsWith("/boutique");
   const openFilters = () => {
-    if (path !== "/" && !path.startsWith("/boutique")) router.push("/boutique");
+    if (!canFilter) router.push("/boutique");
     setFiltersOpen(true);
   };
   const openSearch = () => {
@@ -246,15 +209,14 @@ export function SiteHeader() {
               </div>
 
               <div className="flex shrink-0 items-center gap-1 lg:gap-2">
-                <div className="mr-1 hidden flex-col items-center gap-1 lg:flex">
+                <div className="mr-2 hidden lg:block">
                   <CurrencySwitch size="sm" />
-                  <span className={actionLabel}>Devise</span>
                 </div>
                 <Link href="/favoris" aria-label="Mes favoris" className={action}>
-                  <span className="relative">
-                    <Heart aria-hidden className="size-6" strokeWidth={1.7} />
-                    {hydrated && favs > 0 && <span className={badge}>{favs}</span>}
-                  </span>
+                  <motion.span key={pulse} className="relative" {...(pulse ? favPulse : {})}>
+                    <Heart aria-hidden className={cn("size-6 transition-colors duration-300", hydrated && favs > 0 && "fill-akua-red/15 text-akua-red")} strokeWidth={1.7} />
+                    {hydrated && favs > 0 && <span className={cn(badge, "bg-akua-red")}>{favs}</span>}
+                  </motion.span>
                   <span className={actionLabel}>Favoris</span>
                 </Link>
                 <Link href="/panier" aria-label="Mon panier" className={action}>
@@ -268,6 +230,7 @@ export function SiteHeader() {
             </div>
 
             {/* téléphone : logo centré, puis la recherche (favoris et panier sont dans la barre du bas) */}
+            {/* téléphone : la devise se choisit uniquement dans le menu */}
             <div className="md:hidden">
               <div className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-akua", compact ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100")}>
                 <div className="overflow-hidden">
@@ -281,7 +244,7 @@ export function SiteHeader() {
                 <div className="min-w-0 flex-1">
                   <SearchTrigger onOpen={openSearch} size="mobile" />
                 </div>
-                <button
+                {canFilter && <button
                   type="button"
                   onClick={openFilters}
                   aria-label="Filtrer les produits"
@@ -289,7 +252,7 @@ export function SiteHeader() {
                 >
                   <FilterIcon />
                   <span className="max-[359px]:hidden">Filtrer</span>
-                </button>
+                </button>}
               </div>
             </div>
           </div>
@@ -298,27 +261,7 @@ export function SiteHeader() {
         {/* 3. Menu : « Toutes les catégories » puis les pages */}
         <div className="hidden border-b border-akua-gray-200 md:block">
           <div className="container-akua relative flex h-14 items-stretch">
-            <button
-              type="button"
-              onMouseEnter={() => {
-                setHover(null);
-                setMega("shop");
-              }}
-              onClick={() => setMega("shop")}
-              aria-expanded={mega === "shop"}
-              className={cn(
-                "group/cat my-2 flex shrink-0 items-center gap-2.5 rounded-full px-3.5 text-[14px] font-semibold whitespace-nowrap transition-[background-color,color] duration-300",
-                mega === "shop" ? "bg-akua-ink text-akua-white" : "bg-akua-page text-akua-ink hover:bg-akua-blue-100 hover:text-akua-blue",
-              )}
-            >
-              <LayoutGrid aria-hidden className="size-[18px] shrink-0 transition-transform duration-500 ease-akua group-hover/cat:-rotate-6" strokeWidth={1.8} />
-              <span className="hidden lg:inline">Toutes les catégories</span>
-              <span className="lg:hidden">Catégories</span>
-              <ChevronDown aria-hidden className={cn("ml-auto hidden size-4 transition-transform lg:block", mega === "shop" && "rotate-180")} />
-            </button>
-            {/* fine séparation entre le bouton des catégories et les liens */}
-            <span aria-hidden className="my-4 ml-3 w-px shrink-0 bg-akua-gray-200 lg:ml-5" />
-            <nav aria-label="Navigation principale" className="no-scrollbar flex min-w-0 flex-1 items-stretch overflow-x-auto pl-1 lg:pl-2">
+            <nav aria-label="Navigation principale" className="no-scrollbar -ml-2 flex min-w-0 flex-1 items-stretch gap-2 overflow-x-auto lg:-ml-3">
               {NAV.map((n) => {
                 const on = indicator === n.href;
                 const active = on || isActive(n.href, n.match);
@@ -330,8 +273,10 @@ export function SiteHeader() {
                       setHover(n.href);
                       setMega(n.mega ?? null);
                     }}
-                    className={cn("relative flex shrink-0 items-center gap-1 px-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-300 lg:px-3 lg:text-[14.5px]", active ? "text-akua-ink" : "text-akua-gray-500 hover:text-akua-ink")}
+                    className={cn("group/nav relative flex shrink-0 items-center gap-2 px-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-300 lg:px-3 lg:text-[15.5px]", active ? "text-akua-ink" : "text-akua-gray-500 hover:text-akua-ink")}
                   >
+                    {/* icône seule, sans tuile : elle passe au bleu et se soulève au survol */}
+                    <n.icon aria-hidden className={cn("size-5 shrink-0 transition-[color,transform] duration-300 ease-akua group-hover/nav:-translate-y-0.5 group-hover/nav:-rotate-6", active ? "text-akua-blue" : "text-akua-gray-500 group-hover/nav:text-akua-blue")} strokeWidth={1.8} />
                     {n.label}
                     {n.mega && <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", mega === n.mega && "rotate-180")} strokeWidth={2.2} />}
                     {on && <motion.span layoutId="nav-underline" transition={{ type: "spring", stiffness: 480, damping: 38 }} className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-akua-blue lg:inset-x-3" />}
@@ -341,7 +286,7 @@ export function SiteHeader() {
             </nav>
             {/* numéro de la boutique, bien visible à droite du menu : appel d'un clic + WhatsApp direct */}
             {phone && (
-              <div className="hidden shrink-0 items-center gap-3 pl-2 xl:flex">
+              <div className="hidden shrink-0 items-center gap-3 pl-2 md:flex">
                 <a href={telHref(phone)} aria-label={`Appeler le ${phone}`} className="group/tel flex items-center gap-2 text-akua-ink transition-colors duration-300 hover:text-akua-blue">
                   {/* icône seule, sans tuile : elle « sonne » brièvement toutes les 10 secondes */}
                   <Phone aria-hidden className="phone-ring size-6 shrink-0 text-akua-blue" strokeWidth={1.9} />
@@ -359,7 +304,6 @@ export function SiteHeader() {
               </div>
             )}
             <AnimatePresence mode="wait">
-              {mega === "shop" && <MegaMenu key="shop" onClose={() => setMega(null)} />}
               {mega === "offers" && <OffersMenu key="offers" onClose={() => setMega(null)} />}
             </AnimatePresence>
           </div>

@@ -44,7 +44,7 @@ const SECTIONS: LegalSection[] = [
               finaliser votre achat.
             </>,
             <>
-              <B>Lors d&apos;une demande de vente en gros ou d&apos;un message de contact</B> : nom, entreprise (facultative), numéro de téléphone, pays, ville, adresse, produits et quantités
+              <B>Lors d&apos;un message de contact</B> : nom, entreprise (facultative), numéro de téléphone, pays, ville, adresse, produits et quantités
               souhaités, message. Ces informations sont transmises par WhatsApp et ne sont pas enregistrées sur notre serveur.
             </>,
             <>
@@ -80,7 +80,6 @@ const SECTIONS: LegalSection[] = [
           items={[
             "traiter, confirmer, préparer et livrer votre commande, ou organiser votre retrait en boutique ;",
             "vous contacter au sujet de votre commande, de sa livraison, de son paiement ou de la garantie ;",
-            "répondre à vos demandes de devis et de vente en gros ;",
             "publier et modérer les avis clients ;",
             "vous recontacter, si vous avez enregistré votre panier, pour vous aider à finaliser votre commande ;",
             "tenir notre comptabilité et respecter nos obligations légales ;",

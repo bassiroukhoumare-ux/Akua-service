@@ -178,7 +178,7 @@ export default async function AboutPage() {
 
       {/* ------------------------------------------------ Ce que nous proposons : liste éditoriale des univers */}
       <section id="univers" aria-labelledby="univers-titre" className="container-akua pt-16 md:pt-24">
-        <SectionTitle id="univers-titre" title="Ce que nous proposons" sub="Six univers high-tech, au détail comme en gros." />
+        <SectionTitle id="univers-titre" title="Ce que nous proposons" sub="Six univers high-tech, testés et garantis." />
         <ul className="mt-9 border-t border-akua-gray-200 md:mt-12">
           {categories.map((c, i) => (
             <li key={c.id}>
@@ -243,7 +243,7 @@ export default async function AboutPage() {
               Nous mettons notre expertise et notre engagement au service de nos clients.
             </SectionTitle>
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <a href={directions} target="_blank" rel="noopener" className={btn({ variant: "dark", size: "md", className: "group/go" })}>
+              <a href={directions} target="_blank" rel="noopener" className={btn({ variant: "map", size: "md", className: "group/go" })}>
                 <MapPin aria-hidden className="size-[18px]" /> Voir l&apos;itinéraire
               </a>
               <Link href="/contact" className={btn({ variant: "outline", size: "md", className: "group/go" })}>

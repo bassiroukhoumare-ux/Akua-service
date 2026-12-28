@@ -1,16 +1,17 @@
-import { ArrowRight, Clock, ExternalLink, MapPin, MessageCircleMore, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, ExternalLink, MapPin, MessageCircleMore, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqSection } from "@/components/home/sections";
 import { OpenStatus } from "@/components/shop/open-status";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { SocialBrandBadge } from "@/components/ui/social-brand";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { loadSettings } from "@/lib/catalog";
 import { contactLink } from "@/lib/whatsapp";
 import { mapsDirectionsUrl, mapsEmbedUrl, summarizeHours, telHref } from "@/lib/shop-settings";
 import { btn } from "@/lib/btn";
 
-export const metadata: Metadata = { title: "Contact", description: "Contactez AKUA.SERVICE sur WhatsApp : notre équipe vous répond rapidement." };
+export const metadata: Metadata = { title: "Contact", description: "Contactez AKUA.SERVICE sur WhatsApp ou par téléphone : notre équipe vous répond rapidement." };
 
 const card = "rounded-[12px] border border-akua-gray-200 bg-akua-white";
 
@@ -20,6 +21,7 @@ export default async function ContactPage() {
   const MAPS_DIRECTIONS_URL = mapsDirectionsUrl(s.lat, s.lng);
   const OPENING_SCHEDULE = summarizeHours(s.hours);
   const phone = s.whatsapp.trim();
+  const socials = s.socials.filter((x) => /^https?:\/\//.test(x.url));
   const org = {
     "@context": "https://schema.org",
     "@type": "Store",
@@ -52,9 +54,9 @@ export default async function ContactPage() {
               </nav>
               <MessageCircleMore aria-hidden className="mt-6 size-10 text-akua-ink transition-[color,transform] duration-500 ease-akua hover:-translate-y-0.5 hover:text-akua-blue md:size-11" strokeWidth={1.4} />
               <h1 className="mt-4 max-w-2xl text-[32px] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance md:text-[48px]">
-                Une question ? Écrivez-nous, <span className="text-akua-blue">on répond vite.</span>
+                Une question&nbsp;? Notre équipe vous répond <span className="text-akua-blue">sur WhatsApp et par appel.</span>
               </h1>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-akua-gray-500">Un conseil pour choisir un ordinateur, une tablette ou une console, une disponibilité, une commande : notre équipe vous répond sur WhatsApp.</p>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-akua-gray-500">Un conseil pour choisir un ordinateur, une tablette ou une console, une disponibilité, une commande : écrivez-nous sur WhatsApp ou appelez-nous, nous vous répondons rapidement.</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               {/* WhatsApp direct, puis l'appel au même numéro */}
@@ -93,6 +95,31 @@ export default async function ContactPage() {
         </div>
       </section>
 
+      {/* 2 bis. Réseaux sociaux (TikTok, Facebook, Instagram…) réglés dans l'admin */}
+      {socials.length > 0 && (
+        <section aria-labelledby="reseaux" className="container-akua pt-4 md:pt-5">
+          <div className={`${card} flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8`}>
+            <div>
+              <h2 id="reseaux" className="text-[24px] leading-tight font-extrabold tracking-[-0.03em] md:text-[30px]">
+                Suivez-nous <span className="text-akua-blue">sur les réseaux</span>
+              </h2>
+              <p className="mt-2 text-[14px] text-akua-gray-500">Arrivages, promotions et vidéos des produits, en avant-première.</p>
+            </div>
+            <ul className="flex flex-wrap gap-2.5">
+              {socials.map((x) => (
+                <li key={x.id}>
+                  <a href={x.url} target="_blank" rel="noopener" className="group flex h-14 items-center gap-3 rounded-full border border-akua-gray-200 bg-akua-white py-1.5 pr-5 pl-1.5 text-[15px] font-bold transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-akua-blue">
+                    <SocialBrandBadge network={x.network} className="size-11" />
+                    {x.label}
+                    <ArrowUpRight aria-hidden className="size-4 text-akua-gray-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-akua-blue" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* 3. Carte */}
       <section aria-labelledby="carte-titre" id="carte" className="container-akua scroll-mt-28 md:scroll-mt-36 pt-4 md:pt-5">
         <div className={`${card} overflow-hidden`}>
@@ -106,7 +133,7 @@ export default async function ContactPage() {
           />
           <div className="flex flex-col gap-4 border-t border-akua-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
             <div className="flex min-w-0 items-center gap-3.5">
-              <MapPin aria-hidden className="size-7 shrink-0 text-akua-blue" strokeWidth={1.6} />
+              <MapPin aria-hidden className="size-8 shrink-0 fill-akua-map/10 text-akua-map" strokeWidth={1.7} />
               <div className="min-w-0">
                 <h2 id="carte-titre" className="text-[16px] font-bold">
                   {SITE_NAME}
@@ -115,7 +142,7 @@ export default async function ContactPage() {
               </div>
             </div>
             <div className="flex gap-2">
-              <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener" className={btn({ variant: "primary", size: "md", className: "flex-1 sm:flex-none" })}>
+              <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener" className={btn({ variant: "map", size: "md", className: "flex-1 sm:flex-none" })}>
                 <MapPin aria-hidden className="size-[18px]" /> Suivre l&apos;itinéraire
               </a>
               <a href={s.mapsLink} target="_blank" rel="noopener" aria-label="Ouvrir dans Google Maps" title="Ouvrir dans Google Maps" className={btn({ variant: "outline", size: "icon" })}>
@@ -126,21 +153,26 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      {/* 4. Devis */}
-      <section className="container-akua pt-4 md:pt-5">
-        <div className="relative flex flex-col gap-6 overflow-hidden rounded-[12px] bg-akua-ink p-6 text-akua-white md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="relative">
-            <p className="text-[24px] leading-tight font-extrabold tracking-[-0.03em] md:text-[30px]">Vous voulez acheter en&nbsp;gros&nbsp;?</p>
-            <p className="mt-2 max-w-xl text-[14.5px] text-akua-white/70">Revendeur, entreprise ou école : choisissez vos produits et vos quantités, nous vous envoyons nos meilleurs tarifs.</p>
-          </div>
-          <Link href="/vente-en-gros" className={btn({ variant: "primary", size: "lg", className: "relative h-14 w-full shrink-0 px-7 md:w-auto" })}>
-            Demander un devis <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-      </section>
-
       {/* 5. Questions fréquentes */}
       <FaqSection />
+
+      {/* 6. Pages utiles (le pied de page n'est plus affiché que sur l'accueil) */}
+      <nav aria-label="Informations" className="container-akua pt-10 md:pt-14">
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2.5 border-t border-akua-gray-200 pt-6 text-[13.5px] font-medium text-akua-gray-500">
+          {[
+            ["À propos", "/a-propos"],
+            ["Livraison", "/livraison"],
+            ["Conditions générales de vente", "/conditions-generales-de-vente"],
+            ["Politique de confidentialité", "/politique-de-confidentialite"],
+          ].map(([label, href]) => (
+            <li key={href}>
+              <Link href={href} className="transition-colors hover:text-akua-blue">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }

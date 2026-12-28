@@ -15,7 +15,11 @@ const nextConfig: NextConfig = {
   // autorise l'accès au serveur de dev depuis un téléphone du même réseau Wi-Fi
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   async redirects() {
-    return Object.entries(OLD_SHELVES).map(([old, destination]) => ({ source: `/boutique/${old}`, destination, permanent: false }));
+    return [
+      ...Object.entries(OLD_SHELVES).map(([old, destination]) => ({ source: `/boutique/${old}`, destination, permanent: false })),
+      // la vente en gros a été retirée du site : les anciens liens mènent à la boutique
+      { source: "/vente-en-gros", destination: "/boutique", permanent: false },
+    ];
   },
 };
 

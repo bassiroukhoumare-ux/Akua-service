@@ -11,7 +11,7 @@ import { contactLink } from "@/lib/whatsapp";
 // Page d'attente affichée sur akuaservice.com tant que le site n'est pas ouvert (voir src/middleware.ts).
 // L'adresse Vercel garde le site complet.
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Bientôt disponible`,
+  title: "Bientôt disponible",
   description: "La boutique en ligne AKUA.SERVICE arrive très bientôt. En attendant, notre équipe vous répond sur WhatsApp et par téléphone.",
 };
 
@@ -69,7 +69,8 @@ export default async function ComingSoonPage() {
             <div className="min-w-0">
               <p className="text-[12px] font-semibold tracking-[0.12em] text-akua-gray-500 uppercase">Notre boutique</p>
               <p className="mt-1.5 text-[16px] leading-snug font-bold text-akua-ink">{s.address}</p>
-              <a href={mapsDirectionsUrl(s.lat, s.lng)} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-semibold text-akua-blue hover:underline">
+              <a href={mapsDirectionsUrl(s.lat, s.lng)} target="_blank" rel="noopener" className="mt-3 inline-flex h-10 items-center gap-1.5 rounded-full bg-akua-map px-4 text-[14px] font-semibold text-akua-white transition-colors hover:bg-akua-map-dark">
+                <MapPin aria-hidden className="size-4" strokeWidth={2} />
                 Voir l&apos;itinéraire
               </a>
             </div>
@@ -104,7 +105,7 @@ export default async function ComingSoonPage() {
       </div>
 
       <p className="px-4 pb-6 text-center text-[12.5px] leading-relaxed text-akua-gray-500">
-        © {new Date().getFullYear()} {SITE_NAME}. Vente en gros et au détail, Lomé&nbsp;–&nbsp;Togo.
+        © {new Date().getFullYear()} {SITE_NAME}. Lomé&nbsp;–&nbsp;Togo.
       </p>
     </div>
   );

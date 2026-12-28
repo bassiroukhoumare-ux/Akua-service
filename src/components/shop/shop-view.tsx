@@ -239,7 +239,7 @@ export function ShopView({ products, category, query }: { products: Product[]; c
               </div>
             )}
 
-            <div className={cn("mt-5 grid grid-cols-2 gap-2.5 transition-opacity md:grid-cols-3 md:gap-4 xl:gap-5", pending && "opacity-50")}>
+            <div className={cn("focus-grid mt-5 grid grid-cols-2 gap-2.5 transition-opacity md:grid-cols-3 md:gap-4 xl:gap-5", pending && "opacity-50")}>
               {visible.length ? visible.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 3} />) : <EmptyState />}
             </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSitePath } from "@/lib/use-site-path";
-import { ArrowUpRight, BadgePercent, ChevronRight, House, Info, MessageCircleMore, PackageOpen, Store, Warehouse, X } from "lucide-react";
+import { BadgePercent, ChevronRight, Clock, MapPin, MessageCircleMore, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { OpenStatus } from "@/components/shop/open-status";
@@ -10,39 +10,36 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/ui/logo";
 import { useShopSettings } from "@/components/shop-settings-provider";
 import { SocialBrandBadge } from "@/components/ui/social-brand";
-import { summarizeHours } from "@/lib/shop-settings";
-import { useCatalog } from "@/components/catalog-provider";
-import { getCategoryIcon } from "@/lib/icons";
-import { categoryImages } from "@/data/category-media";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { mapsDirectionsUrl, summarizeHours, telHref } from "@/lib/shop-settings";
+import { contactLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { useUI } from "@/store/ui";
 
+// demande de la boutique : le menu ne garde que « Promotions » et « Contact »
 const LINKS = [
-  { label: "Accueil", href: "/", icon: House },
-  { label: "Boutique", href: "/boutique", icon: Store },
-  { label: "Packs prêts à l'emploi", href: "/packs", icon: PackageOpen },
   { label: "Promotions", href: "/boutique/promos", icon: BadgePercent },
-  { label: "Vente en gros", href: "/vente-en-gros", icon: Warehouse },
-  { label: "À propos", href: "/a-propos", icon: Info },
   { label: "Contact", href: "/contact", icon: MessageCircleMore },
 ];
 
+const heading = "text-[11.5px] font-bold tracking-[0.12em] text-akua-gray-500 uppercase";
 
-const heading = "text-[12px] font-extrabold tracking-[0.06em] text-akua-ink uppercase";
-
-/** Menu latéral mobile (ouvert depuis l'onglet « Menu » de la barre du bas). */
+/**
+ * Menu latéral mobile (onglet « Menu » de la barre du bas) :
+ * devise des prix, Promotions, Contact, puis la rubrique Contact elle-même
+ * (adresse et itinéraire, téléphone et WhatsApp, horaires, réseaux sociaux).
+ */
 export function MobileMenu() {
-  const settings = useShopSettings();
-  const hours = summarizeHours(settings.hours);
-  const { categories } = useCatalog();
-  const open = useUI((s) => s.menuOpen);
-  const setOpen = useUI((s) => s.setMenuOpen);
+  const s = useShopSettings();
+  const hours = summarizeHours(s.hours);
+  const phone = s.whatsapp.trim();
+  const socials = s.socials.filter((x) => /^https?:\/\//.test(x.url));
+  const open = useUI((st) => st.menuOpen);
+  const setOpen = useUI((st) => st.setMenuOpen);
   const path = useSitePath();
   const close = () => setOpen(false);
 
   useEffect(() => setOpen(false), [path, setOpen]);
-
-  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -51,91 +48,98 @@ export function MobileMenu() {
 
         <div className="flex items-center justify-between border-b border-akua-gray-200 px-5 py-3">
           <Logo className="h-10" />
-          <button type="button" onClick={close} aria-label="Fermer le menu" className="glow-soft grid size-10 place-items-center rounded-full border border-akua-gray-200">
+          <button type="button" onClick={close} aria-label="Fermer le menu" className="grid size-10 place-items-center rounded-full border border-akua-gray-200 transition-colors active:bg-akua-page">
             <X aria-hidden className="size-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 pt-4 pb-6">
-          {/* devise d'affichage des prix (sur téléphone, uniquement ici) */}
-          <div className="mb-6 rounded-[12px] border border-akua-gray-200 bg-akua-white p-3.5">
-            <p className={heading}>Afficher les prix en</p>
-            <CurrencySwitch className="mt-3 flex w-full bg-akua-white [&>button]:h-10 [&>button]:flex-1 [&>button]:text-[13.5px]" />
-            <p className="mt-2 text-[11.5px] leading-snug text-akua-gray-500">Euro et dollar à titre indicatif : le paiement se fait en F CFA.</p>
-          </div>
-
-          <p className={heading}>Navigation</p>
-          <nav aria-label="Menu" className="mt-1">
+        <div className="flex-1 overflow-y-auto px-5 pt-5 pb-8">
+          {/* les deux rubriques du menu */}
+          <nav aria-label="Menu">
             {LINKS.map(({ label, href, icon: Icon }) => {
-              const on = isActive(href);
+              const on = path.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
                   onClick={close}
                   aria-current={on ? "page" : undefined}
-                  className={cn("group relative flex items-center gap-3.5 border-b border-akua-gray-200 px-2 py-3.5 text-[15px] font-semibold transition-colors", on ? "text-akua-blue" : "text-akua-ink active:bg-akua-blue-100/50")}
+                  className={cn("group flex items-center gap-3.5 border-b border-akua-gray-200 py-4 text-[17px] font-bold tracking-[-0.01em] transition-colors", on ? "text-akua-blue" : "text-akua-ink active:text-akua-blue")}
                 >
-                  {on && <span aria-hidden className="absolute inset-y-2.5 -left-4 w-[3px] bg-akua-blue" />}
-                  <Icon aria-hidden className={cn("size-[22px] shrink-0 transition-colors", on ? "text-akua-blue" : "text-akua-ink")} strokeWidth={1.6} />
+                  <Icon aria-hidden className="size-6 shrink-0 text-akua-blue transition-transform duration-300 group-active:-translate-y-0.5" strokeWidth={1.6} />
                   {label}
-                  <ChevronRight aria-hidden className={cn("ml-auto size-4 transition-transform group-hover:translate-x-0.5", on ? "text-akua-blue" : "text-akua-gray-500")} />
+                  <ChevronRight aria-hidden className="ml-auto size-5 text-akua-gray-500 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-7 flex items-end justify-between border-b border-akua-gray-200">
-            <p className={cn(heading, "-mb-px border-b-2 border-akua-blue pb-2")}>Nos catégories</p>
-            <Link href="/boutique" onClick={close} className="flex items-center gap-0.5 pb-2 text-[12px] font-bold tracking-[0.02em] text-akua-blue uppercase">
-              Tout voir <ArrowUpRight aria-hidden className="size-3.5" />
-            </Link>
+          {/* convertisseur : devise d'affichage des prix */}
+          <div className="mt-7">
+            <p className={heading}>Afficher les prix en</p>
+            <CurrencySwitch full className="mt-3" />
+            <p className="mt-2 text-[11.5px] leading-snug text-akua-gray-500">Euro et dollar à titre indicatif : le paiement se fait en F CFA.</p>
           </div>
-          {/* 3 colonnes régulières : photo de la catégorie puis nom (les promos sont déjà dans la navigation) */}
-          <ul className="mt-4 grid grid-cols-3 gap-x-2 gap-y-4">
-            {categories
-              .filter((c) => c.slug !== "promos")
-              .map((c) => {
-                const img = c.image ?? categoryImages[c.id];
-                const Icon = getCategoryIcon(c.icon);
-                return (
-                  <li key={c.id} className="min-w-0">
-                    <Link href={`/boutique/${c.slug}`} onClick={close} className="group flex h-full flex-col items-center gap-2 text-center">
-                      <span className="relative grid size-[68px] place-items-center overflow-hidden rounded-full bg-akua-tile ring-1 ring-akua-gray-200 transition-shadow group-active:ring-akua-blue">
-                        {img ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={img} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-3" />
-                        ) : (
-                          <Icon aria-hidden className="size-5 text-akua-ink" strokeWidth={1.5} />
-                        )}
-                      </span>
-                      <span className="w-full px-0.5 text-[10.5px] leading-tight font-semibold tracking-[-0.01em] min-[380px]:text-[11.5px] text-akua-ink [overflow-wrap:normal] [word-break:keep-all]">{c.name}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-          </ul>
 
-          <div className="mt-7 rounded-[12px] border border-akua-gray-200 bg-akua-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <p className="text-[14px] font-bold whitespace-nowrap">Horaires d&apos;ouverture</p>
-              <OpenStatus />
+          {/* rubrique Contact : infos de la boutique, horaires, réseaux */}
+          <div className="mt-8">
+            <p className={heading}>Nous joindre</p>
+
+            {phone && (
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <a href={contactLink(phone)} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-full bg-akua-whatsapp text-[14px] font-bold text-akua-white">
+                  <WhatsAppIcon size={19} /> WhatsApp
+                </a>
+                <a href={telHref(phone)} className="flex h-12 items-center justify-center gap-2 rounded-full border border-akua-gray-200 text-[14px] font-bold text-akua-ink active:border-akua-blue">
+                  <Phone aria-hidden className="size-[18px] text-akua-blue" strokeWidth={2} /> Appeler
+                </a>
+              </div>
+            )}
+            {phone && <p className="font-num mt-2.5 text-center text-[17px] font-extrabold tabular-nums">{phone}</p>}
+
+            <div className="mt-6 flex items-start gap-3">
+              <MapPin aria-hidden className="mt-0.5 size-6 shrink-0 fill-akua-map/10 text-akua-map" strokeWidth={1.8} />
+              <div className="min-w-0">
+                <p className="text-[15px] leading-snug font-bold">{s.address}</p>
+                <p className="mt-0.5 text-[12.5px] text-akua-gray-500">Retrait des commandes sur rendez-vous.</p>
+                <a href={mapsDirectionsUrl(s.lat, s.lng)} target="_blank" rel="noopener" className="mt-3 inline-flex h-10 items-center gap-1.5 rounded-full bg-akua-map px-4 text-[13.5px] font-bold text-akua-white">
+                  <MapPin aria-hidden className="size-4" strokeWidth={2} /> Voir l&apos;itinéraire
+                </a>
+              </div>
             </div>
-            {hours.map((h, i) => (
-              <p key={h.days} className={i ? "text-[13px] text-akua-gray-500" : "mt-2 text-[13.5px]"}>
-                {h.days} : {h.hours}
-              </p>
-            ))}
-            <div className="mt-4 flex items-center gap-2">
-              <span className="mr-1 text-[12.5px] font-medium text-akua-gray-500">Suivez-nous</span>
-              {settings.socials
-                .filter((x) => /^https?:\/\//.test(x.url))
-                .map((x) => (
-                  <a key={x.id} href={x.url} target="_blank" rel="noopener" aria-label={x.label} className="block rounded-full">
-                    <SocialBrandBadge network={x.network} className="size-10" />
-                  </a>
+
+            <div className="mt-6 flex items-start gap-3">
+              <Clock aria-hidden className="mt-0.5 size-6 shrink-0 text-akua-blue" strokeWidth={1.8} />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+                  <p className="text-[15px] font-bold whitespace-nowrap">Horaires d&apos;ouverture</p>
+                  <OpenStatus />
+                </div>
+                {hours.map((h) => (
+                  <p key={h.days} className="mt-1.5 flex justify-between gap-3 text-[13.5px]">
+                    <span className="text-akua-gray-500">{h.days}</span>
+                    <span className={cn("font-semibold tabular-nums", /ferm/i.test(h.hours) && "text-akua-red")}>{h.hours}</span>
+                  </p>
                 ))}
+              </div>
             </div>
+
+            {socials.length > 0 && (
+              <div className="mt-7 border-t border-akua-gray-200 pt-5">
+                <p className={heading}>Suivez-nous</p>
+                <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  {socials.map((x) => (
+                    <a key={x.id} href={x.url} target="_blank" rel="noopener" aria-label={x.label} title={x.label} className="block rounded-full transition-transform active:scale-95">
+                      <SocialBrandBadge network={x.network} className="size-11" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <Link href="/contact" onClick={close} className="mt-7 flex h-12 items-center justify-center gap-2 rounded-full bg-akua-ink text-[14.5px] font-semibold text-akua-white active:bg-akua-blue">
+              Toutes nos coordonnées <ChevronRight aria-hidden className="size-4" />
+            </Link>
           </div>
         </div>
       </SheetContent>

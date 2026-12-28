@@ -15,17 +15,6 @@ export interface WhatsAppCustomer {
   city?: string;
 }
 
-export interface WholesaleRequest {
-  name: string;
-  company?: string;
-  country: string;
-  city: string;
-  address: string;
-  phone: string;
-  products: string;
-  message?: string;
-}
-
 export interface CheckoutOrder {
   reference: string;
   lines: WhatsAppLine[];
@@ -126,26 +115,6 @@ export function buildCheckoutMessage(o: CheckoutOrder): string {
   return lines.join("\n");
 }
 
-export function buildWholesaleLink(req: WholesaleRequest): string {
-  return waLink(
-    [
-      CONTACT_MESSAGE,
-      "",
-      "Demande de devis — Vente en gros",
-      "",
-      `Nom : ${req.name}`,
-      ...(req.company ? [`Entreprise : ${req.company}`] : []),
-      `Téléphone : ${req.phone}`,
-      `Adresse : ${req.address}, ${req.city}, ${req.country}`,
-      "",
-      "Produits et quantités :",
-      req.products,
-      ...(req.message ? ["", "Message :", req.message] : []),
-      "",
-      `Envoyé depuis ${siteHost}`,
-    ].join("\n"),
-  );
-}
 
 export interface ContactRequest {
   firstName: string;

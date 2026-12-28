@@ -31,7 +31,6 @@ const PAGES = [
   { value: "/boutique", label: "Boutique" },
   { value: "/boutique/promos", label: "Promotions" },
   { value: "/packs", label: "Packs" },
-  { value: "/vente-en-gros", label: "Vente en gros" },
 ];
 
 function validity(p: PromoCode) {

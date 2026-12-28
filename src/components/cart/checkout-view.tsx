@@ -742,10 +742,10 @@ export function CheckoutView() {
             <button
               type="submit"
               disabled={sending || !hydrated || items.length === 0}
-              className="btn-shine mt-6 hidden h-14 w-full items-center justify-center gap-2.5 rounded-full bg-akua-whatsapp text-[15.5px] font-semibold text-akua-white shadow-[0_16px_30px_-16px_rgb(37_211_102/0.9)] transition-transform active:scale-[0.98] disabled:opacity-60 lg:flex"
+              className="btn-shine mt-6 hidden h-14 w-full min-w-0 items-center justify-center gap-2.5 rounded-full bg-akua-whatsapp px-5 text-[15.5px] font-bold whitespace-nowrap text-akua-white shadow-[0_16px_30px_-16px_rgb(37_211_102/0.9)] transition-transform active:scale-[0.98] disabled:opacity-60 lg:flex"
             >
               {sending ? <Loader2 aria-hidden className="size-5 animate-spin" /> : <WhatsAppIcon size={21} />}
-              {sending ? "Ouverture de WhatsApp…" : "Envoyer ma commande sur WhatsApp"}
+              <span className="truncate">{sending ? "Ouverture de WhatsApp…" : "Commander sur WhatsApp"}</span>
             </button>
 
             <ul className="mt-5 space-y-2 border-t border-akua-gray-200 pt-5 text-[13px] text-akua-gray-500">
@@ -763,15 +763,18 @@ export function CheckoutView() {
       </div>
 
       {/* Barre d'envoi mobile */}
-      <div className="fixed inset-x-2.5 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 rounded-[12px] border border-akua-gray-200 bg-akua-white/95 shadow-[0_18px_40px_-18px_rgb(11_16_32/0.35)] px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div data-dock-bar className="fixed inset-x-2.5 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 rounded-[12px] border border-akua-gray-200 bg-akua-white/95 shadow-[0_18px_40px_-18px_rgb(11_16_32/0.35)] px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-3">
-          <div className="min-w-0">
+          <div className="min-w-0 shrink-0">
             <p className="text-[12px] text-akua-gray-500">Total{depositPct > 0 ? ` · acompte ${formatFCFA(depositAmount)}` : ""}</p>
             <p className="price text-[20px] leading-tight">{formatFCFA(hydrated ? total : 0)}</p>
           </div>
-          <button type="submit" disabled={sending || !hydrated || items.length === 0} className="btn-shine ml-auto flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-akua-whatsapp text-[14.5px] font-semibold text-akua-white disabled:opacity-60">
+          <button type="submit" disabled={sending || !hydrated || items.length === 0} className="btn-shine ml-auto flex h-12 max-w-[230px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-akua-whatsapp px-4 text-[14.5px] font-bold whitespace-nowrap text-akua-white disabled:opacity-60">
             {sending ? <Loader2 aria-hidden className="size-5 animate-spin" /> : <WhatsAppIcon size={19} />}
-            Envoyer la commande
+            <span className="truncate">
+              <span className="max-[379px]:hidden">Envoyer la commande</span>
+              <span className="min-[380px]:hidden">Commander</span>
+            </span>
           </button>
         </div>
       </div>

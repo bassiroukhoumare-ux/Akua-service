@@ -1,6 +1,6 @@
 "use client";
 
-import { useMoney } from "@/components/currency";
+import { Money } from "@/components/currency";
 import { motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
@@ -56,7 +56,6 @@ export function ProductGallery({ product }: { product: Product }) {
 
 export function PurchaseBox({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
-  const money = useMoney();
   const wa = buildWhatsAppLink([{ name: product.name, price: product.price, quantity: qty }]);
 
   return (
@@ -81,10 +80,10 @@ export function PurchaseBox({ product }: { product: Product }) {
       </a>
 
       {/* Barre d'achat fixe mobile */}
-      <div className="fixed inset-x-2.5 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-[12px] border border-akua-gray-200 bg-akua-white/95 shadow-[0_18px_40px_-18px_rgb(11_16_32/0.35)] px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div data-dock-bar className="fixed inset-x-2.5 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-[12px] border border-akua-gray-200 bg-akua-white/95 shadow-[0_18px_40px_-18px_rgb(11_16_32/0.35)] px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="min-w-0">
-          <p className="price text-[20px] leading-tight">{money(product.price * qty)}</p>
-          {product.compareAtPrice && <p className="text-[12px] text-akua-gray-500 line-through decoration-akua-red/70">{money(product.compareAtPrice * qty)}</p>}
+          <p className="price text-[20px] leading-tight"><Money amount={product.price * qty} /></p>
+          {product.compareAtPrice && <p className="text-[12px] text-akua-gray-500 line-through decoration-akua-red/70"><Money amount={product.compareAtPrice * qty} /></p>}
         </div>
         <AddToCartButton product={product} quantity={qty} variant="icon" className="ml-auto size-12" />
         <BuyNowButton product={product} quantity={qty} className="h-12 flex-1" />

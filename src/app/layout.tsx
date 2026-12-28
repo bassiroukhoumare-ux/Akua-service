@@ -12,23 +12,12 @@ import { getRates } from "@/lib/rates";
 import { GlowTracker } from "@/components/ui/glow-tracker";
 import "./globals.css";
 
-// Inter auto-hébergée (variable 400–800) : aucune dépendance réseau au build.
-const inter = localFont({
-  variable: "--font-inter",
+// Montserrat auto-hébergée (variable 400–800) : une seule police pour tout le site (textes, titres, prix).
+const montserrat = localFont({
+  variable: "--font-montserrat",
   display: "swap",
   weight: "400 800",
-  src: [
-    { path: "./fonts/inter-latin-var.woff2", style: "normal" },
-    { path: "./fonts/inter-latin-ext-var.woff2", style: "normal" },
-  ],
-});
-
-// Sora auto-hébergée (variable 400–800) : titres, prix et chiffres clés.
-const sora = localFont({
-  variable: "--font-sora",
-  display: "swap",
-  weight: "400 800",
-  src: [{ path: "./fonts/sora-latin-var.woff2", style: "normal" }],
+  src: [{ path: "./fonts/montserrat-latin-var.woff2", style: "normal" }],
 });
 
 // Les pages publiques se régénèrent toutes seules au plus tard une minute après un changement de contenu
@@ -70,7 +59,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const [{ products, categories }, settings, rates] = await Promise.all([loadCatalog(), loadSettings(), getRates()]);
   setWhatsAppNumber(settings.whatsapp);
   return (
-    <html lang="fr" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="fr" className={montserrat.variable}>
       <body>
         <GlowTracker />
         <TooltipProvider>

@@ -45,7 +45,6 @@ export const MAIN_NAV = [
   { label: "Accueil", href: "/" },
   { label: "Boutique", href: "/boutique" },
   { label: "Packs", href: "/packs" },
-  { label: "Vente en gros", href: "/vente-en-gros" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

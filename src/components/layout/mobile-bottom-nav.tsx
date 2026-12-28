@@ -8,6 +8,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
 import { selectCount, useCart } from "@/store/cart";
 import { useUI } from "@/store/ui";
+import { favPulse, useFavPulse } from "@/lib/use-fav-pulse";
 
 const TABS = [
   { label: "Accueil", href: "/", icon: House },
@@ -30,6 +31,7 @@ export function MobileBottomNav() {
   const path = useSitePath();
   const hydrated = useHydrated();
   const count = useCart(selectCount);
+  const pulse = useFavPulse();
   const menuOpen = useUI((s) => s.menuOpen);
   const setMenuOpen = useUI((s) => s.setMenuOpen);
   const label = (on: boolean) => cn("max-w-full truncate px-0.5 text-[11.5px] leading-none", on ? "font-bold" : "font-medium");
@@ -44,12 +46,12 @@ export function MobileBottomNav() {
               <Link href={href} aria-current={active ? "page" : undefined} className={cn(tab, tone(active))}>
                 <span className={chip}>
                   {active && <motion.span layoutId="bottom-glow" transition={spring} className={glow} />}
-                  <span data-cart-target={href === "/panier" ? "" : undefined} className="relative">
+                  <motion.span key={href === "/favoris" ? pulse : 0} {...(href === "/favoris" && pulse ? favPulse : {})} data-cart-target={href === "/panier" ? "" : undefined} className="relative">
                     <Icon aria-hidden className={cn("size-[23px] transition-all duration-300", active && "fill-akua-blue/20")} strokeWidth={active ? 2.1 : 1.7} />
                     {href === "/panier" && hydrated && count > 0 && (
                       <span className="absolute -top-1.5 -right-2.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-akua-blue px-1 text-[9.5px] font-bold text-akua-white ring-2 ring-akua-white">{count}</span>
                     )}
-                  </span>
+                  </motion.span>
                 </span>
                 <span className={label(active)}>{text}</span>
               </Link>

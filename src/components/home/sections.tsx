@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Check, MessageCircleMore, PackageCheck, ShieldCheck, Store, TrendingUp, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, BadgePercent, Check, MessageCircleMore, PackageCheck, ShieldCheck, Store, TrendingUp, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BuyNowButton } from "@/components/product/add-to-cart-button";
@@ -52,41 +52,19 @@ export function TrustStrip() {
 
 /* ------------------------------------------------------------ mot d'accueil */
 
-/** Affiche d'accueil fournie par AKUA.SERVICE (titre, slogan et accroche, 5121 × 1146), en tête de page. */
-export function WelcomeIntro() {
+/** Présentation de la boutique en 2 ou 3 lignes, centrée sous les bannières (titre de la page). */
+export function HomeIntro() {
   return (
-    <section aria-labelledby="accueil-titre" className="container-akua pt-4 md:pt-5">
-      {/* titre de la page pour Google et les lecteurs d'écran : l'affiche porte le même texte */}
-      <h1 id="accueil-titre" className="sr-only">
-        AKUA.SERVICE – La technologie à votre service. Votre partenaire en équipements informatiques, électroniques et gaming au Togo.
-      </h1>
-      <div className="rise relative aspect-[5121/1146] overflow-hidden rounded-[8px] bg-akua-ink sm:rounded-[12px]">
-        <Image src="/banners/accueil.webp" alt="AKUA.SERVICE – La technologie à votre service. Votre partenaire en équipements informatiques, électroniques et gaming au Togo." fill priority sizes="(min-width:1320px) 1256px, 100vw" className="object-cover" />
-      </div>
+    <section aria-labelledby="accueil-titre" className="container-akua pt-9 md:pt-14">
+      <Reveal className="mx-auto max-w-[860px] text-center">
+        <h1 id="accueil-titre" className="text-[27px] leading-[1.1] font-extrabold tracking-[-0.035em] text-balance text-akua-ink md:text-[42px]">
+          AKUA.SERVICE, <span className="text-akua-blue sm:block">la technologie à votre service.</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-[760px] text-[15px] leading-relaxed text-pretty text-akua-gray-500 md:mt-5 md:text-[17.5px]">
+          Boutique high-tech à Lomé : consoles et jeux vidéo, ordinateurs, tablettes, accessoires informatiques et équipements électroniques. Chaque produit est testé et garanti, avec livraison à Lomé et expédition vers d&apos;autres pays.
+        </p>
+      </Reveal>
     </section>
-  );
-}
-
-/**
- * Les deux boutons sous les bannières de l'accueil, animés au survol :
- * « Découvrir » (fait glisser la page jusqu'aux catégories ; la flèche descend et se renouvelle) et « Qui sommes-nous ? » (la flèche part en diagonale).
- */
-export function HomeActions() {
-  // léger soulèvement, sans ombre ni lueur
-  const lift = "transition-[transform,background-color,color,border-color] duration-300 ease-akua hover:-translate-y-0.5 hover:!shadow-none focus-visible:!shadow-none active:translate-y-0 active:scale-[0.98]";
-  return (
-    <div className="container-akua flex flex-wrap justify-center gap-2.5 pt-5 md:gap-3 md:pt-7">
-      {/* fait glisser l'accueil jusqu'à la section suivante (les catégories) au lieu de quitter la page */}
-      <a href="#categories" className={btn({ variant: "dark", size: "md", className: cn("group/go px-5 sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
-        Découvrir
-        {/* une seule flèche, qui descend légèrement au survol */}
-        <ArrowDown aria-hidden className="size-[18px] shrink-0 transition-transform duration-300 ease-akua group-hover/go:translate-y-[3px]" strokeWidth={2.2} />
-      </a>
-      <Link href="/a-propos" className={btn({ variant: "outline", size: "md", className: cn("group/go px-5 hover:border-akua-blue sm:h-[52px] sm:px-7 sm:text-[15px]", lift) })}>
-        Qui sommes-nous&nbsp;?
-        <ArrowUpRight aria-hidden className="size-4 shrink-0 transition-transform duration-500 ease-akua group-hover/go:translate-x-0.5 group-hover/go:-translate-y-0.5 group-hover/go:rotate-45" />
-      </Link>
-    </div>
   );
 }
 
@@ -188,21 +166,6 @@ export function CategoryRail({ categories }: { categories: Category[]; products?
   );
 }
 
-/* --------------------------------------------------------------- bandeau packs */
-
-/** Bandeau intermédiaire : les packs, entre deux rangées de produits. */
-export function PromoBand({ packs }: { packs: Product[] }) {
-  if (!packs.length) return null;
-  return (
-    <section aria-label="Packs prêts à l'emploi" className="container-akua pt-10 md:pt-14">
-      {/* affiche fournie (5121 × 1146) : même forme sur téléphone et ordinateur, jamais recadrée ni déformée */}
-      <Link href="/packs" aria-label="Packs prêts à l'emploi : voir les packs" className="glow-soft group relative block aspect-[5121/1146] overflow-hidden rounded-[8px] bg-akua-blue-100 ring-1 ring-akua-blue/15 sm:rounded-[12px]">
-        <Image src="/banners/packs-prets-a-lemploi.webp" alt="Packs prêts à l'emploi : gaming, études ou bureau. L'appareil et ses accessoires, testés et garantis." fill sizes="(min-width:1320px) 1256px, 100vw" className="object-cover transition-transform duration-700 ease-akua group-hover:scale-[1.015]" />
-      </Link>
-    </section>
-  );
-}
-
 /* --------------------------------------------------------------- offre spéciale */
 
 /** Textes, durée et vidéos de l'offre spéciale réglés dans l'admin. */
@@ -220,33 +183,33 @@ export function DealsSection({ deals, config }: { deals: Product[]; config?: Dea
   const promo = deals.filter((p) => p.compareAtPrice && p.published !== false).slice(0, 4);
   if (!promo.length) return null;
   return (
-    <section aria-labelledby="promo" className="container-akua pt-10 md:pt-14">
+    /* Section mise en avant : titre centré et agrandi, compte à rebours en grand, 4 produits larges */
+    <section aria-labelledby="promo" className="container-akua pt-14 md:pt-20">
       <Reveal>
-        <SectionHeading
-          title={
-            <span id="promo" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span>
-                {config?.title ?? "Offre spéciale"} <span className="text-akua-blue">{config?.highlight ?? "jusqu'à minuit"}</span>
-              </span>
-              <PromoTimer timing={config ? { mode: config.mode, hours: config.hours, startedAt: config.startedAt, repeat: config.repeat } : undefined} />
-            </span>
-          }
-        >
-          <Link href="/boutique/promos" className={cn(headingLink, "hidden sm:inline-flex")}>
-            Voir tout <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </SectionHeading>
-        {/* Les 4 promotions : 2 par ligne sur téléphone et petit ordinateur, 4 alignées sur grand écran. */}
-        <div className="mt-5 grid grid-cols-2 gap-2.5 md:mt-6 md:grid-cols-4 md:gap-4">
+        <div className="mx-auto max-w-[820px] text-center">
+          <p className="group inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.16em] text-akua-red uppercase md:text-[13px]">
+            <BadgePercent aria-hidden className="size-[18px] transition-transform duration-500 ease-akua group-hover:rotate-12" strokeWidth={2} /> En ce moment
+          </p>
+          <h2 id="promo" className="mt-3 text-[34px] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance text-akua-ink md:text-[58px]">
+            {config?.title ?? "Promotion"} <span className="text-akua-blue">{config?.highlight ?? "exclusive"}</span>
+          </h2>
+          {config?.text && <p className="mx-auto mt-4 max-w-[640px] text-[15px] leading-relaxed text-akua-gray-500 md:text-[17px]">{config.text}</p>}
+          <div className="mt-6 flex flex-col items-center gap-3 md:mt-8">
+            <span className="text-[12.5px] font-semibold tracking-[0.12em] text-akua-gray-500 uppercase">Se termine dans</span>
+            <PromoTimer large timing={config ? { mode: config.mode, hours: config.hours, startedAt: config.startedAt, repeat: config.repeat } : undefined} />
+          </div>
+        </div>
+        {/* Les 4 promotions : 2 par ligne sur téléphone et tablette, 4 alignées sur ordinateur. */}
+        <div className="focus-grid mt-9 grid grid-cols-2 gap-3 md:mt-12 md:gap-5 lg:grid-cols-4">
           {promo.map((p, i) => (
             <div key={p.id} className="min-w-0">
               <ProductCard product={p} priority={i < 2} />
             </div>
           ))}
         </div>
-        <div className="mt-6 flex justify-center sm:hidden">
-          <Link href="/boutique/promos" className={btn({ variant: "outline", size: "md", className: "w-auto sm:hidden" })}>
-            Voir toutes les promotions <ArrowRight aria-hidden className="size-4" />
+        <div className="mt-8 flex justify-center md:mt-10">
+          <Link href="/boutique/promos" className={btn({ variant: "dark", size: "lg", className: "group/go px-8" })}>
+            Voir toutes les promotions <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/go:translate-x-1" />
           </Link>
         </div>
       </Reveal>
@@ -344,20 +307,6 @@ export function WhySection() {
           </Reveal>
         ))}
       </div>
-      <Reveal>
-        <div className="mt-3 flex flex-col gap-5 overflow-hidden rounded-[12px] bg-akua-blue p-6 text-akua-white md:flex-row md:items-center md:justify-between md:p-8 [background-image:radial-gradient(60%_140%_at_100%_50%,color-mix(in_oklab,var(--akua-blue)_70%,var(--akua-white))_0%,var(--akua-blue)_55%,var(--akua-blue-600)_100%)]">
-          <div className="flex items-center gap-4">
-            <Store aria-hidden className="size-10 shrink-0" strokeWidth={1.3} />
-            <div>
-              <p className="text-[22px] font-extrabold tracking-[-0.03em] md:text-[26px]">Revendeur, entreprise ou école ?</p>
-              <p className="text-[14px] text-akua-white/80">Tarifs dégressifs, stock disponible, livraison et expédition possibles.</p>
-            </div>
-          </div>
-          <Link href="/vente-en-gros" className={btn({ variant: "light", size: "lg" })}>
-            Demander un devis <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }

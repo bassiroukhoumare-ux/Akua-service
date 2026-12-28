@@ -10,7 +10,7 @@ import { HomeMedia } from "@/components/ui/home-media";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/catalog";
 
-const DURATION = 5000;
+const DURATION = 4000;
 
 /* ------------------------------------------------------------------ compte à rebours */
 
@@ -231,18 +231,47 @@ function CustomSlide({ b, priority }: { b: HeroBanner; priority?: boolean }) {
   );
 }
 
-export function HeroSlider({ deals, month, banners = [] }: { deals: Product[]; month: number; banners?: HeroBanner[] }) {
+/** Affiche fournie (format 5121 × 1146) intégrée au carrousel. */
+export interface HeroPoster {
+  key: string;
+  src: string;
+  alt: string;
+  href: string | null;
+  /** cover : remplit le cadre (texte centré) ; contain : affiche entière sur son propre fond flouté */
+  fit: "cover" | "contain";
+}
+
+function PosterSlide({ p, priority }: { p: HeroPoster; priority?: boolean }) {
+  const img = (
+    <>
+      {p.fit === "contain" && <Image src={p.src} alt="" aria-hidden fill sizes="400px" className="scale-125 object-cover blur-2xl" />}
+      <Image src={p.src} alt={p.alt} fill priority={priority} sizes="(min-width:1320px) 1256px, 100vw" className={p.fit === "contain" ? "object-contain" : "object-cover"} />
+    </>
+  );
+  if (!p.href) return <div className="relative h-full w-full overflow-hidden">{img}</div>;
+  return (
+    <Link href={p.href} aria-label={p.alt} className="relative block h-full w-full overflow-hidden">
+      {img}
+    </Link>
+  );
+}
+
+export function HeroSlider({ deals, month, banners = [], posters = [] }: { deals: Product[]; month: number; banners?: HeroBanner[]; posters?: HeroPoster[] }) {
   const best = useMemo(() => Math.max(0, ...deals.map((p) => discountPercent(p.price, p.compareAtPrice) ?? 0)) || null, [deals]);
   const season = seasonFor(month);
   // visuels ajoutés dans l'admin : ils remplacent les 3 bannières automatiques
   const custom = banners.length > 0;
-  const slides = custom
-    ? banners.slice(0, 3).map((b, n) => ({ key: b.id, label: b.alt || `Bannière ${n + 1}`, node: <CustomSlide b={b} priority={n === 0} /> }))
+  const middle = custom
+    ? banners.slice(0, 3).map((b, n) => ({ key: b.id, label: b.alt || `Bannière ${n + 1}`, node: <CustomSlide b={b} /> }))
     : [
         { key: "promo", label: "Promotion exclusive", node: <PromoSlide pct={best} /> },
         { key: "saison", label: season.label, node: <SeasonSlide season={season} /> },
         { key: "confiance", label: "Testés, garantis, livrés", node: <TrustSlide /> },
       ];
+  // ordre : 1re affiche (accueil), bannières de l'admin, puis les autres affiches (packs)
+  const [lead, ...rest] = posters;
+  const asSlide = (p: HeroPoster, n: number) => ({ key: p.key, label: p.alt, node: <PosterSlide p={p} priority={n === 0} /> });
+  const slides = [...(lead ? [asSlide(lead, 0)] : []), ...middle, ...rest.map((p) => asSlide(p, 1))];
   const count = slides.length;
   const [[i, dir], setState] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
@@ -267,9 +296,9 @@ export function HeroSlider({ deals, month, banners = [] }: { deals: Product[]; m
   };
 
   return (
-    <section aria-roledescription="carrousel" aria-label="À la une" className="container-akua pt-3 md:pt-5">
+    <section aria-roledescription="carrousel" aria-label="À la une" className="container-akua pt-4 md:pt-6">
       <div
-        className="group relative aspect-[16/5] overflow-hidden rounded-[12px] bg-akua-blue-100 [container-type:inline-size]"
+        className="group relative aspect-[16/5] overflow-hidden rounded-[14px] bg-akua-blue-100 shadow-[0_30px_60px_-40px_rgb(11_16_32/0.55)] [container-type:inline-size] md:rounded-[20px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -315,7 +344,7 @@ export function HeroSlider({ deals, month, banners = [] }: { deals: Product[]; m
             </button>
 
             {/* points : celui en cours se remplit pendant les 5 secondes */}
-            <div className={cn("absolute bottom-[1.6cqw] left-1/2 z-10 flex -translate-x-1/2 items-center gap-[0.6cqw]", custom && "rounded-full bg-[#0b0f19]/35 px-[0.9cqw] py-[0.6cqw] backdrop-blur-sm")}>
+            <div className="absolute bottom-[1.6cqw] left-1/2 z-10 flex -translate-x-1/2 items-center gap-[0.6cqw] rounded-full bg-[#0b0f19]/35 px-[0.9cqw] py-[0.6cqw] backdrop-blur-sm">
               {slides.map((s, n) => (
                 <button
                   key={s.key}
@@ -323,12 +352,12 @@ export function HeroSlider({ deals, month, banners = [] }: { deals: Product[]; m
                   onClick={() => go(n, n >= i ? 1 : -1)}
                   aria-label={`Afficher : ${s.label}`}
                   aria-current={n === i}
-                  className={cn("relative h-[max(3px,0.45cqw)] overflow-hidden rounded-full bg-current transition-all", n === i ? "w-[4cqw]" : "w-[1.6cqw]", custom || i === 1 ? "text-white/45" : "text-[#0b0f19]/20")}
+                  className={cn("relative h-[max(3px,0.45cqw)] overflow-hidden rounded-full bg-current transition-all", n === i ? "w-[4cqw]" : "w-[1.6cqw]", "text-white/45")}
                 >
                   {n === i && (
                     <motion.span
                       key={`${i}-${paused}`}
-                      className={cn("absolute inset-y-0 left-0", custom || i === 1 ? "bg-white" : "bg-akua-blue")}
+                      className="absolute inset-y-0 left-0 bg-white"
                       initial={{ width: paused ? "100%" : "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: paused ? 0 : DURATION / 1000, ease: "linear" }}

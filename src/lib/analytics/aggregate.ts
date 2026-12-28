@@ -274,7 +274,7 @@ export function demoVisits(now: number): Visit[] {
   const COUNTRIES: [string, number][] = [["TG", 58], ["BJ", 14], ["CI", 9], ["GH", 7], ["BF", 5], ["NE", 2], ["ML", 1.5], ["FR", 2], ["NG", 1], ["SN", 0.5]];
   const SOURCES: [SourceId, number][] = [["whatsapp", 34], ["tiktok", 27], ["google", 18], ["facebook", 11], ["instagram", 3], ["direct", 6], ["other", 1]];
   const DEVICES: [Device, number][] = [["mobile", 82], ["desktop", 15], ["tablet", 3]];
-  const PAGES: [string, number][] = [["/", 30], ["/boutique", 14], ["/packs", 7], ["/panier", 6], ["/contact", 3], ["/vente-en-gros", 2], ...products.slice(0, 10).map((x, i): [string, number] => [`/produit/${x.slug}`, 9 - i * 0.7])];
+  const PAGES: [string, number][] = [["/", 30], ["/boutique", 14], ["/packs", 7], ["/panier", 6], ["/contact", 3], ...products.slice(0, 10).map((x, i): [string, number] => [`/produit/${x.slug}`, 9 - i * 0.7])];
   // habitués : un tiers des visites vient de visiteurs déjà venus
   const regulars = Array.from({ length: 400 }, (_, i) => `demo${i.toString(36).padStart(4, "0")}`);
   for (let day = 730; day >= 0; day--) {

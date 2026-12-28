@@ -1,4 +1,4 @@
-import { Check, PackageCheck, PackageOpen, ShieldCheck, Store, Truck } from "lucide-react";
+import { Check, PackageCheck, PackageOpen, ShieldCheck, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -70,7 +70,6 @@ export default async function ProductPage({ params }: Props) {
   const infos = [
     { icon: Truck, t: "Livraison ou retrait en boutique", d: "Livraison et expédition possibles : nous voyons avec vous sur WhatsApp l'envoi vers votre pays, les frais et le délai." },
     ...(product.warranty === false ? [] : [{ icon: ShieldCheck, t: "Garantie", d: product.warrantyLabel ? `Produit testé et garanti ${product.warrantyLabel}.` : "Tous nos produits sont testés et garantis." }]),
-    ...(product.wholesale === false ? [] : [{ icon: Store, t: "Vente en gros", d: "Revendeur, entreprise ou école ? Demandez un devis : tarifs dégressifs selon les quantités, livraison et expédition possibles." }]),
   ];
 
   return (
